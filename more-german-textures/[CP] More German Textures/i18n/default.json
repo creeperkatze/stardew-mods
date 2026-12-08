@@ -2,7 +2,7 @@
     "config.Activate.name": "Enable",
     "config.Activate.description": "Enables this content pack.",
     "config.AdditionalTextures.name": "Additional Textures",
-    "config.AdditionalTextures.description": "(Recommended) Enables additional translated textures that weren't translated into other languages in the base game (including the Joja cinema interior, the crane game and the movies).",
+    "config.AdditionalTextures.description": "(Recommended) Enables additional translated textures that weren't translated into other languages in the base game (including the Joja cinema interior, the crane game, the movies, the Trout Derby, the Squid Fest and the Desert Festival).",
     "config.ImprovedTextures.name": "Improved Original Textures",
     "config.ImprovedTextures.description": "Enables improved versions of the existing translated textures that stay closer to the English original. Disable to use only the additional textures.",
     "config.RecolourSupport.name": "Recolour Support",

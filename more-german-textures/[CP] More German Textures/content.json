@@ -265,6 +265,28 @@
         },
         {
             "Action": "EditImage",
+            "Target": "Maps/desert_festival_tilesheet_text_international",
+            "FromFile": "assets/{{recolour}}/additional/desert_festival_tilesheet_text.de-DE.png",
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "AdditionalTextures": "true"
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/FishingDerbyTiles_international",
+            "FromFile": "assets/{{recolour}}/additional/FishingDerbyTiles.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "AdditionalTextures": "true"
+            }
+        },
+        {
+            "Action": "EditImage",
             "Target": "Maps/MovieTheaterJoja_TileSheet_international",
             "FromFile": "assets/{{recolour}}/additional/MovieTheaterJoja_TileSheet.de-DE.png",
             "PatchMode": "Overlay",

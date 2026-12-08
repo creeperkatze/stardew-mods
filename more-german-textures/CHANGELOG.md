@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Translated the signs at the Trout Derby, the Squid Fest and the Desert Festival from 1.6.
+
 ### Changed
 
 - Cleaned up an unused copy of the Movie Theater texture.
