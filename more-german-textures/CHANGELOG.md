@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Cleaned up an unused copy of the Movie Theater texture.
+
 ## [1.0.1] - 2026-12-05
 
 ### Changed

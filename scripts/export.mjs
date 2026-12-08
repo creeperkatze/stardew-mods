@@ -1,5 +1,13 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readdirSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { crc32, deflateSync } from 'node:zlib';
@@ -62,6 +70,8 @@ if (!mods.length) fail('No mod with pdn/export.json');
 
 for (const mod of mods) {
 	const config = readJson(`${mod}/pdn/export.json`);
+	const assets = `${packDir(mod)}/assets`;
+	const exported = new Set();
 	const dump = mkdtempSync(join(tmpdir(), 'pdn-'));
 	const counts = { written: 0, unchanged: 0, removed: 0 };
 	try {
@@ -81,13 +91,11 @@ for (const mod of mods) {
 			const layerOf = layersByVariant(info.Layers, config.variants, `${mod}/pdn/${document}.pdn`);
 			const everyVariant = config.everyVariant?.some((prefix) => document.startsWith(prefix));
 			for (const [variant, folder] of Object.entries(config.variants)) {
-				const target = `${packDir(mod)}/assets/${folder}/${document}.png`;
 				// Variants that share the default layer use the default PNG
 				const shared = variant !== config.default && layerOf[variant] === layerOf[config.default];
-				if (shared && !everyVariant) {
-					if (existsSync(target)) (rmSync(target), counts.removed++);
-					continue;
-				}
+				if (shared && !everyVariant) continue;
+				const target = `${assets}/${folder}/${document}.png`;
+				exported.add(target);
 				const pixels = readFileSync(`${dump}/${document}/${layerOf[variant]}.bgra`);
 				const png = encodePng(info.Width, info.Height, pixels);
 				if (existsSync(target) && readFileSync(target).equals(png)) {
@@ -97,6 +105,23 @@ for (const mod of mods) {
 				mkdirSync(dirname(target), { recursive: true });
 				writeFileSync(target, png);
 				counts.written++;
+			}
+		}
+		// Remove files no document exports, e.g. from renamed or deleted documents
+		for (const folder of new Set(Object.values(config.variants))) {
+			const root = `${assets}/${folder}`;
+			if (!existsSync(root)) continue;
+			for (const file of filesIn(root)) {
+				const path = `${root}/${file}`;
+				if (exported.has(path)) continue;
+				rmSync(path);
+				console.log(`removed ${path}`);
+				counts.removed++;
+				let dir = dirname(path);
+				while (dir !== root && !readdirSync(dir).length) {
+					rmSync(dir, { recursive: true });
+					dir = dirname(dir);
+				}
 			}
 		}
 		console.log(

@@ -27,12 +27,12 @@ All my Stardew Valley mods in one place.
 
 Run `pnpm install` first. The scripts need Node.js 22.2 or newer. Without a mod name they run for every mod.
 
-| Command                                    | What it does                                                  |
-| ------------------------------------------ | ------------------------------------------------------------- |
-| `pnpm check [mod]`                         | Validate manifest.json, content.json and i18n                 |
-| `pnpm build [mod]`                         | Zip a mod into `dist/`                                        |
-| `pnpm dev [mod]`                           | Link a mod into the game's Mods folder and start SMAPI        |
-| `pnpm export [mod]`                        | Export the pack's PNGs from the Paint.NET documents in `pdn/` |
-| `pnpm release <patch\|minor\|major> <mod>` | Release a mod from `## [Unreleased]` in its changelog         |
+| Command                                    | What it does                                                                        |
+| ------------------------------------------ | ----------------------------------------------------------------------------------- |
+| `pnpm check [mod]`                         | Validate manifest.json, content.json and i18n                                       |
+| `pnpm build [mod]`                         | Zip a mod into `dist/`                                                              |
+| `pnpm dev [mod]`                           | Link a mod into the game's Mods folder and start SMAPI                              |
+| `pnpm export [mod]`                        | Export the pack's PNGs from the Paint.NET documents in `pdn/` and delete stale ones |
+| `pnpm release <patch\|minor\|major> <mod>` | Release a mod from `## [Unreleased]` in its changelog                               |
 
 Set `STARDEW_PATH` if the game isn't in the default Steam folder, and `PAINTDOTNET_DIR` if Paint.NET isn't in `C:\Program Files\paint.net`.
