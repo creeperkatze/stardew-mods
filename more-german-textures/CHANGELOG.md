@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-08
+
 ### Fixed
 
 - Fixed dark streaks next to the cinema sign with Vibrant Pastoral Recolor.
