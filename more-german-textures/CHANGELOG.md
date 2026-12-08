@@ -9,6 +9,7 @@
 ### Changed
 
 - Cleaned up an unused copy of the Movie Theater texture.
+- Made the credit display on the crane game easier to read.
 
 ## [1.0.1] - 2026-12-05
 
