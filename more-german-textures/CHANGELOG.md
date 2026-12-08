@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
 ### Added
 
 - Translated the signs at the Trout Derby, the Squid Fest and the Desert Festival from 1.6.
