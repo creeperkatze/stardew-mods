@@ -45,7 +45,7 @@ Run `pnpm install` first. The scripts need Node.js 22.2 or newer. Without a mod 
 | ------------------------------------------ | ----------------------------------------------------------------------------------- |
 | `pnpm check [mod]`                         | Validate manifest.json, content.json and i18n                                       |
 | `pnpm build [mod]`                         | Zip a mod into `dist/`                                                              |
-| `pnpm dev [mod]`                           | Link a mod into the game's Mods folder and start SMAPI                              |
+| `pnpm dev [mod]`                           | Link or build a mod into the game's Mods folder and start SMAPI                     |
 | `pnpm export [mod]`                        | Export the pack's PNGs from the Paint.NET documents in `pdn/` and delete stale ones |
 | `pnpm release <patch\|minor\|major> <mod>` | Release a mod from `## [Unreleased]` in its changelog                               |
 | `pnpm description [mod]`                   | Convert a mod's Nexus description to Markdown, e.g. for CurseForge                  |

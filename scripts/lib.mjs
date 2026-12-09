@@ -28,6 +28,14 @@ export const packDir = (mod) => {
 
 export const allMods = folders('.').filter(packDir);
 
+// The .csproj of a C# SMAPI mod, which sits directly in its mod folder
+export const csprojOf = (mod) => {
+	const file = readdirSync(mod).find((name) => name.endsWith('.csproj'));
+	return file ? `${mod}/${file}` : undefined;
+};
+
+export const codeMods = folders('.').filter(csprojOf);
+
 // The mods named in args, or all of them
 export const modsFrom = (args) => {
 	for (const mod of args) {
