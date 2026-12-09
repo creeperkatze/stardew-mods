@@ -17,9 +17,25 @@ All my Stardew Valley mods in one place.
 
 ## 📦 Mods
 
-| Icon                                                        | Name                                         | Description                                                                                         | Links                                                                                                                                                                                                                                                                                                                | Requires                                                                  |
-| ----------------------------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| <img src="more-german-textures/media/icon.png" width="48" > | [More German Textures](more-german-textures) | Translates textures the game's German translation leaves out and improves existing translated ones. | <img src="https://images.nexusmods.com/favicons/ReskinOrange/favicon-32x32.png" width="16" alt="">&nbsp;[Nexus&nbsp;Mods](https://www.nexusmods.com/stardewvalley/mods/56488)<br><img src="https://cdn.simpleicons.org/curseforge" width="16" alt="">&nbsp;[CurseForge](https://www.curseforge.com/projects/1863744) | [Content&nbsp;Patcher](https://www.nexusmods.com/stardewvalley/mods/1915) |
+<table>
+  <tr>
+    <th>Icon</th>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Links</th>
+    <th>Requires</th>
+  </tr>
+  <tr>
+    <td><img src="more-german-textures/media/icon.png" width="48"></td>
+    <td><a href="more-german-textures">More German Textures</a></td>
+    <td>Translates textures the game's German translation leaves out and improves existing translated ones.</td>
+    <td nowrap>
+      <a href="https://www.nexusmods.com/stardewvalley/mods/56488"><img src="https://images.nexusmods.com/favicons/ReskinOrange/favicon-32x32.png" width="16" alt=""> Nexus Mods</a><br>
+      <a href="https://www.curseforge.com/projects/1863744"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt=""> CurseForge</a>
+    </td>
+    <td nowrap><a href="https://www.nexusmods.com/stardewvalley/mods/1915">Content Patcher</a></td>
+  </tr>
+</table>
 
 ## 🛠️ Development
 
