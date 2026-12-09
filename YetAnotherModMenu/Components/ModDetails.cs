@@ -95,7 +95,7 @@ internal sealed class ModDetails
 		}
 
 		bool down = direction == 2;
-		int fromRow = this.focus >= 0 ? this.targets[this.focus].Row : this.scrollBar.Offset;
+		int fromRow = this.focus >= 0 ? this.targets[this.focus].Row : this.FirstVisibleRow();
 		int x = this.focus >= 0 ? this.targets[this.focus].Bounds.Center.X : this.content.Center.X;
 		IEnumerable<int> rowsAhead = this.targets.Select(target => target.Row).Where(row => down ? row > fromRow : row < fromRow);
 		if (rowsAhead.Any())
@@ -110,7 +110,9 @@ internal sealed class ModDetails
 
 		// Text between targets scrolls by row so it can be read on the way
 		int before = this.scrollBar.Offset;
-		this.scrollBar.Offset += down ? 1 : -1;
+		this.scrollBar.Offset = down
+			? this.rowTops.Where(top => top > before).DefaultIfEmpty(before).Min()
+			: this.rowTops.Where(top => top < before).DefaultIfEmpty(before).Max();
 		if (this.scrollBar.Offset == before)
 		{
 			return false;
@@ -127,7 +129,7 @@ internal sealed class ModDetails
 		if (this.focus < 0 || !this.IsVisible(this.targets[this.focus].Row))
 		{
 			List<int> visible = this.VisibleTargets();
-			bool scrolledPast = this.focus >= 0 && this.targets[this.focus].Row < this.scrollBar.Offset;
+			bool scrolledPast = this.focus >= 0 && this.rowTops[this.targets[this.focus].Row] < this.scrollBar.Offset;
 			this.focus = visible.Count == 0 ? -1 : this.focus < 0 || scrolledPast ? visible[0] : visible[^1];
 		}
 		return this.focus >= 0 || this.scrollBar.IsNeeded;
@@ -146,14 +148,14 @@ internal sealed class ModDetails
 		return this.bounds.Contains(point);
 	}
 
-	public void Scroll(int rowCount)
+	public void Scroll(int lines)
 	{
-		this.scrollBar.Offset += rowCount;
+		this.scrollBar.Offset += lines * DrawHelper.LineHeight;
 	}
 
 	public void Click(Point point)
 	{
-		if (this.scrollBar.Click(point, 3))
+		if (this.scrollBar.Click(point, DrawHelper.LineHeight * 3) || !this.content.Contains(point))
 		{
 			return;
 		}
@@ -178,6 +180,10 @@ internal sealed class ModDetails
 
 	public string? HoverText(Point mouse)
 	{
+		if (!this.content.Contains(mouse))
+		{
+			return null;
+		}
 		foreach ((DetailRow row, Rectangle area) in this.VisibleRows())
 		{
 			if (row.HoverText(area, mouse) is { } text)
@@ -191,26 +197,39 @@ internal sealed class ModDetails
 	public void Draw(SpriteBatch b, Point mouse)
 	{
 		DrawHelper.Box(b, Sprites.Cursors.Card, this.bounds, Color.White);
+
+		// Rows at the edges are cut off like the list's cards, with some room for text that sticks out of its row
+		Rectangle scissor = b.GraphicsDevice.ScissorRectangle;
+		Rectangle clip = this.content;
+		clip.Inflate(8, 8);
+		b.End();
+		b.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, null, Utility.ScissorEnabled);
+		b.GraphicsDevice.ScissorRectangle = Rectangle.Intersect(clip, b.GraphicsDevice.Viewport.Bounds);
+		Point rowMouse = this.content.Contains(mouse) ? mouse : new Point(-1, -1);
 		foreach ((DetailRow row, Rectangle area) in this.VisibleRows())
 		{
-			row.Draw(b, area, mouse);
+			row.Draw(b, area, rowMouse);
 		}
+		b.End();
+		b.GraphicsDevice.ScissorRectangle = scissor;
+		b.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+
 		this.scrollBar.Draw(b);
 	}
 
-	// Rows are only drawn whole, so scrolling moves by rows instead of pixels
 	private IEnumerable<(DetailRow Row, Rectangle Area)> VisibleRows()
 	{
-		int y = this.content.Y;
-		for (int i = this.scrollBar.Offset; i < this.rows.Count; i++)
+		for (int i = 0; i < this.rows.Count; i++)
 		{
-			DetailRow row = this.rows[i];
-			if (y + row.Height > this.content.Bottom)
+			int y = this.content.Y + this.rowTops[i] - this.scrollBar.Offset;
+			if (y >= this.content.Bottom)
 			{
 				yield break;
 			}
-			yield return (row, new Rectangle(this.content.X, y, this.content.Width, row.Height));
-			y += row.Height;
+			if (y + this.rows[i].Height > this.content.Y)
+			{
+				yield return (this.rows[i], new Rectangle(this.content.X, y, this.content.Width, this.rows[i].Height));
+			}
 		}
 	}
 
@@ -231,15 +250,8 @@ internal sealed class ModDetails
 			? Enumerable.Range(0, this.targets.Count).MinBy(i => DistanceSquared(this.targets[i].Bounds.Center, old.Center))
 			: -1;
 
-		int lastStart = this.rows.Count;
-		int height = 0;
-		while (lastStart > 0 && height + this.rows[lastStart - 1].Height <= this.content.Height)
-		{
-			lastStart--;
-			height += this.rows[lastStart].Height;
-		}
-		this.scrollBar.Total = this.rows.Count;
-		this.scrollBar.Visible = this.rows.Count - lastStart;
+		this.scrollBar.Total = this.rowTops[^1];
+		this.scrollBar.Visible = this.content.Height;
 		this.scrollBar.Offset = this.scrollBar.Offset;
 	}
 
@@ -267,10 +279,21 @@ internal sealed class ModDetails
 		}
 	}
 
+	// Whole rows only, since the controller can't use a half hidden button
 	private bool IsVisible(int row)
 	{
 		int offset = this.scrollBar.Offset;
-		return row >= offset && this.rowTops[row + 1] - this.rowTops[offset] <= this.content.Height;
+		return this.rowTops[row] >= offset && this.rowTops[row + 1] - offset <= this.content.Height;
+	}
+
+	private int FirstVisibleRow()
+	{
+		int row = 0;
+		while (row < this.rows.Count && this.rowTops[row] < this.scrollBar.Offset)
+		{
+			row++;
+		}
+		return row;
 	}
 
 	private List<int> VisibleTargets()
@@ -280,7 +303,7 @@ internal sealed class ModDetails
 
 	private Rectangle OnScreen(Target target)
 	{
-		return target.Bounds with { Y = target.Bounds.Y - this.rowTops[this.scrollBar.Offset] + this.content.Y };
+		return target.Bounds with { Y = target.Bounds.Y - this.scrollBar.Offset + this.content.Y };
 	}
 
 	private void SetFocus(int target)
@@ -470,6 +493,6 @@ internal sealed class ModDetails
 		Game1.playSound(Shell.Open(target) ? "bigSelect" : "cancel");
 	}
 
-	/// <param name="Bounds">Relative to the top of the first row, not the scroll position.</param>
+	/// <param name="Bounds">Relative to the top of the first row, not the scroll offset.</param>
 	private readonly record struct Target(int Row, Rectangle Bounds);
 }
