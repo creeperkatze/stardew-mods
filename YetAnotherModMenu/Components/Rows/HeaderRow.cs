@@ -10,17 +10,19 @@ internal sealed class HeaderRow : DetailRow
 {
 	public const int IconSize = 96;
 
+	private const int ButtonScale = 4;
+
 	private readonly Action<SpriteBatch, Rectangle> drawIcon;
 	private readonly string name;
 	private readonly string subtitle;
 	private readonly string author;
-	private readonly RowButton? button;
+	private readonly RowIconButton? button;
 
-	public HeaderRow(Action<SpriteBatch, Rectangle> drawIcon, string name, string subtitle, string? author, int width, RowButton? button = null)
+	public HeaderRow(Action<SpriteBatch, Rectangle> drawIcon, string name, string subtitle, string? author, int width, RowIconButton? button = null)
 	{
 		this.drawIcon = drawIcon;
 		this.button = button;
-		int textWidth = width - IconSize - 24 - (button is null ? 0 : DrawHelper.ButtonWidth(button.Label) + 16);
+		int textWidth = width - IconSize - 24 - (button is null ? 0 : button.Source.Width * ButtonScale + 16);
 		this.name = DrawHelper.Fit(name, textWidth, Game1.dialogueFont);
 		this.subtitle = DrawHelper.Fit(subtitle, textWidth);
 		this.author = string.IsNullOrWhiteSpace(author) ? "" : DrawHelper.Fit(I18n.Details_Author(author), textWidth);
@@ -40,7 +42,8 @@ internal sealed class HeaderRow : DetailRow
 
 		if (this.button is not null)
 		{
-			DrawHelper.Button(b, this.button.Label, this.ButtonBounds(area), mouse);
+			Rectangle bounds = this.ButtonBounds(area);
+			b.Draw(Game1.mouseCursors2, bounds, this.button.Source, bounds.Contains(mouse) ? Color.Wheat : Color.White);
 		}
 	}
 
@@ -69,7 +72,8 @@ internal sealed class HeaderRow : DetailRow
 
 	private Rectangle ButtonBounds(Rectangle area)
 	{
-		int width = DrawHelper.ButtonWidth(this.button!.Label);
-		return new Rectangle(area.Right - width, area.Y + (IconSize - DrawHelper.ButtonHeight) / 2, width, DrawHelper.ButtonHeight);
+		int width = this.button!.Source.Width * ButtonScale;
+		int height = this.button.Source.Height * ButtonScale;
+		return new Rectangle(area.Right - width, area.Y + (IconSize - height) / 2, width, height);
 	}
 }

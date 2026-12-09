@@ -289,7 +289,7 @@ internal sealed class ModDetails
 
 	private List<DetailRow> BuildRows(InstalledMod mod, int width)
 	{
-		RowButton? config = this.hasConfig(mod) ? new RowButton(I18n.Details_Config(), () => this.openConfig(mod)) : null;
+		RowIconButton? config = this.hasConfig(mod) ? new RowIconButton(Sprites.Cursors2.Configure, I18n.Details_Config(), () => this.openConfig(mod)) : null;
 		// The header already ends with some padding
 		string subtitle = $"{I18n.Details_Version(mod.Version)} · {KindLabel(mod.Kind)}";
 		HeaderRow header = new((b, area) => this.icons.Draw(b, mod, area), mod.Name, subtitle, mod.Author, width, config);

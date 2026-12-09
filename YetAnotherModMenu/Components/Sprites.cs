@@ -18,6 +18,13 @@ internal static class Sprites
 		public static readonly Rectangle ScrollThumb = new(435, 463, 6, 10);
 	}
 
+	/// <summary>Sprites in <c>Game1.mouseCursors2</c>.</summary>
+	public static class Cursors2
+	{
+		/// <summary>The advanced options button in character creation, a wrench on a button.</summary>
+		public static readonly Rectangle Configure = new(154, 154, 20, 20);
+	}
+
 	/// <summary>Status icons in <c>assets/icons.png</c>, drawn in the style of the game's sprites.</summary>
 	public static class Icons
 	{
