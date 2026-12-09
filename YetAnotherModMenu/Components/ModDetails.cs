@@ -51,7 +51,6 @@ internal sealed class ModDetails
 	public void SetBounds(Rectangle area)
 	{
 		this.bounds = area;
-		this.content = new Rectangle(area.X + Padding, area.Y + Padding, area.Width - Padding * 2 - ScrollBar.Width - 12, area.Height - Padding * 2);
 		this.scrollBar.SetBounds(new Rectangle(area.Right - Padding - ScrollBar.Width + 8, area.Y + Padding - 8, ScrollBar.Width, area.Height - Padding * 2 + 16));
 		this.Rebuild();
 	}
@@ -219,6 +218,35 @@ internal sealed class ModDetails
 	{
 		Rectangle? focused = this.focus >= 0 ? this.targets[this.focus].Bounds : null;
 		this.shownRevision = this.catalog.Revision;
+
+		// The text only makes room for the scroll bar when it needs one
+		this.Layout(withScrollBar: false);
+		if (this.rowTops[^1] > this.content.Height)
+		{
+			this.Layout(withScrollBar: true);
+		}
+
+		// Rows move when an update check finishes, so the controller stays on the closest target
+		this.focus = focused is { } old && this.targets.Count > 0
+			? Enumerable.Range(0, this.targets.Count).MinBy(i => DistanceSquared(this.targets[i].Bounds.Center, old.Center))
+			: -1;
+
+		int lastStart = this.rows.Count;
+		int height = 0;
+		while (lastStart > 0 && height + this.rows[lastStart - 1].Height <= this.content.Height)
+		{
+			lastStart--;
+			height += this.rows[lastStart].Height;
+		}
+		this.scrollBar.Total = this.rows.Count;
+		this.scrollBar.Visible = this.rows.Count - lastStart;
+		this.scrollBar.Offset = this.scrollBar.Offset;
+	}
+
+	private void Layout(bool withScrollBar)
+	{
+		int scrollBarWidth = withScrollBar ? ScrollBar.Width + 12 : 0;
+		this.content = new Rectangle(this.bounds.X + Padding, this.bounds.Y + Padding, this.bounds.Width - Padding * 2 - scrollBarWidth, this.bounds.Height - Padding * 2);
 		this.rows = this.content.Width <= 0
 			? new List<DetailRow>()
 			: this.shown switch
@@ -237,22 +265,6 @@ internal sealed class ModDetails
 			Rectangle area = new(this.content.X, this.rowTops[row], this.content.Width, this.rows[row].Height);
 			this.targets.AddRange(this.rows[row].ControllerTargets(area).Select(target => new Target(row, target)));
 		}
-
-		// Rows move when an update check finishes, so the controller stays on the closest target
-		this.focus = focused is { } old && this.targets.Count > 0
-			? Enumerable.Range(0, this.targets.Count).MinBy(i => DistanceSquared(this.targets[i].Bounds.Center, old.Center))
-			: -1;
-
-		int lastStart = this.rows.Count;
-		int height = 0;
-		while (lastStart > 0 && height + this.rows[lastStart - 1].Height <= this.content.Height)
-		{
-			lastStart--;
-			height += this.rows[lastStart].Height;
-		}
-		this.scrollBar.Total = this.rows.Count;
-		this.scrollBar.Visible = this.rows.Count - lastStart;
-		this.scrollBar.Offset = this.scrollBar.Offset;
 	}
 
 	private bool IsVisible(int row)
