@@ -26,8 +26,8 @@ All my Stardew Valley mods in one place.
     <th>Requires</th>
   </tr>
   <tr>
-    <td><img src="more-german-textures/media/icon.png" width="48"></td>
-    <td><a href="more-german-textures">More German Textures</a></td>
+    <td><img src="MoreGermanTextures/media/icon.png" width="48"></td>
+    <td><a href="MoreGermanTextures">More German Textures</a></td>
     <td>Translates textures the game's German translation leaves out and improves existing translated ones.</td>
     <td nowrap>
       <a href="https://www.nexusmods.com/stardewvalley/mods/56488"><img src="https://images.nexusmods.com/favicons/ReskinOrange/favicon-32x32.png" width="16" alt=""> Nexus Mods</a><br>

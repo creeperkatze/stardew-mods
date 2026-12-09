@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to publish, e.g. more-german-textures/v1.0.0'
+        description: 'Tag to publish, e.g. MoreGermanTextures/v1.0.0'
         required: true
 
 permissions:
