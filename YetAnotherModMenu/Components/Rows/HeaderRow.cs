@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewValley;
@@ -56,6 +57,14 @@ internal sealed class HeaderRow : DetailRow
 	public override string? HoverText(Rectangle area, Point mouse)
 	{
 		return this.button is not null && this.ButtonBounds(area).Contains(mouse) ? this.button.HoverText : null;
+	}
+
+	public override IEnumerable<Rectangle> ControllerTargets(Rectangle area)
+	{
+		if (this.button is not null)
+		{
+			yield return this.ButtonBounds(area);
+		}
 	}
 
 	private Rectangle ButtonBounds(Rectangle area)

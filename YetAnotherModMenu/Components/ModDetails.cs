@@ -25,7 +25,10 @@ internal sealed class ModDetails
 	private readonly Action<InstalledMod> select;
 	private readonly Action<InstalledMod> openConfig;
 	private readonly ScrollBar scrollBar = new();
+	private readonly List<Target> targets = new();
 	private List<DetailRow> rows = new();
+	private int[] rowTops = { 0 };
+	private int focus = -1;
 	private ListItem? shown;
 	private int shownRevision = -1;
 	private Rectangle bounds;
@@ -40,6 +43,11 @@ internal sealed class ModDetails
 		this.openConfig = openConfig;
 	}
 
+	public bool HasControllerTarget => this.focus >= 0;
+
+	/// <summary>Where the controller is, or the scroll bar while no target is in view.</summary>
+	public Rectangle? ControllerFocus => this.focus >= 0 ? this.OnScreen(this.targets[this.focus]) : this.scrollBar.IsNeeded ? this.scrollBar.Thumb : null;
+
 	public void SetBounds(Rectangle area)
 	{
 		this.bounds = area;
@@ -52,7 +60,78 @@ internal sealed class ModDetails
 	{
 		this.shown = item;
 		this.scrollBar.Offset = 0;
+		this.focus = -1;
 		this.Rebuild();
+	}
+
+	/// <summary>Moves the controller in from the side, to the target closest in height to where it was or else the first one in view.</summary>
+	/// <returns>Whether there's anything to move to.</returns>
+	public bool EnterFocus(Rectangle? from = null)
+	{
+		List<int> visible = this.VisibleTargets();
+		if (visible.Count == 0)
+		{
+			this.focus = -1;
+		}
+		else
+		{
+			this.focus = from is { } source ? visible.MinBy(i => Math.Abs(this.OnScreen(this.targets[i]).Center.Y - source.Center.Y)) : visible[0];
+		}
+		return this.focus >= 0 || this.scrollBar.IsNeeded;
+	}
+
+	/// <summary>Moves the controller to the next target in the game's direction, or scrolls by a row towards it.</summary>
+	/// <returns>Whether it moved or scrolled.</returns>
+	public bool MoveFocus(int direction)
+	{
+		if (direction is 1 or 3)
+		{
+			int next = this.focus + (direction == 1 ? 1 : -1);
+			if (this.focus < 0 || next < 0 || next >= this.targets.Count || this.targets[next].Row != this.targets[this.focus].Row)
+			{
+				return false;
+			}
+			this.SetFocus(next);
+			return true;
+		}
+
+		bool down = direction == 2;
+		int fromRow = this.focus >= 0 ? this.targets[this.focus].Row : this.scrollBar.Offset;
+		int x = this.focus >= 0 ? this.targets[this.focus].Bounds.Center.X : this.content.Center.X;
+		IEnumerable<int> rowsAhead = this.targets.Select(target => target.Row).Where(row => down ? row > fromRow : row < fromRow);
+		if (rowsAhead.Any())
+		{
+			int row = down ? rowsAhead.Min() : rowsAhead.Max();
+			if (this.IsVisible(row))
+			{
+				this.SetFocus(Enumerable.Range(0, this.targets.Count).Where(i => this.targets[i].Row == row).MinBy(i => Math.Abs(this.targets[i].Bounds.Center.X - x)));
+				return true;
+			}
+		}
+
+		// Text between targets scrolls by row so it can be read on the way
+		int before = this.scrollBar.Offset;
+		this.scrollBar.Offset += down ? 1 : -1;
+		if (this.scrollBar.Offset == before)
+		{
+			return false;
+		}
+		Game1.playSound("shiny4");
+		this.KeepFocusVisible();
+		return true;
+	}
+
+	/// <summary>Moves the controller onto a target in view after scrolling, or onto none if there isn't one.</summary>
+	/// <returns>Whether there's still anything to focus.</returns>
+	public bool KeepFocusVisible()
+	{
+		if (this.focus < 0 || !this.IsVisible(this.targets[this.focus].Row))
+		{
+			List<int> visible = this.VisibleTargets();
+			bool scrolledPast = this.focus >= 0 && this.targets[this.focus].Row < this.scrollBar.Offset;
+			this.focus = visible.Count == 0 ? -1 : this.focus < 0 || scrolledPast ? visible[0] : visible[^1];
+		}
+		return this.focus >= 0 || this.scrollBar.IsNeeded;
 	}
 
 	public void Update()
@@ -138,6 +217,7 @@ internal sealed class ModDetails
 
 	private void Rebuild()
 	{
+		Rectangle? focused = this.focus >= 0 ? this.targets[this.focus].Bounds : null;
 		this.shownRevision = this.catalog.Revision;
 		this.rows = this.content.Width <= 0
 			? new List<DetailRow>()
@@ -147,6 +227,21 @@ internal sealed class ModDetails
 				GroupItem item => this.BuildRows(item.Group, this.content.Width),
 				_ => new List<DetailRow>(),
 			};
+
+		this.rowTops = new int[this.rows.Count + 1];
+		this.targets.Clear();
+		for (int i = 0; i < this.rows.Count; i++)
+		{
+			int row = i;
+			this.rowTops[row + 1] = this.rowTops[row] + this.rows[row].Height;
+			Rectangle area = new(this.content.X, this.rowTops[row], this.content.Width, this.rows[row].Height);
+			this.targets.AddRange(this.rows[row].ControllerTargets(area).Select(target => new Target(row, target)));
+		}
+
+		// Rows move when an update check finishes, so the controller stays on the closest target
+		this.focus = focused is { } old && this.targets.Count > 0
+			? Enumerable.Range(0, this.targets.Count).MinBy(i => DistanceSquared(this.targets[i].Bounds.Center, old.Center))
+			: -1;
 
 		int lastStart = this.rows.Count;
 		int height = 0;
@@ -158,6 +253,38 @@ internal sealed class ModDetails
 		this.scrollBar.Total = this.rows.Count;
 		this.scrollBar.Visible = this.rows.Count - lastStart;
 		this.scrollBar.Offset = this.scrollBar.Offset;
+	}
+
+	private bool IsVisible(int row)
+	{
+		int offset = this.scrollBar.Offset;
+		return row >= offset && this.rowTops[row + 1] - this.rowTops[offset] <= this.content.Height;
+	}
+
+	private List<int> VisibleTargets()
+	{
+		return Enumerable.Range(0, this.targets.Count).Where(i => this.IsVisible(this.targets[i].Row)).ToList();
+	}
+
+	private Rectangle OnScreen(Target target)
+	{
+		return target.Bounds with { Y = target.Bounds.Y - this.rowTops[this.scrollBar.Offset] + this.content.Y };
+	}
+
+	private void SetFocus(int target)
+	{
+		if (target != this.focus)
+		{
+			Game1.playSound("shiny4");
+			this.focus = target;
+		}
+	}
+
+	private static int DistanceSquared(Point a, Point b)
+	{
+		int x = a.X - b.X;
+		int y = a.Y - b.Y;
+		return x * x + y * y;
 	}
 
 	private List<DetailRow> BuildRows(InstalledMod mod, int width)
@@ -330,4 +457,7 @@ internal sealed class ModDetails
 	{
 		Game1.playSound(Shell.Open(target) ? "bigSelect" : "cancel");
 	}
+
+	/// <param name="Bounds">Relative to the top of the first row, not the scroll position.</param>
+	private readonly record struct Target(int Row, Rectangle Bounds);
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -71,6 +72,11 @@ internal sealed class ButtonsRow : DetailRow
 			}
 		}
 		return null;
+	}
+
+	public override IEnumerable<Rectangle> ControllerTargets(Rectangle area)
+	{
+		return this.Layout(area).Select(entry => entry.Bounds);
 	}
 
 	private IEnumerable<(RowButton Button, Rectangle Bounds)> Layout(Rectangle area)

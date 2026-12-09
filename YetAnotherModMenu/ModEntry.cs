@@ -216,9 +216,17 @@ internal sealed class ModEntry : Mod
 
 	private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
 	{
+		if (this.titleButton is null || Game1.activeClickableMenu is not TitleMenu title)
+		{
+			return;
+		}
 		if (this.ShowsTitleButton(out _))
 		{
-			this.titleButton!.Update();
+			this.titleButton.Update(title);
+		}
+		else
+		{
+			this.titleButton.Hide(title);
 		}
 	}
 
@@ -240,8 +248,8 @@ internal sealed class ModEntry : Mod
 
 		if (Game1.activeClickableMenu is TitleMenu)
 		{
-			// The title screen keeps Escape for itself instead of passing it to the open menu
-			if (TitleMenu.subMenu is ModsMenu open && e.Button == SButton.Escape)
+			// The title screen keeps Escape and B for itself instead of passing them to the open menu
+			if (TitleMenu.subMenu is ModsMenu open && Game1.textEntry is null && e.Button is SButton.Escape or SButton.ControllerB)
 			{
 				open.Back();
 				this.Helper.Input.Suppress(e.Button);
@@ -249,7 +257,7 @@ internal sealed class ModEntry : Mod
 			}
 
 			Point cursor = Utility.Vector2ToPoint(e.Cursor.GetScaledScreenPixels());
-			if (e.Button == SButton.MouseLeft && this.ShowsTitleButton(out _) && this.titleButton!.Contains(cursor))
+			if (e.Button is SButton.MouseLeft or SButton.ControllerA && this.ShowsTitleButton(out _) && this.titleButton!.Contains(cursor))
 			{
 				this.Helper.Input.Suppress(e.Button);
 				this.OpenMenu();
@@ -292,6 +300,7 @@ internal sealed class ModEntry : Mod
 			// Same sound as the title screen's about and language buttons
 			Game1.playSound("newArtifact");
 			TitleMenu.subMenu = menu;
+			this.titleButton?.SnapWhenShown();
 		}
 		else
 		{

@@ -38,6 +38,20 @@ internal sealed class ModList
 
 	public ListItem? Selected { get; private set; }
 
+	public Rectangle? SelectedBounds
+	{
+		get
+		{
+			foreach ((ListItem item, Rectangle card) in this.VisibleCards())
+			{
+				if (item.Target == this.Selected?.Target)
+				{
+					return Rectangle.Intersect(card with { Height = CardHeight }, this.cardArea);
+				}
+			}
+			return null;
+		}
+	}
 
 	public void SetBounds(Rectangle area)
 	{
@@ -87,19 +101,21 @@ internal sealed class ModList
 		this.onSelected(item);
 	}
 
-	public void Move(int delta)
+	public bool Move(int delta)
 	{
 		if (this.items.Count == 0)
 		{
-			return;
+			return false;
 		}
 		int index = this.Selected is null ? 0 : this.IndexOf(this.Selected.Target) + delta;
 		ListItem next = this.items[Math.Clamp(index, 0, this.items.Count - 1)];
-		if (next.Target != this.Selected?.Target)
+		if (next.Target == this.Selected?.Target)
 		{
-			Game1.playSound("shiny4");
-			this.Select(next.Target);
+			return false;
 		}
+		Game1.playSound("shiny4");
+		this.Select(next.Target);
+		return true;
 	}
 
 	public bool Contains(Point point)

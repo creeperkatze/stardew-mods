@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -17,5 +19,11 @@ internal abstract class DetailRow
 	public virtual string? HoverText(Rectangle area, Point mouse)
 	{
 		return null;
+	}
+
+	/// <summary>The clickable areas a controller can move to, from left to right.</summary>
+	public virtual IEnumerable<Rectangle> ControllerTargets(Rectangle area)
+	{
+		return Enumerable.Empty<Rectangle>();
 	}
 }

@@ -87,6 +87,32 @@ internal sealed class RichTextRow : DetailRow
 		return this.RunAt(area, mouse)?.Url;
 	}
 
+	// Each word is its own run, so the words of one link are joined into one target
+	public override IEnumerable<Rectangle> ControllerTargets(Rectangle area)
+	{
+		Rectangle? link = null;
+		string? url = null;
+		foreach (Run run in this.runs)
+		{
+			Rectangle bounds = new(area.X + run.X, area.Y, run.Width, DrawHelper.LineHeight);
+			if (link is { } current && run.Url == url)
+			{
+				link = Rectangle.Union(current, bounds);
+				continue;
+			}
+			if (link is { } done)
+			{
+				yield return done;
+			}
+			link = run.Url is null ? null : bounds;
+			url = run.Url;
+		}
+		if (link is { } last)
+		{
+			yield return last;
+		}
+	}
+
 	private static IEnumerable<(string Word, string? Url, bool SpaceBefore)> Words(IEnumerable<TextSpan> spans)
 	{
 		bool space = false;

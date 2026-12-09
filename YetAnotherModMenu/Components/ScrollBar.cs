@@ -29,7 +29,7 @@ internal sealed class ScrollBar
 
 	public bool IsNeeded => this.MaxOffset > 0;
 
-	private Rectangle Thumb
+	public Rectangle Thumb
 	{
 		get
 		{

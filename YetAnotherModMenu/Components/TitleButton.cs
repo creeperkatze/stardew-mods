@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
@@ -16,18 +18,25 @@ internal sealed class TitleButton
 	private const int ButtonGap = 23;
 	private const int IconGap = 2;
 
+	// Away from the game's IDs and Generic Mod Config Menu's 509800
+	private const int ControllerId = 4_096_210;
+
 	private readonly IGameContentHelper content;
 	private readonly ModCatalog catalog;
 	private readonly List<(Rectangle Area, int Gap)> takenAreas = new();
 	private readonly ClickableTextureComponent button;
 	private UpdateState status;
 	private int statusRevision = -1;
+	private bool snapWhenShown;
 
 	public TitleButton(IGameContentHelper content, IModRegistry registry, ModCatalog catalog)
 	{
 		this.content = content;
 		this.catalog = catalog;
-		this.button = new ClickableTextureComponent(Rectangle.Empty, null, Sprites.TitleButton.Normal, Scale);
+		this.button = new ClickableTextureComponent(Rectangle.Empty, null, Sprites.TitleButton.Normal, Scale)
+		{
+			myID = ControllerId,
+		};
 
 		// Both mods put their buttons at fixed places in the same corner
 		if (registry.IsLoaded("spacechase0.GenericModConfigMenu"))
@@ -56,9 +65,21 @@ internal sealed class TitleButton
 		return this.button.containsPoint(point.X, point.Y);
 	}
 
-	public void Update()
+	/// <summary>Moves the controller back onto the button once it shows again, like the title screen does for its About button.</summary>
+	public void SnapWhenShown()
+	{
+		this.snapWhenShown = true;
+	}
+
+	public void Hide(TitleMenu title)
+	{
+		title.allClickableComponents?.Remove(this.button);
+	}
+
+	public void Update(TitleMenu title)
 	{
 		this.button.bounds = this.Bounds();
+		this.LinkControllerNavigation(title);
 
 		int x = Game1.getMouseX();
 		int y = Game1.getMouseY();
@@ -85,6 +106,52 @@ internal sealed class TitleButton
 		// Sticks out of the top right corner
 		Rectangle bounds = this.button.bounds;
 		StatusIcons.Draw(b, this.status, new Point(bounds.Right - 8, bounds.Y - bounds.Height / 3 + StatusIcons.Size * 3 / 2), 3);
+	}
+
+	// The title screen rebuilds its controller targets now and then, so this runs every tick
+	private void LinkControllerNavigation(TitleMenu title)
+	{
+		if (title.allClickableComponents is not { } components)
+		{
+			return;
+		}
+		if (!components.Contains(this.button))
+		{
+			components.Add(this.button);
+		}
+		if (title.getComponentWithID(TitleMenu.region_newButton) is { } newGame)
+		{
+			LinkCorner(components, newGame);
+		}
+		if (this.snapWhenShown)
+		{
+			this.snapWhenShown = false;
+			if (Game1.options.SnappyMenus)
+			{
+				title.setCurrentlySnappedComponentTo(ControllerId);
+				title.snapCursorToCurrentSnappedComponent();
+			}
+		}
+	}
+
+	// Other mods put buttons in this corner too, like Generic Mod Config Menu, so they're linked into one column
+	private static void LinkCorner(List<ClickableComponent> components, ClickableComponent newGame)
+	{
+		List<ClickableComponent> column = components
+			.Where(component => component.bounds.Center.X < newGame.bounds.X && component.bounds.Center.Y > Game1.uiViewport.Height / 2)
+			.OrderBy(component => component.bounds.Y)
+			.ToList();
+		if (column.Count == 0)
+		{
+			return;
+		}
+		for (int i = 0; i < column.Count; i++)
+		{
+			column[i].upNeighborID = i > 0 ? column[i - 1].myID : TitleMenu.region_muteMusic;
+			column[i].downNeighborID = i < column.Count - 1 ? column[i + 1].myID : -1;
+			column[i].rightNeighborID = TitleMenu.region_newButton;
+		}
+		newGame.leftNeighborID = column.MinBy(component => Math.Abs(component.bounds.Center.Y - newGame.bounds.Center.Y))!.myID;
 	}
 
 	// The lowest free place in the corner above the other mods' buttons

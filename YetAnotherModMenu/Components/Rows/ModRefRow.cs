@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewValley;
@@ -66,6 +67,14 @@ internal sealed class ModRefRow : DetailRow
 	public override string? HoverText(Rectangle area, Point mouse)
 	{
 		return this.icon is not null && this.IconBounds(area).Contains(mouse) ? this.icon.HoverText : null;
+	}
+
+	public override IEnumerable<Rectangle> ControllerTargets(Rectangle area)
+	{
+		if (this.target is not null)
+		{
+			yield return this.TextBounds(area);
+		}
 	}
 
 	private Rectangle TextBounds(Rectangle area)

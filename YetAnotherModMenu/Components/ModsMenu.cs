@@ -30,6 +30,7 @@ internal sealed class ModsMenu : IClickableMenu
 	private string appliedSearch = "";
 	private int appliedRevision = -1;
 	private Rectangle filterButton;
+	private FocusArea focus = FocusArea.List;
 
 	public ModsMenu(ModCatalog catalog, ModIcons icons, GenericModConfigMenuIntegration? configMenu, Func<ModConfig> config)
 	{
@@ -50,6 +51,18 @@ internal sealed class ModsMenu : IClickableMenu
 		this.list = new ModList(icons, this.details.Show, this.ToggleGroup);
 		this.LayoutMenu();
 		this.ApplyFilter();
+		if (Game1.options.SnappyMenus)
+		{
+			this.snapToDefaultClickableComponent();
+		}
+	}
+
+	private enum FocusArea
+	{
+		Search,
+		Filter,
+		List,
+		Details,
 	}
 
 	private static bool OnTitleScreen => Game1.activeClickableMenu is TitleMenu;
@@ -59,6 +72,11 @@ internal sealed class ModsMenu : IClickableMenu
 		if (this.search.Selected)
 		{
 			this.search.Selected = false;
+			return;
+		}
+		if (Game1.options.gamepadControls && this.focus == FocusArea.Details)
+		{
+			this.SetFocus(FocusArea.List);
 			return;
 		}
 		this.Close();
@@ -92,10 +110,70 @@ internal sealed class ModsMenu : IClickableMenu
 			this.ApplyFilter();
 		}
 		this.details.Update();
+
+		// Without a keyboard the search box is only selected while the game's on-screen keyboard is open
+		if (Game1.options.gamepadControls && Game1.textEntry is null)
+		{
+			this.search.Selected = false;
+		}
+		if (this.focus == FocusArea.Details && !this.details.KeepFocusVisible())
+		{
+			this.focus = FocusArea.List;
+		}
+		// Keeps the cursor on the focus while the list and details move under it
+		if (Game1.options.SnappyMenus && Game1.textEntry is null)
+		{
+			this.snapCursorToCurrentSnappedComponent();
+		}
+	}
+
+	// Keeps the focus where it was, like on the Configure button when coming back from a config menu
+	public override void snapToDefaultClickableComponent()
+	{
+		if (this.focus == FocusArea.Details && !this.details.KeepFocusVisible())
+		{
+			this.focus = FocusArea.List;
+		}
+		if (this.focus == FocusArea.List && this.list.Selected is null)
+		{
+			this.focus = FocusArea.Search;
+		}
+		this.snapCursorToCurrentSnappedComponent();
+	}
+
+	public override void snapCursorToCurrentSnappedComponent()
+	{
+		if (this.FocusBounds() is not { } bounds)
+		{
+			return;
+		}
+		Point cursor = new(bounds.Right - bounds.Width / 4, bounds.Bottom - bounds.Height / 4);
+		if (Math.Abs(Game1.getMouseX(ui_scale: true) - cursor.X) > 1 || Math.Abs(Game1.getMouseY(ui_scale: true) - cursor.Y) > 1)
+		{
+			Game1.setMousePosition(cursor, ui_scale: true);
+		}
 	}
 
 	public override void receiveLeftClick(int x, int y, bool playSound = true)
 	{
+		if (IsHeldRepeat(Buttons.A))
+		{
+			return;
+		}
+		if (Game1.options.SnappyMenus)
+		{
+			if (this.focus == FocusArea.Search)
+			{
+				this.OpenSearch();
+				return;
+			}
+			// The cursor rests on the scroll bar while no link or button is in view
+			if (this.focus == FocusArea.Details && !this.details.HasControllerTarget)
+			{
+				return;
+			}
+		}
+
 		Point point = new(x, y);
 		this.search.Update();
 		if (this.filterButton.Contains(point))
@@ -105,6 +183,11 @@ internal sealed class ModsMenu : IClickableMenu
 		else if (this.list.Contains(point))
 		{
 			this.list.Click(point);
+			// A on a group opens or closes it instead
+			if (Game1.options.SnappyMenus && this.focus == FocusArea.List && this.list.Selected is ModItem && this.details.EnterFocus() && this.details.HasControllerTarget)
+			{
+				this.SetFocus(FocusArea.Details);
+			}
 		}
 		else if (this.details.Contains(point))
 		{
@@ -114,7 +197,7 @@ internal sealed class ModsMenu : IClickableMenu
 
 	public override void receiveRightClick(int x, int y, bool playSound = true)
 	{
-		if (this.filterButton.Contains(x, y))
+		if (!IsHeldRepeat(Buttons.X) && this.filterButton.Contains(x, y))
 		{
 			this.CycleFilter(-1);
 		}
@@ -135,6 +218,12 @@ internal sealed class ModsMenu : IClickableMenu
 	public override void receiveScrollWheelAction(int direction)
 	{
 		int steps = direction > 0 ? -1 : 1;
+		// The right stick always scrolls the details, the list follows the selection
+		if (Game1.options.SnappyMenus)
+		{
+			this.details.Scroll(steps);
+			return;
+		}
 		Point mouse = new(Game1.getMouseX(), Game1.getMouseY());
 		if (this.list.Contains(mouse))
 		{
@@ -153,6 +242,16 @@ internal sealed class ModsMenu : IClickableMenu
 			if (key is Keys.Escape or Keys.Enter)
 			{
 				this.search.Selected = false;
+			}
+			return;
+		}
+
+		// The game passes gamepad buttons on as the keys they're bound to as well, and repeats held directions
+		if (Game1.options.gamepadControls)
+		{
+			if (Game1.options.SnappyMenus && Direction(key) is { } direction)
+			{
+				this.MoveFocus(direction);
 			}
 			return;
 		}
@@ -190,21 +289,15 @@ internal sealed class ModsMenu : IClickableMenu
 	{
 		switch (button)
 		{
-			// The title screen handles B itself
+			// The title screen's B is handled in ModEntry
 			case Buttons.B when !OnTitleScreen:
 				this.Back();
 				break;
-			case Buttons.DPadUp or Buttons.LeftThumbstickUp:
-				this.list.Move(-1);
+			case Buttons.Start:
+				this.Close();
 				break;
-			case Buttons.DPadDown or Buttons.LeftThumbstickDown:
-				this.list.Move(1);
-				break;
-			case Buttons.DPadLeft or Buttons.LeftThumbstickLeft:
-				this.ExpandSelected(false);
-				break;
-			case Buttons.DPadRight or Buttons.LeftThumbstickRight:
-				this.ExpandSelected(true);
+			case Buttons.Y:
+				this.OpenSearch();
 				break;
 			case Buttons.LeftShoulder:
 				this.CycleFilter(-1);
@@ -212,12 +305,32 @@ internal sealed class ModsMenu : IClickableMenu
 			case Buttons.RightShoulder:
 				this.CycleFilter(1);
 				break;
-			case Buttons.RightThumbstickUp:
-				this.details.Scroll(-1);
+			case Buttons.LeftTrigger:
+				this.PageList(-5);
 				break;
-			case Buttons.RightThumbstickDown:
-				this.details.Scroll(1);
+			case Buttons.RightTrigger:
+				this.PageList(5);
 				break;
+		}
+
+		// Controller-style menus move through receiveKeyPress instead, and the left stick moves the cursor without them
+		if (!Game1.options.SnappyMenus)
+		{
+			switch (button)
+			{
+				case Buttons.DPadUp:
+					this.list.Move(-1);
+					break;
+				case Buttons.DPadDown:
+					this.list.Move(1);
+					break;
+				case Buttons.DPadLeft:
+					this.ExpandSelected(false);
+					break;
+				case Buttons.DPadRight:
+					this.ExpandSelected(true);
+					break;
+			}
 		}
 	}
 
@@ -285,6 +398,140 @@ internal sealed class ModsMenu : IClickableMenu
 
 		this.list.SetBounds(new Rectangle(inner.X, inner.Y + SearchHeight + 20, listWidth, inner.Height - SearchHeight - 20));
 		this.details.SetBounds(new Rectangle(inner.X + listWidth + Gap, inner.Y, inner.Width - listWidth - Gap, inner.Height));
+	}
+
+	// The game keeps clicking while A or X is held
+	private static bool IsHeldRepeat(Buttons button)
+	{
+		return Game1.options.gamepadControls && Game1.oldPadState.IsButtonDown(button);
+	}
+
+	private static int? Direction(Keys key)
+	{
+		if (Game1.options.doesInputListContain(Game1.options.moveUpButton, key))
+		{
+			return 0;
+		}
+		if (Game1.options.doesInputListContain(Game1.options.moveRightButton, key))
+		{
+			return 1;
+		}
+		if (Game1.options.doesInputListContain(Game1.options.moveDownButton, key))
+		{
+			return 2;
+		}
+		if (Game1.options.doesInputListContain(Game1.options.moveLeftButton, key))
+		{
+			return 3;
+		}
+		return null;
+	}
+
+	/// <summary>Moves the controller in the game's direction: 0 is up, then clockwise.</summary>
+	private void MoveFocus(int direction)
+	{
+		switch (this.focus)
+		{
+			case FocusArea.Search:
+				if (direction == 1)
+				{
+					this.SetFocus(FocusArea.Filter);
+				}
+				else if (direction == 2 && this.list.Selected is not null)
+				{
+					this.SetFocus(FocusArea.List);
+				}
+				break;
+
+			case FocusArea.Filter:
+				if (direction == 3)
+				{
+					this.SetFocus(FocusArea.Search);
+				}
+				else if (direction == 1)
+				{
+					this.EnterDetails(this.filterButton);
+				}
+				else if (direction == 2 && this.list.Selected is not null)
+				{
+					this.SetFocus(FocusArea.List);
+				}
+				break;
+
+			case FocusArea.List:
+				if (direction == 0 && !this.list.Move(-1))
+				{
+					this.SetFocus(FocusArea.Search);
+				}
+				else if (direction == 2)
+				{
+					this.list.Move(1);
+				}
+				else if (direction == 3)
+				{
+					this.ExpandSelected(false);
+				}
+				else if (direction == 1 && this.list.Selected is GroupItem { Group: var group } && !this.IsExpanded(group))
+				{
+					this.ToggleGroup(group);
+				}
+				else if (direction == 1 && this.list.SelectedBounds is { } card)
+				{
+					this.EnterDetails(card);
+				}
+				break;
+
+			case FocusArea.Details:
+				if (!this.details.MoveFocus(direction) && direction == 3)
+				{
+					this.SetFocus(FocusArea.List);
+				}
+				break;
+		}
+	}
+
+	private void SetFocus(FocusArea area)
+	{
+		if (area != this.focus)
+		{
+			Game1.playSound("shiny4");
+			this.focus = area;
+		}
+	}
+
+	private void EnterDetails(Rectangle from)
+	{
+		if (this.details.EnterFocus(from))
+		{
+			this.SetFocus(FocusArea.Details);
+		}
+	}
+
+	private Rectangle? FocusBounds()
+	{
+		return this.focus switch
+		{
+			FocusArea.Search => new Rectangle(this.search.X, this.search.Y, this.search.Width, this.search.Height),
+			FocusArea.Filter => this.filterButton,
+			FocusArea.List => this.list.SelectedBounds,
+			_ => this.details.ControllerFocus,
+		};
+	}
+
+	private void PageList(int delta)
+	{
+		this.list.Move(delta);
+		if (this.list.Selected is not null)
+		{
+			this.focus = FocusArea.List;
+		}
+	}
+
+	private void OpenSearch()
+	{
+		this.focus = FocusArea.Search;
+		this.search.Selected = true;
+		Game1.showTextEntry(this.search);
 	}
 
 	private void CycleFilter(int direction)
