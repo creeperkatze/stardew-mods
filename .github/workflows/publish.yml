@@ -66,3 +66,57 @@ jobs:
           changelog: ${{ steps.info.outputs.changelog }}
           archive_existing_version: true
           update_mod_version: true
+
+  curseforge:
+    name: CurseForge
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+      CURSEFORGE_API: https://stardewvalley.curseforge.com/api
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_API_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Upload to CurseForge
+        run: |
+          mod="${TAG%%/*}"
+          version="${TAG#*/v}"
+          if [ ! -f "$mod/curseforge.json" ]; then
+            echo "::notice::$mod has no curseforge.json, so it isn't uploaded to CurseForge"
+            exit 0
+          fi
+          project="$(jq -r '.projectId // empty' "$mod/curseforge.json")"
+          test -n "$project" || { echo "::error::$mod/curseforge.json has no projectId"; exit 1; }
+          test -n "$CURSEFORGE_TOKEN" || { echo "::error::The CURSEFORGE_API_TOKEN secret isn't set"; exit 1; }
+
+          gh release download "$TAG" --pattern "$mod-$version.zip" --dir dist
+          set -- "$mod"/*/manifest.json
+          name="$(jq -r .Name "$1")"
+          changelog="$(gh release view "$TAG" --json body --jq .body)"
+          case "$version" in
+            *-alpha*) release_type=alpha ;;
+            *-*) release_type=beta ;;
+            *) release_type=release ;;
+          esac
+
+          curl -sSf -H "X-Api-Token: $CURSEFORGE_TOKEN" "$CURSEFORGE_API/game/versions" > versions.json
+          game_version="$(jq -r '.[].name | select(test("^[0-9]+(\\.[0-9]+)+$"))' versions.json | sort -V | tail -n 1)"
+          test -n "$game_version" || { echo "::error::CurseForge lists no game versions"; exit 1; }
+          game_version_id="$(jq --arg name "$game_version" '[.[] | select(.name == $name) | .id][0]' versions.json)"
+          echo "Game version: $game_version"
+
+          metadata="$(jq -n \
+            --arg changelog "$changelog" \
+            --arg displayName "$name $version" \
+            --arg releaseType "$release_type" \
+            --argjson gameVersion "$game_version_id" \
+            '{changelog: $changelog, changelogType: "markdown", displayName: $displayName, releaseType: $releaseType, gameVersions: [$gameVersion]}')"
+          curl -sS --fail-with-body \
+            -H "X-Api-Token: $CURSEFORGE_TOKEN" \
+            --form-string "metadata=$metadata" \
+            -F "file=@dist/$mod-$version.zip" \
+            "$CURSEFORGE_API/projects/$project/upload-file"
