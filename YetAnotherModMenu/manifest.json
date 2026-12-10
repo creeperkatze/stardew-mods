@@ -2,7 +2,7 @@
     "Name": "Yet Another Mod Menu",
     "Author": "Creeperkatze",
     "Version": "1.0.0",
-    "Description": "Adds a menu that lists your installed mods with their details, links and available updates.",
+    "Description": "All your mods in one menu. View their details and links, configure them and find out which ones have updates available.",
     "UniqueID": "Creeperkatze.YetAnotherModMenu",
     "EntryDll": "YetAnotherModMenu.dll",
     "MinimumApiVersion": "4.0.0",
