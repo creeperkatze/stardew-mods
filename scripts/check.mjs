@@ -1,16 +1,25 @@
 import { existsSync } from 'node:fs';
 import { basename } from 'node:path';
-import { filesIn, modsFrom, packDir, readJson } from './lib.mjs';
+import {
+	contentPatcher,
+	csprojOf,
+	csprojProperty,
+	filesIn,
+	mainPart,
+	modsFrom,
+	partsOf,
+	readJson,
+} from './lib.mjs';
 
 // Usage: node scripts/check.mjs [mod...]
-const contentPatcher = 'Pathoschild.ContentPatcher';
-let mod;
+// The mod or, in a mod with several parts, the part being checked
+let scope;
 let errors = 0;
 const error = (message) => {
 	errors++;
-	console.error(`${mod}: error: ${message}`);
+	console.error(`${scope}: error: ${message}`);
 };
-const warn = (message) => console.warn(`${mod}: warning: ${message}`);
+const warn = (message) => console.warn(`${scope}: warning: ${message}`);
 
 const parse = (path) => {
 	try {
@@ -26,20 +35,37 @@ const list = (text) =>
 		.map((value) => value.trim())
 		.filter(Boolean);
 
-const checkManifest = (manifest, pack) => {
+const checkManifest = (manifest, mod, part) => {
 	for (const field of ['Name', 'Author', 'Version', 'Description', 'UniqueID']) {
 		if (!manifest[field]) error(`manifest.json has no ${field}`);
 	}
 	if (!/^\d+\.\d+\.\d+$/.test(manifest.Version)) {
 		error(`manifest.json Version ${manifest.Version} is not x.y.z`);
 	}
-	const folder =
-		(manifest.ContentPackFor?.UniqueID === contentPatcher ? '[CP] ' : '') + manifest.Name;
-	if (basename(pack) !== folder) {
-		error(`the pack folder should be named "${folder}" after its manifest`);
-	}
 	if (manifest.UpdateKeys?.some((key) => key.includes('?'))) {
 		warn(`manifest.json has a placeholder update key: ${manifest.UpdateKeys}`);
+	}
+	if (part === mod) {
+		const assembly = csprojProperty(mod, 'AssemblyName', basename(csprojOf(mod), '.csproj'));
+		if (manifest.EntryDll !== `${assembly}.dll`) {
+			error(`manifest.json EntryDll should be ${assembly}.dll`);
+		}
+		if (csprojProperty(mod, 'ModFolderName', assembly) !== manifest.Name) {
+			error(
+				`the .csproj should set <ModFolderName>${manifest.Name}</ModFolderName> after its manifest`,
+			);
+		}
+		return;
+	}
+	if (!manifest.ContentPackFor?.UniqueID) error('manifest.json has no ContentPackFor');
+	const prefix = manifest.ContentPackFor?.UniqueID === contentPatcher ? '[CP]' : '[...]';
+	const folder = basename(part);
+	if (
+		prefix === '[CP]'
+			? folder !== `[CP] ${manifest.Name}`
+			: !/^\[[^\]]+\] /.test(folder) || !folder.endsWith(`] ${manifest.Name}`)
+	) {
+		error(`the pack folder should be named "${prefix} ${manifest.Name}" after its manifest`);
 	}
 };
 
@@ -98,6 +124,8 @@ const checkPatches = (pack, changes, tokens) => {
 	}
 	if (existsSync(`${pack}/assets`)) {
 		for (const file of filesIn(`${pack}/assets`)) {
+			// Files starting with a dot aren't released
+			if (file.split('/').some((part) => part.startsWith('.'))) continue;
 			if (!used.has(`assets/${file}`)) warn(`assets/${file} isn't used by any patch`);
 		}
 	}
@@ -126,20 +154,47 @@ const checkTranslations = (pack, config) => {
 	}
 };
 
-for (mod of modsFrom(process.argv.slice(2))) {
-	const pack = packDir(mod);
-	const manifest = parse(`${pack}/manifest.json`);
-	if (!manifest) continue;
-	checkManifest(manifest, pack);
+const checkPart = (mod, part) => {
+	const manifest = parse(`${part}/manifest.json`);
+	if (!manifest) return;
+	checkManifest(manifest, mod, part);
 	if (manifest.ContentPackFor?.UniqueID !== contentPatcher) {
-		console.log(`${mod}: not a Content Patcher pack, only the manifest was checked`);
-		continue;
+		checkTranslations(part, {});
+		console.log(`${scope}: checked the manifest and i18n`);
+		return manifest;
 	}
-	const content = parse(`${pack}/content.json`);
-	if (!content) continue;
-	const used = checkPatches(pack, content.Changes ?? [], tokenValues(content));
-	checkTranslations(pack, content.ConfigSchema ?? {});
-	console.log(`${mod}: checked ${used.size} asset paths`);
+	const content = parse(`${part}/content.json`);
+	if (!content) return manifest;
+	const used = checkPatches(part, content.Changes ?? [], tokenValues(content));
+	checkTranslations(part, content.ConfigSchema ?? {});
+	console.log(`${scope}: checked ${used.size} asset paths`);
+	return manifest;
+};
+
+for (const mod of modsFrom(process.argv.slice(2))) {
+	const parts = partsOf(mod);
+	if (csprojOf(mod) && parts[0] !== mod) {
+		scope = mod;
+		error('a C# mod needs a manifest.json next to its .csproj');
+	}
+	const manifests = parts.map((part) => {
+		scope = parts.length > 1 ? part : mod;
+		return checkPart(mod, part);
+	});
+	scope = mod;
+	const { Version } = manifests[parts.indexOf(mainPart(mod))] ?? {};
+	const ids = new Set();
+	manifests.forEach((manifest, index) => {
+		if (!manifest) return;
+		if (manifest.Version !== Version) {
+			error(
+				`${parts[index]} has version ${manifest.Version}, not ${Version} like ${mainPart(mod)}`,
+			);
+		}
+		if (ids.has(manifest.UniqueID))
+			error(`more than one part has the UniqueID ${manifest.UniqueID}`);
+		ids.add(manifest.UniqueID);
+	});
 }
 
 if (errors) process.exit(1);

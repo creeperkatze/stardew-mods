@@ -37,13 +37,12 @@ jobs:
         run: |
           mod="${TAG%%/*}"
           version="${TAG#*/v}"
-          set -- "$mod"/*/manifest.json
-          test -f "$1" || { echo "::error::No mod named $mod"; exit 1; }
-          test "$(jq -r .Version "$1")" = "$version" || { echo "::error::$TAG doesn't match Version in $1"; exit 1; }
+          manifest_version="$(node scripts/info.mjs "$mod" Version)"
+          test "$manifest_version" = "$version" || { echo "::error::$TAG doesn't match Version $manifest_version of $mod"; exit 1; }
           awk -v heading="## [$version]" 'index($0, heading) == 1 { found = 1; next } /^## / { found = 0 } found' "$mod/CHANGELOG.md" > notes.md
           test -n "$(tr -d '[:space:]' < notes.md)" || { echo "::error::No changelog for $version in $mod/CHANGELOG.md"; exit 1; }
           echo "zip=$mod-$version.zip" >> "$GITHUB_OUTPUT"
-          echo "name=$(jq -r .Name "$1") $version" >> "$GITHUB_OUTPUT"
+          echo "name=$(node scripts/info.mjs "$mod" Name) $version" >> "$GITHUB_OUTPUT"
 
       - name: Download zips
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2

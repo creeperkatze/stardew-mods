@@ -31,3 +31,6 @@ _ReSharper*/
 
 # Node
 node_modules/
+
+# Written by SMAPI into linked content packs
+config.json

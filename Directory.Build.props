@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <GameModsPath>$(MSBuildProjectDirectory)\bin\Mods</GameModsPath>
+    <EnableModZip>false</EnableModZip>
+  </PropertyGroup>
+</Project>

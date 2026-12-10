@@ -11,7 +11,7 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { crc32, deflateSync } from 'node:zlib';
-import { fail, filesIn, modsFrom, packDir, readJson } from './lib.mjs';
+import { fail, filesIn, mainPart, modsFrom, readJson } from './lib.mjs';
 
 // Usage: node scripts/export.mjs [mod...]
 const chunk = (type, data) => {
@@ -70,7 +70,7 @@ if (!mods.length) fail('No mod with pdn/export.json');
 
 for (const mod of mods) {
 	const config = readJson(`${mod}/pdn/export.json`);
-	const assets = `${packDir(mod)}/assets`;
+	const assets = `${config.pack ? `${mod}/${config.pack}` : mainPart(mod)}/assets`;
 	const exported = new Set();
 	const dump = mkdtempSync(join(tmpdir(), 'pdn-'));
 	const counts = { written: 0, unchanged: 0, removed: 0 };

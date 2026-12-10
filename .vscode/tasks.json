@@ -31,7 +31,12 @@
             "id": "mod",
             "type": "pickString",
             "description": "Mod",
-            "options": ["MoreGermanTextures", "GermanRSVTextures", "GermanSVETextures"],
+            "options": [
+                "MoreGermanTextures",
+                "GermanRSVTextures",
+                "GermanSVETextures",
+                "YetAnotherModMenu"
+            ],
             "default": "MoreGermanTextures"
         }
     ]

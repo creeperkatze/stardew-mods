@@ -45,8 +45,8 @@ jobs:
           gh release download "$TAG" --pattern "$mod-$version.zip" --dir dist
           echo "zip=dist/$mod-$version.zip" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          set -- "$mod"/*/manifest.json
-          echo "name=$(jq -r .Name "$1")" >> "$GITHUB_OUTPUT"
+          name="$(gh release view "$TAG" --json name --jq .name)"
+          echo "name=${name% "$version"}" >> "$GITHUB_OUTPUT"
           {
             echo 'changelog<<EOF'
             gh release view "$TAG" --json body --jq .body | sed -e '/^#/d' -e 's/^[-*] //' -e '/^[[:space:]]*$/d'
@@ -94,8 +94,7 @@ jobs:
           test -n "$CURSEFORGE_TOKEN" || { echo "::error::The CURSEFORGE_API_TOKEN secret isn't set"; exit 1; }
 
           gh release download "$TAG" --pattern "$mod-$version.zip" --dir dist
-          set -- "$mod"/*/manifest.json
-          name="$(jq -r .Name "$1")"
+          name="$(gh release view "$TAG" --json name --jq .name)"
           changelog="$(gh release view "$TAG" --json body --jq .body)"
           case "$version" in
             *-alpha*) release_type=alpha ;;
@@ -111,7 +110,7 @@ jobs:
 
           metadata="$(jq -n \
             --arg changelog "$changelog" \
-            --arg displayName "$name $version" \
+            --arg displayName "$name" \
             --arg releaseType "$release_type" \
             --argjson gameVersion "$game_version_id" \
             '{changelog: $changelog, changelogType: "markdown", displayName: $displayName, releaseType: $releaseType, gameVersions: [$gameVersion]}')"

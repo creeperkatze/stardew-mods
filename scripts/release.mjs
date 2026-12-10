@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { allMods, fail, packDir } from './lib.mjs';
+import { allMods, fail, mainPart, partsOf } from './lib.mjs';
 
 // Usage: node scripts/release.mjs <patch|minor|major|x.y.z> <mod> [--dry-run]
 const args = process.argv.slice(2);
@@ -15,7 +15,9 @@ if (!bump || !allMods.includes(mod)) {
 	);
 }
 
-const manifestPath = `${packDir(mod)}/manifest.json`;
+// Every part of a mod has its version
+const manifestPaths = partsOf(mod).map((part) => `${part}/manifest.json`);
+const manifestPath = `${mainPart(mod)}/manifest.json`;
 const changelogPath = `${mod}/CHANGELOG.md`;
 
 const manifest = readFileSync(manifestPath, 'utf8');
@@ -49,8 +51,10 @@ writeFileSync(
 	changelogPath,
 	changelog.replace('## [Unreleased]', `## [Unreleased]\n\n## [${next}] - ${date}`),
 );
-writeFileSync(manifestPath, manifest.replace(versionPattern, `$1${next}"`));
-git('add', manifestPath, changelogPath);
+for (const path of manifestPaths) {
+	writeFileSync(path, readFileSync(path, 'utf8').replace(versionPattern, `$1${next}"`));
+}
+git('add', ...manifestPaths, changelogPath);
 git('commit', '-m', `chore(${mod}): release ${next}`);
 git('tag', '-a', tag, '-m', `chore(${mod}): release ${next}`);
 git('push', '--atomic', 'origin', 'HEAD', `refs/tags/${tag}`);

@@ -1,0 +1,11 @@
+<Project>
+  <ItemGroup Condition="'$(BundleContentPacks)' == 'true'">
+    <_ContentPackManifest Include="*/manifest.json" Exclude="bin/**;obj/**" />
+    <ContentPacks
+      Include="@(_ContentPackManifest->DirectoryName())"
+      ValidateManifest="false"
+      IgnoreModFilePaths="config.json"
+      IgnoreModFilePatterns="(^|[/\\])\."
+    />
+  </ItemGroup>
+</Project>

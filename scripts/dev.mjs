@@ -1,64 +1,61 @@
-import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { basename, dirname, resolve } from 'node:path';
-import { allMods, codeMods, csprojOf, fail, packDir, readJson } from './lib.mjs';
+import { spawn } from 'node:child_process';
+import { existsSync, lstatSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { basename, resolve } from 'node:path';
+import {
+	csprojOf,
+	csprojProperty,
+	dotnetBuild,
+	fail,
+	gamePath,
+	manifestOf,
+	modsFrom,
+	packsOf,
+	readJson,
+} from './lib.mjs';
 
 // Usage: node scripts/dev.mjs [mod...] [--no-launch] [--remove]
 const args = process.argv.slice(2);
 const remove = args.includes('--remove');
 const launch = !remove && !args.includes('--no-launch');
-const game =
-	process.env.STARDEW_PATH ?? 'C:/Program Files (x86)/Steam/steamapps/common/Stardew Valley';
-if (!existsSync(`${game}/Mods`)) {
-	fail(`No Mods folder in ${game}. Set STARDEW_PATH to the game folder.`);
-}
-
-const names = args.filter((argument) => !argument.startsWith('--'));
-for (const mod of names) {
-	if (!allMods.includes(mod) && !codeMods.includes(mod)) {
-		fail(`No mod named ${mod}. Mods: ${[...allMods, ...codeMods].join(', ')}`);
-	}
-}
-const mods = names.length ? names : [...allMods, ...codeMods];
-
-for (const mod of mods.filter((mod) => allMods.includes(mod))) {
-	const pack = packDir(mod);
-	const link = `${game}/Mods/${basename(pack)}`;
-	const existing = lstatSync(link, { throwIfNoEntry: false });
-	if (existing && !existing.isSymbolicLink()) {
-		fail(`${link} is an installed copy. Remove it first.`);
-	}
-	if (existing) rmSync(link);
-	if (!remove) symlinkSync(resolve(pack), link, 'junction');
-	console.log(`${mod}: ${remove ? 'removed' : 'linked'} ${link}`);
-}
-
-// ModBuildConfig copies a C# mod into the Mods folder when it builds
-for (const mod of mods.filter((mod) => codeMods.includes(mod))) {
-	const csproj = csprojOf(mod);
-	if (remove) {
-		const folderName =
-			readFileSync(csproj, 'utf8').match(/<ModFolderName>(.*?)<\/ModFolderName>/)?.[1] ??
-			basename(csproj, '.csproj');
-		rmSync(`${game}/Mods/${folderName}`, { recursive: true, force: true });
-		console.log(`${mod}: removed ${game}/Mods/${folderName}`);
-		continue;
-	}
-	const build = spawnSync(
-		'dotnet',
-		['build', csproj, '--nologo', '-v', 'quiet', `-p:GamePath=${game}`, '-p:EnableModZip=false'],
-		{ stdio: 'inherit' },
+if (!gamePath || !existsSync(`${gamePath}/Mods`)) {
+	fail(
+		`No Mods folder in ${gamePath ?? 'the default Steam folder'}. Set STARDEW_PATH to the game folder.`,
 	);
-	if (build.status !== 0) fail(`${mod}: build failed. Close the game if it's running.`);
-	console.log(`${mod}: built into ${game}/Mods`);
+}
+const mods = modsFrom(args.filter((argument) => !argument.startsWith('--')));
+const codeMods = mods.filter(csprojOf);
+
+for (const mod of mods) {
+	const csproj = csprojOf(mod);
+	// Directory.Build.props makes ModBuildConfig put a C# mod in its bin/Mods folder
+	const code = csproj
+		? [`${mod}/bin/Mods/${csprojProperty(mod, 'ModFolderName', basename(csproj, '.csproj'))}`]
+		: [];
+	const links = [...code, ...packsOf(mod)].map((folder) => ({
+		folder,
+		link: `${gamePath}/Mods/${basename(folder)}`,
+	}));
+	for (const { link } of links) {
+		const existing = lstatSync(link, { throwIfNoEntry: false });
+		if (existing && !existing.isSymbolicLink()) {
+			fail(`${link} is an installed copy. Remove it first.`);
+		}
+	}
+	if (!remove && csproj) {
+		dotnetBuild(mod);
+		if (!existsSync(code[0])) fail(`${mod}: the build didn't create ${code[0]}`);
+	}
+	for (const { folder, link } of links) {
+		if (lstatSync(link, { throwIfNoEntry: false })) rmSync(link);
+		if (!remove) symlinkSync(resolve(folder), link, 'junction');
+		console.log(`${mod}: ${remove ? 'removed' : 'linked'} ${link}`);
+	}
 }
 
 // C# mods log their details while they're worked on, set in SMAPI's own override file
-const ids = mods
-	.filter((mod) => codeMods.includes(mod))
-	.map((mod) => readJson(`${dirname(csprojOf(mod))}/manifest.json`).UniqueID);
-if (ids.length) {
-	const file = `${game}/smapi-internal/config.user.json`;
+if (codeMods.length) {
+	const ids = codeMods.map((mod) => manifestOf(mod).UniqueID);
+	const file = `${gamePath}/smapi-internal/config.user.json`;
 	const config = existsSync(file) ? readJson(file) : {};
 	const verbose = new Set(config.VerboseLogging ?? []);
 	for (const id of ids) {
@@ -71,11 +68,11 @@ if (ids.length) {
 }
 
 if (launch) {
-	const smapi = `${game}/StardewModdingAPI.exe`;
-	if (!existsSync(smapi)) fail(`SMAPI isn't installed in ${game}`);
+	const smapi = `${gamePath}/StardewModdingAPI.exe`;
+	if (!existsSync(smapi)) fail(`SMAPI isn't installed in ${gamePath}`);
 	// start opens SMAPI in its own console window
 	spawn('cmd.exe', ['/c', 'start', '"SMAPI"', `"${smapi}"`], {
-		cwd: game,
+		cwd: gamePath,
 		windowsVerbatimArguments: true,
 		stdio: 'ignore',
 	});
