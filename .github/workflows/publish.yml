@@ -117,5 +117,5 @@ jobs:
           curl -sS --fail-with-body \
             -H "X-Api-Token: $CURSEFORGE_TOKEN" \
             --form-string "metadata=$metadata" \
-            -F "file=@dist/$mod-$version.zip" \
+            -F "file=@dist/$mod-$version.zip;filename=$name.zip" \
             "$CURSEFORGE_API/projects/$project/upload-file"
