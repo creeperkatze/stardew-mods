@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Listed the supported recolours as optional dependencies, so they always load first.
+
 ## [1.1.1] - 2026-12-08
 
 ### Fixed
