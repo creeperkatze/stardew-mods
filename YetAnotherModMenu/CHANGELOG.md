@@ -4,4 +4,4 @@
 
 ### Added
 
-- Initial impl.
+- First release.

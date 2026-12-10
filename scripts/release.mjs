@@ -33,7 +33,12 @@ const next =
 		patch: `${major}.${minor}.${patch + 1}`,
 	}[bump] ?? bump;
 if (!/^\d+\.\d+\.\d+$/.test(next)) fail(`Unknown version bump: ${bump}`);
-if (next === current) fail(`Version is already ${current}`);
+
+// The manifest's own version can be released once, like the first version of a mod
+const tag = `${mod}/v${next}`;
+const released = () =>
+	git('tag', '--list', tag) || git('ls-remote', '--tags', 'origin', `refs/tags/${tag}`);
+if (next === current && released()) fail(`${tag} is already released`);
 if (git('status', '--porcelain')) fail('Commit or stash your changes first');
 if (git('branch', '--show-current') !== 'main') fail('Release from the main branch');
 
@@ -42,8 +47,7 @@ const unreleased = changelog.split(/^## /m).find((section) => section.startsWith
 const notes = unreleased?.slice('[Unreleased]'.length).trim();
 if (!notes) fail(`Nothing under ## [Unreleased] in ${changelogPath}`);
 
-const tag = `${mod}/v${next}`;
-console.log(`${mod}: ${current} -> ${next}, tag ${tag}`);
+console.log(`${mod}: ${current === next ? next : `${current} -> ${next}`}, tag ${tag}`);
 if (dryRun) process.exit(0);
 
 const date = new Date().toISOString().slice(0, 10);
