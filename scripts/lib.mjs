@@ -68,6 +68,13 @@ export const allMods = folders('.').filter(
 
 export const manifestOf = (mod) => readJson(`${mainPart(mod)}/manifest.json`);
 
+// A mod's commit scope is its folder name's initials, e.g. mgt for MoreGermanTextures
+export const commitScope = (mod) =>
+	mod
+		.match(/[A-Z0-9]/g)
+		.join('')
+		.toLowerCase();
+
 // A mod's folder in the Mods folder and its zip. Several parts go in one folder named after the mod.
 export const modFolderName = (mod) => {
 	const parts = partsOf(mod);
