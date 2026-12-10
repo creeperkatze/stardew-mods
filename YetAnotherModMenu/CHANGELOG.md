@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The mod list shows each mod's description, and the details show the name, version and author on their own lines.
+- An icon next to the version shows whether a mod is a C# mod or a content pack, and which framework a content pack is for.
+- The Iconic Framework toolbar icon is redrawn to fit in with the other toolbar icons.
+
 ## [1.0.0] - 2026-12-10
 
 ### Added

@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 
 namespace YetAnotherModMenu.Components;
@@ -25,7 +27,7 @@ internal static class Sprites
 		public static readonly Rectangle Configure = new(154, 154, 20, 20);
 	}
 
-	/// <summary>Status icons in <c>assets/icons.png</c>, drawn in the style of the game's sprites.</summary>
+	/// <summary>Icons in <c>assets/icons.png</c>, drawn in the style of the game's sprites, one row per group.</summary>
 	public static class Icons
 	{
 		public const string Asset = "Mods/Creeperkatze.YetAnotherModMenu/Icons";
@@ -39,11 +41,28 @@ internal static class Sprites
 		/// <summary>The no update keys icon in grey, for mods without an icon.</summary>
 		public static readonly Rectangle Placeholder = new(64, 0, 16, 16);
 
-		public static readonly Rectangle Framework = new(80, 0, 16, 16);
-		public static readonly Rectangle Optional = new(96, 0, 16, 16);
+		public static readonly Rectangle Framework = new(0, 16, 16, 16);
+		public static readonly Rectangle Optional = new(16, 16, 16, 16);
+
+		/// <summary>The secret note with code on it.</summary>
+		public static readonly Rectangle CodeMod = new(0, 32, 16, 16);
+
+		/// <summary>A bag of fertilizer, for content packs of frameworks without their own.</summary>
+		public static readonly Rectangle ContentPack = new(16, 32, 16, 16);
+
+		/// <summary>Bags of fertilizer with an emblem, by the UniqueID of the framework the pack is for.</summary>
+		public static readonly IReadOnlyDictionary<string, Rectangle> ContentPackFor = new Dictionary<string, Rectangle>(StringComparer.OrdinalIgnoreCase)
+		{
+			["Pathoschild.ContentPatcher"] = new(32, 32, 16, 16),
+			["Esca.FarmTypeManager"] = new(48, 32, 16, 16),
+			["PeacefulEnd.CustomCompanions"] = new(64, 32, 16, 16),
+			["PeacefulEnd.AlternativeTextures"] = new(80, 32, 16, 16),
+			["PeacefulEnd.FashionSense"] = new(96, 32, 16, 16),
+			["DIGUS.MailFrameworkMod"] = new(112, 32, 16, 16),
+		};
 
 		/// <summary>The title screen button as a small board, for Iconic Framework's toolbar.</summary>
-		public static readonly Rectangle Toolbar = new(112, 0, 16, 16);
+		public static readonly Rectangle Toolbar = new(0, 48, 16, 16);
 	}
 
 	public static class Chicken
@@ -53,7 +72,6 @@ internal static class Sprites
 		public static readonly Rectangle Icon = new(0, 0, 16, 16);
 	}
 
-	/// <summary>SMAPI's mascot from smapi.io, in <c>assets/pufferchick.png</c>.</summary>
 	public static class Pufferchick
 	{
 		public const string Asset = "Mods/Creeperkatze.YetAnotherModMenu/Pufferchick";

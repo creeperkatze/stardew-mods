@@ -212,7 +212,7 @@ internal sealed class ModList
 			{
 				case ModItem mod:
 					this.icons.Draw(b, mod.Mod, icon);
-					DrawText(b, face, mod.Mod.Update.State, mod.Mod.Name, Meta(mod.Mod));
+					DrawText(b, face, mod.Mod.Update.State, mod.Mod.Name, OneLine(mod.Mod.Description));
 					break;
 				case GroupItem group:
 					this.icons.DrawGroup(b, group.Group, icon);
@@ -278,9 +278,9 @@ internal sealed class ModList
 		b.Draw(Game1.staminaRect, new Rectangle(x, branchY, card.X - x, TreeWidth), TreeColor);
 	}
 
-	private static string Meta(InstalledMod mod)
+	private static string OneLine(string text)
 	{
-		return string.IsNullOrWhiteSpace(mod.Author) ? mod.Version : $"{mod.Version} · {mod.Author}";
+		return string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 	}
 
 	private static Point StatusCenter(Rectangle card)

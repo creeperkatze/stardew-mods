@@ -9,11 +9,6 @@
 
     "list.empty": "No mods found",
 
-    "kind.game": "Game",
-    "kind.smapi": "Mod loader",
-    "kind.code": "C# mod",
-    "kind.content-pack": "Content pack",
-
     "game.description": "The game itself.",
     "smapi.description": "The mod loader that runs all your mods.",
 
@@ -25,7 +20,9 @@
     "status.no-sources": "No update keys",
     "status.disabled": "Update checks turned off",
 
-    "details.version": "Version {{version}}",
+    "details.kind-code": "C# mod",
+    "details.kind-content-pack": "Content pack",
+    "details.kind-content-pack-for": "Content pack for {{framework}}",
     "details.author": "by {{author}}",
     "details.no-description": "This mod has no description.",
     "details.links": "Links",

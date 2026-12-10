@@ -326,8 +326,7 @@ internal sealed class ModDetails
 	{
 		RowIconButton? config = this.hasConfig(mod) ? new RowIconButton(Sprites.Cursors2.Configure, I18n.Details_Config(), () => this.openConfig(mod)) : null;
 		// The header already ends with some padding
-		string subtitle = $"{I18n.Details_Version(mod.Version)} · {KindLabel(mod.Kind)}";
-		HeaderRow header = new((b, area) => this.icons.Draw(b, mod, area), mod.Name, subtitle, mod.Author, width, config);
+		HeaderRow header = new((b, area) => this.icons.Draw(b, mod, area), mod.Name, mod.Version, this.KindIcon(mod), mod.Author, width, config);
 		List<DetailRow> rows = new() { header, new SpacerRow(SectionGap - 8) };
 
 		if (this.StatusRow(mod.Update, width) is { } status)
@@ -405,7 +404,7 @@ internal sealed class ModDetails
 	private List<DetailRow> BuildRows(ModGroup group, int width)
 	{
 		string[] authors = group.Mods.Select(mod => mod.Author).Where(author => !string.IsNullOrWhiteSpace(author)).Distinct().ToArray();
-		HeaderRow header = new((b, area) => this.icons.DrawGroup(b, group, area), group.Name, I18n.Group_Count(group.Mods.Count), authors.Length == 1 ? authors[0] : null, width);
+		HeaderRow header = new((b, area) => this.icons.DrawGroup(b, group, area), group.Name, I18n.Group_Count(group.Mods.Count), null, authors.Length == 1 ? authors[0] : null, width);
 		List<DetailRow> rows = new() { header, new SpacerRow(SectionGap - 8) };
 
 		UpdateState state = UpdateSummary.ForGroup(group.Mods);
@@ -463,15 +462,24 @@ internal sealed class ModDetails
 		}
 	}
 
-	private static string KindLabel(ModKind kind)
+	private RowIcon? KindIcon(InstalledMod mod)
 	{
-		return kind switch
+		switch (mod.Kind)
 		{
-			ModKind.Game => I18n.Kind_Game(),
-			ModKind.Smapi => I18n.Kind_Smapi(),
-			ModKind.ContentPack => I18n.Kind_ContentPack(),
-			_ => I18n.Kind_Code(),
-		};
+			case ModKind.Code:
+				return new RowIcon(Sprites.Icons.CodeMod, I18n.Details_KindCode());
+
+			case ModKind.ContentPack when mod.ContentPackFor is { } framework:
+				string name = this.catalog.Find(framework)?.Name ?? framework;
+				Rectangle source = Sprites.Icons.ContentPackFor.TryGetValue(framework, out Rectangle bag) ? bag : Sprites.Icons.ContentPack;
+				return new RowIcon(source, I18n.Details_KindContentPackFor(name));
+
+			case ModKind.ContentPack:
+				return new RowIcon(Sprites.Icons.ContentPack, I18n.Details_KindContentPack());
+
+			default:
+				return null;
+		}
 	}
 
 	private static string CompatibilityLabel(string status)

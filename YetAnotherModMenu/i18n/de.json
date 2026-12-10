@@ -9,11 +9,6 @@
 
     "list.empty": "Keine Mods gefunden",
 
-    "kind.game": "Spiel",
-    "kind.smapi": "Mod-Loader",
-    "kind.code": "C#-Mod",
-    "kind.content-pack": "Content Pack",
-
     "game.description": "Das Spiel selbst.",
     "smapi.description": "Der Mod-Loader, der all deine Mods ausführt.",
 
@@ -25,7 +20,9 @@
     "status.no-sources": "Keine Update-Keys",
     "status.disabled": "Update-Suche ausgeschaltet",
 
-    "details.version": "Version {{version}}",
+    "details.kind-code": "C#-Mod",
+    "details.kind-content-pack": "Content Pack",
+    "details.kind-content-pack-for": "Content Pack für {{framework}}",
     "details.author": "von {{author}}",
     "details.no-description": "Diese Mod hat keine Beschreibung.",
     "details.links": "Links",
