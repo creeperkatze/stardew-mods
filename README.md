@@ -13,7 +13,6 @@ All my Stardew Valley mods in one place.
 
 - 🐛 [Report a bug](https://github.com/creeperkatze/stardew-mods/issues/new?template=1-bug_report.yml)
 - 💡 [Suggest a feature](https://github.com/creeperkatze/stardew-mods/issues/new?template=2-feature_request.yml)
-- 💬 [Ask for help on Discord](https://discord.gg/Qds5QMrnDv)
 
 ## 📦 Mods
 
