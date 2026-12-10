@@ -59,6 +59,16 @@ internal static class Sprites
 			["PeacefulEnd.AlternativeTextures"] = new(80, 32, 16, 16),
 			["PeacefulEnd.FashionSense"] = new(96, 32, 16, 16),
 			["DIGUS.MailFrameworkMod"] = new(112, 32, 16, 16),
+			["Digus.ProducerFrameworkMod"] = new(128, 32, 16, 16),
+			["spacechase0.JsonAssets"] = new(144, 32, 16, 16),
+			["leroymilo.FurnitureFramework"] = new(160, 32, 16, 16),
+			["cat.betterartisangoodicons"] = new(176, 32, 16, 16),
+			["PeacefulEnd.Archery"] = new(192, 32, 16, 16),
+			["Cherry.ShopTileFramework"] = new(208, 32, 16, 16),
+			["PeacefulEnd.SolidFoundations"] = new(224, 32, 16, 16),
+			["aedenthorn.CustomOreNodes"] = new(240, 32, 16, 16),
+			["Digus.CustomCrystalariumMod"] = new(256, 32, 16, 16),
+			["Platonymous.Portraiture"] = new(272, 32, 16, 16),
 		};
 
 		/// <summary>The title screen button as a small board, for Iconic Framework's toolbar.</summary>
