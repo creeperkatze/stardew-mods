@@ -35,6 +35,16 @@ All my Stardew Valley mods in one place.
     </td>
     <td nowrap><a href="https://www.nexusmods.com/stardewvalley/mods/1915">Content Patcher</a></td>
   </tr>
+  <tr>
+    <td><img src="YetAnotherModMenu/media/icon.png" width="48"></td>
+    <td><a href="YetAnotherModMenu">Yet Another Mod Menu</a></td>
+    <td>All your mods in one menu. View their details and links, configure them and find out which ones have updates available.</td>
+    <td nowrap>
+      <a href="https://www.nexusmods.com/stardewvalley/mods/56735"><img src="https://images.nexusmods.com/favicons/ReskinOrange/favicon-32x32.png" width="16" alt=""> Nexus Mods</a><br>
+      <a href="https://www.curseforge.com/projects/1865759"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt=""> CurseForge</a>
+    </td>
+    <td></td>
+  </tr>
 </table>
 
 ## 🛠️ Development
