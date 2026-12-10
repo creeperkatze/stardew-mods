@@ -33,13 +33,13 @@ jobs:
         run: |
           mod="${TAG%%/*}"
           version="${TAG#*/v}"
-          if [ ! -f "$mod/nexus.json" ]; then
-            echo "::notice::$mod has no nexus.json, so it isn't uploaded to Nexus Mods"
+          if ! jq -e '.nexus' "$mod/publish.json" > /dev/null 2>&1; then
+            echo "::notice::$mod/publish.json has no nexus section, so it isn't uploaded to Nexus Mods"
             exit 0
           fi
           for field in modId fileId; do
-            value="$(jq -r ".$field // empty" "$mod/nexus.json")"
-            test -n "$value" || { echo "::error::$mod/nexus.json has no $field"; exit 1; }
+            value="$(jq -r ".nexus.$field // empty" "$mod/publish.json")"
+            test -n "$value" || { echo "::error::$mod/publish.json has no nexus.$field"; exit 1; }
             echo "$field=$value" >> "$GITHUB_OUTPUT"
           done
           gh release download "$TAG" --pattern "$mod-$version.zip" --dir dist
@@ -85,12 +85,12 @@ jobs:
         run: |
           mod="${TAG%%/*}"
           version="${TAG#*/v}"
-          if [ ! -f "$mod/curseforge.json" ]; then
-            echo "::notice::$mod has no curseforge.json, so it isn't uploaded to CurseForge"
+          if ! jq -e '.curseforge' "$mod/publish.json" > /dev/null 2>&1; then
+            echo "::notice::$mod/publish.json has no curseforge section, so it isn't uploaded to CurseForge"
             exit 0
           fi
-          project="$(jq -r '.projectId // empty' "$mod/curseforge.json")"
-          test -n "$project" || { echo "::error::$mod/curseforge.json has no projectId"; exit 1; }
+          project="$(jq -r '.curseforge.projectId // empty' "$mod/publish.json")"
+          test -n "$project" || { echo "::error::$mod/publish.json has no curseforge.projectId"; exit 1; }
           test -n "$CURSEFORGE_TOKEN" || { echo "::error::The CURSEFORGE_API_TOKEN secret isn't set"; exit 1; }
 
           gh release download "$TAG" --pattern "$mod-$version.zip" --dir dist
