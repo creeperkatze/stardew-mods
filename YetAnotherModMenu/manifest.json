@@ -6,6 +6,6 @@
     "UniqueID": "Creeperkatze.YetAnotherModMenu",
     "EntryDll": "YetAnotherModMenu.dll",
     "MinimumApiVersion": "4.0.0",
-    "UpdateKeys": [],
+    "UpdateKeys": ["Nexus:56735", "CurseForge:1865759"],
     "Dependencies": [{ "UniqueID": "spacechase0.GenericModConfigMenu", "IsRequired": false }]
 }
