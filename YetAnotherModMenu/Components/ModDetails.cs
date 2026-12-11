@@ -326,7 +326,7 @@ internal sealed class ModDetails
 	{
 		RowIconButton? config = this.hasConfig(mod) ? new RowIconButton(Sprites.Cursors2.Configure, I18n.Details_Config(), () => this.openConfig(mod)) : null;
 		// The header already ends with some padding
-		HeaderRow header = new((b, area) => this.icons.Draw(b, mod, area), mod.Name, mod.Version, this.KindIcon(mod), mod.Author, width, config);
+		HeaderRow header = new((b, area) => this.icons.Draw(b, mod, area), mod.Name, this.KindIcon(mod), mod.Version, mod.Author, width, config);
 		List<DetailRow> rows = new() { header, new SpacerRow(SectionGap - 8) };
 
 		if (this.StatusRow(mod.Update, width) is { } status)
@@ -404,7 +404,7 @@ internal sealed class ModDetails
 	private List<DetailRow> BuildRows(ModGroup group, int width)
 	{
 		string[] authors = group.Mods.Select(mod => mod.Author).Where(author => !string.IsNullOrWhiteSpace(author)).Distinct().ToArray();
-		HeaderRow header = new((b, area) => this.icons.DrawGroup(b, group, area), group.Name, I18n.Group_Count(group.Mods.Count), null, authors.Length == 1 ? authors[0] : null, width);
+		HeaderRow header = new((b, area) => this.icons.DrawGroup(b, group, area), group.Name, null, I18n.Group_Count(group.Mods.Count), authors.Length == 1 ? authors[0] : null, width);
 		List<DetailRow> rows = new() { header, new SpacerRow(SectionGap - 8) };
 
 		UpdateState state = UpdateSummary.ForGroup(group.Mods);

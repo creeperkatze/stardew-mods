@@ -11,25 +11,25 @@ internal sealed class HeaderRow : DetailRow
 	public const int IconSize = 96;
 
 	private const int ButtonScale = 4;
-	private const int SubtitleIconScale = 2;
-	private const int SubtitleIconGap = 8;
+	private const int NameIconScale = 2;
+	private const int NameIconGap = 8;
 
 	private readonly Action<SpriteBatch, Rectangle> drawIcon;
 	private readonly string name;
+	private readonly RowIcon? nameIcon;
 	private readonly string subtitle;
-	private readonly RowIcon? subtitleIcon;
 	private readonly string author;
 	private readonly RowIconButton? button;
 
-	public HeaderRow(Action<SpriteBatch, Rectangle> drawIcon, string name, string subtitle, RowIcon? subtitleIcon, string? author, int width, RowIconButton? button = null)
+	public HeaderRow(Action<SpriteBatch, Rectangle> drawIcon, string name, RowIcon? nameIcon, string subtitle, string? author, int width, RowIconButton? button = null)
 	{
 		this.drawIcon = drawIcon;
-		this.subtitleIcon = subtitleIcon;
+		this.nameIcon = nameIcon;
 		this.button = button;
 		int textWidth = width - IconSize - 24 - (button is null ? 0 : button.Source.Width * ButtonScale + 16);
-		int subtitleIconWidth = subtitleIcon is null ? 0 : SubtitleIconGap + StatusIcons.Size * SubtitleIconScale;
-		this.name = DrawHelper.Fit(name, textWidth, Game1.dialogueFont);
-		this.subtitle = DrawHelper.Fit(subtitle, textWidth - subtitleIconWidth);
+		int nameIconWidth = nameIcon is null ? 0 : NameIconGap + StatusIcons.Size * NameIconScale;
+		this.name = DrawHelper.Fit(name, textWidth - nameIconWidth, Game1.dialogueFont);
+		this.subtitle = DrawHelper.Fit(subtitle, textWidth);
 		this.author = string.IsNullOrWhiteSpace(author) ? "" : DrawHelper.Fit(I18n.Details_Author(author), textWidth);
 	}
 
@@ -45,9 +45,9 @@ internal sealed class HeaderRow : DetailRow
 		DrawHelper.Text(b, this.subtitle, new Vector2(x, y), DrawHelper.TextColor);
 		DrawHelper.MutedText(b, this.author, new Vector2(x, y + DrawHelper.LineHeight));
 
-		if (this.subtitleIcon is not null)
+		if (this.nameIcon is not null)
 		{
-			b.Draw(Game1.content.Load<Texture2D>(Sprites.Icons.Asset), this.SubtitleIconBounds(area), this.subtitleIcon.Source, Color.White);
+			b.Draw(Game1.content.Load<Texture2D>(Sprites.Icons.Asset), this.NameIconBounds(area), this.nameIcon.Source, Color.White);
 		}
 
 		if (this.button is not null)
@@ -73,7 +73,7 @@ internal sealed class HeaderRow : DetailRow
 		{
 			return this.button.HoverText;
 		}
-		return this.subtitleIcon is not null && this.SubtitleIconBounds(area).Contains(mouse) ? this.subtitleIcon.HoverText : null;
+		return this.nameIcon is not null && this.NameIconBounds(area).Contains(mouse) ? this.nameIcon.HoverText : null;
 	}
 
 	public override IEnumerable<Rectangle> ControllerTargets(Rectangle area)
@@ -84,11 +84,11 @@ internal sealed class HeaderRow : DetailRow
 		}
 	}
 
-	private Rectangle SubtitleIconBounds(Rectangle area)
+	private Rectangle NameIconBounds(Rectangle area)
 	{
-		int size = StatusIcons.Size * SubtitleIconScale;
-		int x = area.X + IconSize + 24 + DrawHelper.Measure(this.subtitle) + SubtitleIconGap;
-		int y = area.Y + Game1.dialogueFont.LineSpacing - 4 + (DrawHelper.LineHeight - size) / 2;
+		int size = StatusIcons.Size * NameIconScale;
+		int x = area.X + IconSize + 24 + DrawHelper.Measure(this.name, Game1.dialogueFont) + NameIconGap;
+		int y = area.Y - 4 + (Game1.dialogueFont.LineSpacing - size) / 2;
 		return new Rectangle(x, y, size, size);
 	}
 
