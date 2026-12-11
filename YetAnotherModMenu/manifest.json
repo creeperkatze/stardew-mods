@@ -1,7 +1,7 @@
 {
     "Name": "Yet Another Mod Menu",
     "Author": "Creeperkatze",
-    "Version": "1.1.0",
+    "Version": "1.1.1",
     "Description": "All your mods in one menu. View their details and links, configure them and find out which ones have updates available.",
     "UniqueID": "Creeperkatze.YetAnotherModMenu",
     "EntryDll": "YetAnotherModMenu.dll",

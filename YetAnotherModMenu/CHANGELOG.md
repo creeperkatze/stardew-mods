@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-11
+
 ### Changed
 
 - The sort button shows an icon for sorting by author or by when a mod was installed.
