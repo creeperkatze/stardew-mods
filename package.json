@@ -19,8 +19,7 @@
 		"@bbob/html": "^4.5.0",
 		"@bbob/preset-html5": "^4.5.0",
 		"fflate": "^0.8.3",
-		"oxfmt": "^0.75.0",
-		"turndown": "^7.2.5"
+		"oxfmt": "^0.75.0"
 	},
 	"packageManager": "pnpm@11.27.0"
 }

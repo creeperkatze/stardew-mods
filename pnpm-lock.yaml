@@ -20,9 +20,6 @@ importers:
       oxfmt:
         specifier: ^0.75.0
         version: 0.75.0
-      turndown:
-        specifier: ^7.2.5
-        version: 7.2.5
 
 packages:
 
@@ -46,9 +43,6 @@ packages:
 
   '@bbob/types@4.5.0':
     resolution: {integrity: sha512-sK///MEcmjnwCc7w/O6KFR2R4ZFXnx4rJmtVxbv1O2G4SgXm2F0pSubiQXOz+7hhVzFPwv7+TlQBZ+e1qFC9gg==}
-
-  '@mixmark-io/domino@2.3.0':
-    resolution: {integrity: sha512-O6F8Yv5+hw4yegCsSNg52Jc7r3JSL1S5ZnO6uY5AHtEMz0ujWQOwpT43l0TAzW/HoK3HokTsZD32fPqnDl0l7w==}
 
   '@oxfmt/binding-android-arm-eabi@0.75.0':
     resolution: {integrity: sha512-zHJ7LcTN46/5mtoLxsUu14pdF9ixFwDURtmxZ0CeNwqom5qB5NRVqU6o2GRZ7QPdNBW8G6j9UTJzQ+EDevMH0w==}
@@ -195,10 +189,6 @@ packages:
     resolution: {integrity: sha512-jBrmx4lYmaC9k/mgPbylxs7kBUxHtD8256up+HjLaDFfXScKJQyil+SWXSvhAtT7XHo+yTVlpB81PGmHP8oLSQ==}
     engines: {node: ^20.0.0 || >=22.0.0}
 
-  turndown@7.2.5:
-    resolution: {integrity: sha512-EKZvCCFHh8sWttpAMs10U6niZFJ2cpz8LkCPlylxoG4JcHF50J7EHnnBW3AY1qXtUMu7kDjCp7dnggB1sIbqEQ==}
-    engines: {node: '>=18', npm: '>=9'}
-
 snapshots:
 
   '@bbob/core@4.5.0':
@@ -234,8 +224,6 @@ snapshots:
       '@bbob/types': 4.5.0
 
   '@bbob/types@4.5.0': {}
-
-  '@mixmark-io/domino@2.3.0': {}
 
   '@oxfmt/binding-android-arm-eabi@0.75.0':
     optional: true
@@ -321,7 +309,3 @@ snapshots:
       '@oxfmt/binding-win32-x64-msvc': 0.75.0
 
   tinypool@2.2.0: {}
-
-  turndown@7.2.5:
-    dependencies:
-      '@mixmark-io/domino': 2.3.0
