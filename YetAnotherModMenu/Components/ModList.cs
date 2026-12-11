@@ -231,10 +231,10 @@ internal sealed class ModList
 		return card.Contains(point) && this.cardArea.Contains(point);
 	}
 
-	// A closed group looks like a pile of one card per mod, with its own card on top
+	// A closed group looks like a pile of one card per mod under its own card
 	private static int StackLayers(ListItem item)
 	{
-		return item is GroupItem { Expanded: false } group ? group.Group.Mods.Count - 1 : 0;
+		return item is GroupItem { Expanded: false } group ? group.Group.Mods.Count : 0;
 	}
 
 	private static int SlotHeight(ListItem item)

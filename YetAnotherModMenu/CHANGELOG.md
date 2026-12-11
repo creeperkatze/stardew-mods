@@ -14,6 +14,7 @@
 - An icon next to a mod's name shows whether it's a C# mod or a content pack, and which framework it's for.
 - The name, version and author in the mod details are on their own lines, and the config button is in the top right corner.
 - The Iconic Framework toolbar icon is redrawn to match the game's other toolbar icons.
+- A closed group shows one stacked card for each of its mods.
 
 ## [1.0.0] - 2026-12-10
 
