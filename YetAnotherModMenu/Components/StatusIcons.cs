@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewValley;
-using YetAnotherModMenu.Framework;
+using YetAnotherModMenu.Framework.Updates;
 
 namespace YetAnotherModMenu.Components;
 

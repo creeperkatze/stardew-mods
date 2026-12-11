@@ -9,7 +9,6 @@ internal static class IconicFrameworkIntegration
 {
 	private const string ModId = "furyx639.ToolbarIcons";
 
-	// The version Iconic Framework's own integration helper asks for
 	private const string MinimumVersion = "3.0.2";
 
 	public static void TryRegister(IModRegistry registry, IMonitor monitor, Action open)

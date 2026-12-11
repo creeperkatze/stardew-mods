@@ -11,7 +11,10 @@ using StardewValley;
 using StardewValley.Menus;
 using YetAnotherModMenu.Components;
 using YetAnotherModMenu.Framework;
+using YetAnotherModMenu.Framework.Icons;
 using YetAnotherModMenu.Framework.Integrations;
+using YetAnotherModMenu.Framework.Mods;
+using YetAnotherModMenu.Framework.Updates;
 
 namespace YetAnotherModMenu;
 

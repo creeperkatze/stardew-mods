@@ -1,4 +1,5 @@
 using StardewModdingAPI.Utilities;
+using YetAnotherModMenu.Framework.Icons;
 
 namespace YetAnotherModMenu.Framework;
 

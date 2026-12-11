@@ -6,8 +6,12 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using StardewValley;
 using StardewValley.Menus;
+using YetAnotherModMenu.Components.Details;
+using YetAnotherModMenu.Components.List;
 using YetAnotherModMenu.Framework;
 using YetAnotherModMenu.Framework.Integrations;
+using YetAnotherModMenu.Framework.Mods;
+using YetAnotherModMenu.Framework.Updates;
 
 namespace YetAnotherModMenu.Components;
 

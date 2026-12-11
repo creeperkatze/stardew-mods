@@ -4,7 +4,8 @@ using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewValley;
-using YetAnotherModMenu.Framework;
+using YetAnotherModMenu.Framework.Icons;
+using YetAnotherModMenu.Framework.Mods;
 
 namespace YetAnotherModMenu.Components;
 
