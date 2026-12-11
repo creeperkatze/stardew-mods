@@ -11,13 +11,13 @@ internal sealed class HeaderRow : DetailRow
 	public const int IconSize = 96;
 
 	private const int ButtonScale = 4;
-	private const int NameIconScale = 3;
 	private const int NameIconGap = 8;
 
 	private readonly Action<SpriteBatch, Rectangle> drawIcon;
 	private readonly string name;
 	private readonly string? fullName;
 	private readonly RowIcon? nameIcon;
+	private readonly int nameIconScale = NameIconScale();
 	private readonly string subtitle;
 	private readonly string author;
 	private readonly RowIconButton? button;
@@ -28,7 +28,7 @@ internal sealed class HeaderRow : DetailRow
 		this.nameIcon = nameIcon;
 		this.button = button;
 		int textWidth = width - IconSize - 24 - (button is null ? 0 : button.Source.Width * ButtonScale + 16);
-		int nameIconWidth = nameIcon is null ? 0 : NameIconGap + StatusIcons.Size * NameIconScale;
+		int nameIconWidth = nameIcon is null ? 0 : NameIconGap + StatusIcons.Size * this.nameIconScale;
 		this.name = DrawHelper.Fit(name, textWidth - nameIconWidth, Game1.dialogueFont);
 		this.fullName = this.name == name ? null : name;
 		this.subtitle = DrawHelper.Fit(subtitle, textWidth);
@@ -95,9 +95,15 @@ internal sealed class HeaderRow : DetailRow
 		return new Rectangle(area.X + IconSize + 24, area.Y - 4, DrawHelper.Measure(this.name, Game1.dialogueFont), Game1.dialogueFont.LineSpacing);
 	}
 
+	// The title font is smaller in some languages like German, so the icon follows the height of its capital letters to stay 3 in English
+	private static int NameIconScale()
+	{
+		return Game1.dialogueFont.GetGlyphs().TryGetValue('A', out SpriteFont.Glyph glyph) ? Math.Max(1, (int)Math.Round(glyph.BoundsInTexture.Height / 10f)) : 3;
+	}
+
 	private Rectangle NameIconBounds(Rectangle area)
 	{
-		int size = StatusIcons.Size * NameIconScale;
+		int size = StatusIcons.Size * this.nameIconScale;
 		int x = area.X + IconSize + 24 + DrawHelper.Measure(this.name, Game1.dialogueFont) + NameIconGap;
 		int y = area.Y - 4 + (Game1.dialogueFont.LineSpacing - size) / 2;
 		return new Rectangle(x, y, size, size);
