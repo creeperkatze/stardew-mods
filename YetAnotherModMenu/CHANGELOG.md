@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Hovering over a mod name that is cut off in the mod details shows it in full.
+
 ### Changed
 
 - The icon next to a mod's name in the mod details is larger.

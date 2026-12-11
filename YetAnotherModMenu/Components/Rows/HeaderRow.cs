@@ -16,6 +16,7 @@ internal sealed class HeaderRow : DetailRow
 
 	private readonly Action<SpriteBatch, Rectangle> drawIcon;
 	private readonly string name;
+	private readonly string? fullName;
 	private readonly RowIcon? nameIcon;
 	private readonly string subtitle;
 	private readonly string author;
@@ -29,6 +30,7 @@ internal sealed class HeaderRow : DetailRow
 		int textWidth = width - IconSize - 24 - (button is null ? 0 : button.Source.Width * ButtonScale + 16);
 		int nameIconWidth = nameIcon is null ? 0 : NameIconGap + StatusIcons.Size * NameIconScale;
 		this.name = DrawHelper.Fit(name, textWidth - nameIconWidth, Game1.dialogueFont);
+		this.fullName = this.name == name ? null : name;
 		this.subtitle = DrawHelper.Fit(subtitle, textWidth);
 		this.author = string.IsNullOrWhiteSpace(author) ? "" : DrawHelper.Fit(I18n.Details_Author(author), textWidth);
 	}
@@ -73,7 +75,11 @@ internal sealed class HeaderRow : DetailRow
 		{
 			return this.button.HoverText;
 		}
-		return this.nameIcon is not null && this.NameIconBounds(area).Contains(mouse) ? this.nameIcon.HoverText : null;
+		if (this.nameIcon is not null && this.NameIconBounds(area).Contains(mouse))
+		{
+			return this.nameIcon.HoverText;
+		}
+		return this.NameBounds(area).Contains(mouse) ? this.fullName : null;
 	}
 
 	public override IEnumerable<Rectangle> ControllerTargets(Rectangle area)
@@ -82,6 +88,11 @@ internal sealed class HeaderRow : DetailRow
 		{
 			yield return this.ButtonBounds(area);
 		}
+	}
+
+	private Rectangle NameBounds(Rectangle area)
+	{
+		return new Rectangle(area.X + IconSize + 24, area.Y - 4, DrawHelper.Measure(this.name, Game1.dialogueFont), Game1.dialogueFont.LineSpacing);
 	}
 
 	private Rectangle NameIconBounds(Rectangle area)
