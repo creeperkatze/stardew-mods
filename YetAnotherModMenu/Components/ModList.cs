@@ -56,7 +56,6 @@ internal sealed class ModList
 	public void SetBounds(Rectangle area)
 	{
 		this.bounds = area;
-		this.cardArea = new Rectangle(area.X, area.Y, area.Width - ScrollBar.Width - 12, area.Height);
 		this.scrollBar.SetBounds(new Rectangle(area.Right - ScrollBar.Width, area.Y, ScrollBar.Width, area.Height));
 		this.UpdateScrollBar();
 	}
@@ -322,8 +321,12 @@ internal sealed class ModList
 	private void UpdateScrollBar()
 	{
 		this.scrollBar.Total = Math.Max(0, this.TopOf(this.items.Count) - CardGap);
-		this.scrollBar.Visible = this.cardArea.Height;
+		this.scrollBar.Visible = this.bounds.Height;
 		this.scrollBar.Offset = this.scrollBar.Offset;
+
+		// Cards are as high at any width, so the scroll bar only takes space when it's needed
+		int scrollBarWidth = this.scrollBar.IsNeeded ? ScrollBar.Width + 12 : 0;
+		this.cardArea = this.bounds with { Width = this.bounds.Width - scrollBarWidth };
 	}
 
 	private void ScrollTo(ListItem? item)
