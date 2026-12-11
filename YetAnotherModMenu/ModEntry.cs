@@ -12,7 +12,8 @@ using StardewValley.Menus;
 using YetAnotherModMenu.Components;
 using YetAnotherModMenu.Framework;
 using YetAnotherModMenu.Framework.Icons;
-using YetAnotherModMenu.Framework.Integrations;
+using YetAnotherModMenu.Framework.Integrations.GenericModConfigMenu;
+using YetAnotherModMenu.Framework.Integrations.IconicFramework;
 using YetAnotherModMenu.Framework.Mods;
 using YetAnotherModMenu.Framework.Updates;
 

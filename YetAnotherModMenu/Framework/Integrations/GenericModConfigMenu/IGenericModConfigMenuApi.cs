@@ -2,7 +2,7 @@ using System;
 using StardewModdingAPI;
 using StardewModdingAPI.Utilities;
 
-namespace YetAnotherModMenu.Framework.Integrations;
+namespace YetAnotherModMenu.Framework.Integrations.GenericModConfigMenu;
 
 /// <summary>The part of Generic Mod Config Menu's API this mod uses.</summary>
 public interface IGenericModConfigMenuApi

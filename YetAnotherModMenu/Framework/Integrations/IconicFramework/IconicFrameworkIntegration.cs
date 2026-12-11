@@ -2,7 +2,7 @@ using System;
 using StardewModdingAPI;
 using YetAnotherModMenu.Components;
 
-namespace YetAnotherModMenu.Framework.Integrations;
+namespace YetAnotherModMenu.Framework.Integrations.IconicFramework;
 
 /// <summary>Adds a button for the menu to Iconic Framework's toolbar.</summary>
 internal static class IconicFrameworkIntegration

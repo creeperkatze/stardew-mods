@@ -1,7 +1,7 @@
 using System;
 using Microsoft.Xna.Framework;
 
-namespace YetAnotherModMenu.Framework.Integrations;
+namespace YetAnotherModMenu.Framework.Integrations.IconicFramework;
 
 /// <summary>The part of Iconic Framework's API this mod uses.</summary>
 public interface IIconicFrameworkApi

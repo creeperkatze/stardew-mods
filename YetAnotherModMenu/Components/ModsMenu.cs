@@ -9,7 +9,7 @@ using StardewValley.Menus;
 using YetAnotherModMenu.Components.Details;
 using YetAnotherModMenu.Components.List;
 using YetAnotherModMenu.Framework;
-using YetAnotherModMenu.Framework.Integrations;
+using YetAnotherModMenu.Framework.Integrations.GenericModConfigMenu;
 using YetAnotherModMenu.Framework.Mods;
 using YetAnotherModMenu.Framework.Updates;
 

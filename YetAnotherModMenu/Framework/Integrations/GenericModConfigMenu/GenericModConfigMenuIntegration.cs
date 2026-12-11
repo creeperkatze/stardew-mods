@@ -5,7 +5,7 @@ using StardewValley;
 using StardewValley.Menus;
 using YetAnotherModMenu.Framework.Mods;
 
-namespace YetAnotherModMenu.Framework.Integrations;
+namespace YetAnotherModMenu.Framework.Integrations.GenericModConfigMenu;
 
 internal sealed class GenericModConfigMenuIntegration
 {
