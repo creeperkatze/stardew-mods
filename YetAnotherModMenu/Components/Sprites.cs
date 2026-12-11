@@ -44,7 +44,7 @@ internal static class Sprites
 		public static readonly Rectangle Framework = new(0, 16, 16, 16);
 		public static readonly Rectangle Optional = new(16, 16, 16, 16);
 
-		/// <summary>The secret note with code on it.</summary>
+		/// <summary>The lost book with code on it.</summary>
 		public static readonly Rectangle CodeMod = new(0, 32, 16, 16);
 
 		/// <summary>A bag of fertilizer, for content packs of frameworks without their own.</summary>
