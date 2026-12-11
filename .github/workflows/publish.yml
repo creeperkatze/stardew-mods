@@ -45,8 +45,7 @@ jobs:
           gh release download "$TAG" --pattern "$mod-$version.zip" --dir dist
           echo "zip=dist/$mod-$version.zip" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          name="$(gh release view "$TAG" --json name --jq .name)"
-          echo "name=${name% "$version"}" >> "$GITHUB_OUTPUT"
+          echo "name=$(gh release view "$TAG" --json name --jq .name)" >> "$GITHUB_OUTPUT"
           {
             echo 'changelog<<EOF'
             gh release view "$TAG" --json body --jq .body | sed -e '/^#/d' -e 's/^[-*] //' -e '/^[[:space:]]*$/d'
