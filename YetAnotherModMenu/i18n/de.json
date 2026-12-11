@@ -15,7 +15,7 @@
     "list.empty": "Keine Mods gefunden",
 
     "game.description": "Das Spiel selbst.",
-    "smapi.description": "Der Mod-Loader, der all deine Mods ausführt.",
+    "smapi.description": "Der Mod-Loader für Stardew Valley.",
 
     "status.checking": "Suche nach Updates...",
     "status.up-to-date": "Aktuell",

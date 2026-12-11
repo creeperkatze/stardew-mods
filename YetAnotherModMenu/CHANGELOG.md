@@ -9,6 +9,7 @@
 ### Changed
 
 - The icon next to a mod's name in the mod details is now properly scaled to the name's font size.
+- SMAPI shows its official description.
 
 ### Fixed
 
