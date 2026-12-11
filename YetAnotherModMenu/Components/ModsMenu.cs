@@ -376,7 +376,7 @@ internal sealed class ModsMenu : IClickableMenu
 			DrawHelper.MutedText(b, I18n.Search_Placeholder(), new Vector2(this.search.X + 16, this.search.Y + 12));
 		}
 		DrawIconButton(b, this.filterButton, this.FilterIcon(), mouse);
-		DrawIconButton(b, this.sortButton, Sprites.Icons.Sort, mouse);
+		DrawIconButton(b, this.sortButton, SortIcon(), mouse);
 
 		this.list.Draw(b, mouse);
 		this.details.Draw(b, mouse);
@@ -630,6 +630,16 @@ internal sealed class ModsMenu : IClickableMenu
 			ModFilter.Code => Sprites.Icons.CodeMod,
 			ModFilter.ContentPacks => Sprites.Icons.ContentPack,
 			_ => Sprites.Icons.AllMods,
+		};
+	}
+
+	private static Rectangle SortIcon()
+	{
+		return sort switch
+		{
+			ModSort.Author => Sprites.Icons.SortAuthor,
+			ModSort.Installed => Sprites.Icons.SortInstalled,
+			_ => Sprites.Icons.Sort,
 		};
 	}
 

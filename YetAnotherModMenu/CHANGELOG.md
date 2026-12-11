@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The sort button shows an icon for sorting by author or by when a mod was installed.
+- The filter and sort buttons say which option is the default.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added

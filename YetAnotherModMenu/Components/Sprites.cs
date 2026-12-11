@@ -78,7 +78,13 @@ internal static class Sprites
 		public static readonly Rectangle AllMods = new(16, 48, 15, 15);
 
 		/// <summary>The title screen button as a small board, for Iconic Framework's toolbar.</summary>
-		public static readonly Rectangle Toolbar = new(0, 64, 16, 16);
+		public static readonly Rectangle Toolbar = new(0, 80, 16, 16);
+
+		/// <summary>A quill, for sorting by author.</summary>
+		public static readonly Rectangle SortAuthor = new(0, 64, 15, 16);
+
+		/// <summary>The Wall Clock, for sorting by when a mod was installed.</summary>
+		public static readonly Rectangle SortInstalled = new(16, 64, 15, 15);
 	}
 
 	public static class Chicken

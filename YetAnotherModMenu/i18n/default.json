@@ -2,13 +2,13 @@
     "search.placeholder": "Search...",
 
     "filter.label": "Filter by: {{filter}}",
-    "filter.all": "All mods",
+    "filter.all": "All mods (default)",
     "filter.updates": "Updates ({{count}})",
     "filter.code": "C# mods",
     "filter.content-packs": "Content packs",
 
     "sort.label": "Sort by: {{sort}}",
-    "sort.name": "Name",
+    "sort.name": "Name (default)",
     "sort.author": "Author",
     "sort.installed": "Recently installed",
 
