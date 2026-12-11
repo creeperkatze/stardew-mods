@@ -11,7 +11,7 @@ internal sealed class HeaderRow : DetailRow
 	public const int IconSize = 96;
 
 	private const int ButtonScale = 4;
-	private const int NameIconScale = 2;
+	private const int NameIconScale = 3;
 	private const int NameIconGap = 8;
 
 	private readonly Action<SpriteBatch, Rectangle> drawIcon;

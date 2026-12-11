@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The icon next to a mod's name in the mod details is larger.
+
 ## [1.1.1] - 2026-12-11
 
 ### Changed
