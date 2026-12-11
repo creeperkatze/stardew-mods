@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-11
+
 ### Added
 
 - Hovering over a mod name that is cut off in the mod details shows it in full.
