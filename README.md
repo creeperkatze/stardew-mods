@@ -57,6 +57,6 @@ Run `pnpm install` first. The scripts need Node.js 22.2 or newer. Without a mod 
 | `pnpm dev [mod]`                           | Build a mod if needed, link it into the game's Mods folder and start SMAPI          |
 | `pnpm export [mod]`                        | Export the pack's PNGs from the Paint.NET documents in `pdn/` and delete stale ones |
 | `pnpm release <patch\|minor\|major> <mod>` | Release a mod from `## [Unreleased]` in its changelog                               |
-| `pnpm description [mod]`                   | Convert a mod's Nexus description to Markdown, e.g. for CurseForge                  |
+| `pnpm description [mod]`                   | Convert a mod's Nexus description to Markdown and HTML, e.g. for CurseForge         |
 
 Set `STARDEW_PATH` if the game isn't in the default Steam folder, and `PAINTDOTNET_DIR` if Paint.NET isn't in `C:\Program Files\paint.net`.

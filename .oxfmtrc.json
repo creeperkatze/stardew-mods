@@ -19,5 +19,12 @@
             }
         }
     ],
-    "ignorePatterns": ["dist/", "**/bin/", "**/obj/", "**/package.json", "pnpm-lock.yaml"]
+    "ignorePatterns": [
+        "dist/",
+        "**/media/description.html",
+        "**/bin/",
+        "**/obj/",
+        "**/package.json",
+        "pnpm-lock.yaml"
+    ]
 }
