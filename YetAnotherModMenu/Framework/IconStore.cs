@@ -26,9 +26,13 @@ internal sealed class IconStore
 	private const string CurseForgeWidget = "https://api.cfwidget.com/";
 	private const int NexusBatchSize = 50;
 
+	// How long a cached thumbnail is shown without asking its site whether it changed
+	private static readonly TimeSpan MaxAge = TimeSpan.FromDays(7);
+
 	private readonly ConcurrentDictionary<string, Dictionary<int, Color[]>> icons = new(StringComparer.OrdinalIgnoreCase);
 	private readonly ConcurrentDictionary<string, bool> local = new(StringComparer.OrdinalIgnoreCase);
 	private readonly ConcurrentDictionary<string, (IconSource Site, int Id)> downloadedFrom = new(StringComparer.OrdinalIgnoreCase);
+	private readonly ConcurrentDictionary<(IconSource Site, int Id), bool> stale = new();
 	private readonly string cacheFolder;
 	private readonly IMonitor monitor;
 
@@ -55,20 +59,44 @@ internal sealed class IconStore
 		}
 	}
 
+	/// <summary>Shows the cached thumbnails without asking the sites, before the update check finds the pages of mods without update keys.</summary>
+	public void LoadCached(IEnumerable<InstalledMod> mods, IconSource preferred)
+	{
+		if (!Directory.Exists(this.cacheFolder))
+		{
+			return;
+		}
+		foreach (((IconSource Site, int Id) source, List<InstalledMod> sourceMods) in this.GroupBySource(mods, preferred))
+		{
+			if (this.FindCachedFile(source) is { } file)
+			{
+				this.Show(source, sourceMods, file);
+				if (!IsFresh(file))
+				{
+					this.stale[source] = true;
+				}
+			}
+		}
+	}
+
 	public async Task DownloadAsync(IEnumerable<InstalledMod> mods, IconSource preferred)
 	{
-		// Mods that already show the thumbnail of the right page are skipped
-		Dictionary<(IconSource Site, int Id), List<InstalledMod>> bySource = mods.Where(mod => mod.Kind != ModKind.Game && !this.local.ContainsKey(mod.UniqueId))
-			.Select(mod => (Mod: mod, Source: PickSource(mod, preferred)))
-			.Where(entry => entry.Source is not null && !(this.downloadedFrom.TryGetValue(entry.Mod.UniqueId, out (IconSource Site, int Id) current) && current == entry.Source))
-			.GroupBy(entry => entry.Source!.Value)
-			.ToDictionary(group => group.Key, group => group.Select(entry => entry.Mod).ToList());
+		Dictionary<(IconSource Site, int Id), List<InstalledMod>> bySource = this.GroupBySource(mods, preferred);
 		if (bySource.Count == 0)
 		{
 			return;
 		}
 
 		Directory.CreateDirectory(this.cacheFolder);
+		foreach (((IconSource Site, int Id) source, List<InstalledMod> sourceMods) in bySource.ToArray())
+		{
+			if (this.FindCachedFile(source) is { } file && IsFresh(file))
+			{
+				this.Show(source, sourceMods, file);
+				bySource.Remove(source);
+			}
+		}
+
 		Dictionary<int, string> nexusThumbnails = new();
 		try
 		{
@@ -95,15 +123,9 @@ internal sealed class IconStore
 				try
 				{
 					string? url = site == IconSource.Nexus ? nexusThumbnails.GetValueOrDefault(id) : await this.QueryCurseForgeThumbnail(id);
-					if (await this.GetCachedFile(site, id, url) is { } file)
+					if (await this.GetCachedFile(entry.Key, url) is { } file)
 					{
-						foreach (InstalledMod mod in entry.Value)
-						{
-							if (this.Add(mod.UniqueId, file))
-							{
-								this.downloadedFrom[mod.UniqueId] = entry.Key;
-							}
-						}
+						this.Show(entry.Key, entry.Value, file);
 					}
 				}
 				catch (Exception ex)
@@ -126,6 +148,30 @@ internal sealed class IconStore
 			this.icons.TryRemove(modId, out _);
 		}
 		this.downloadedFrom.Clear();
+	}
+
+	// Mods that already show the current thumbnail of the right page are left out
+	private Dictionary<(IconSource Site, int Id), List<InstalledMod>> GroupBySource(IEnumerable<InstalledMod> mods, IconSource preferred)
+	{
+		return mods.Where(mod => mod.Kind != ModKind.Game && !this.local.ContainsKey(mod.UniqueId))
+			.Select(mod => (Mod: mod, Source: PickSource(mod, preferred)))
+			.Where(entry =>
+				entry.Source is { } source
+				&& !(this.downloadedFrom.TryGetValue(entry.Mod.UniqueId, out (IconSource Site, int Id) current) && current == source && !this.stale.ContainsKey(source))
+			)
+			.GroupBy(entry => entry.Source!.Value)
+			.ToDictionary(group => group.Key, group => group.Select(entry => entry.Mod).ToList());
+	}
+
+	private void Show((IconSource Site, int Id) source, IEnumerable<InstalledMod> mods, string file)
+	{
+		foreach (InstalledMod mod in mods)
+		{
+			if (this.Add(mod.UniqueId, file))
+			{
+				this.downloadedFrom[mod.UniqueId] = source;
+			}
+		}
 	}
 
 	// The preferred site if the mod is on it, otherwise the other one
@@ -185,17 +231,21 @@ internal sealed class IconStore
 	}
 
 	// Named after the image, so a new image on the mod page replaces the file
-	private async Task<string?> GetCachedFile(IconSource site, int id, string? url)
+	private async Task<string?> GetCachedFile((IconSource Site, int Id) source, string? url)
 	{
-		string prefix = $"{site.ToString().ToLowerInvariant()}-{id}-";
-		string[] cached = Directory.GetFiles(this.cacheFolder, prefix + "*");
+		string[] cached = this.CachedFiles(source);
 		if (url is null)
 		{
 			return cached.FirstOrDefault();
 		}
 
-		string file = Path.Combine(this.cacheFolder, prefix + Path.GetFileName(new Uri(url).AbsolutePath));
-		if (!File.Exists(file))
+		string file = Path.Combine(this.cacheFolder, CachePrefix(source) + Path.GetFileName(new Uri(url).AbsolutePath));
+		if (File.Exists(file))
+		{
+			// The file's age is how long ago its site last confirmed it
+			File.SetLastWriteTimeUtc(file, DateTime.UtcNow);
+		}
+		else
 		{
 			byte[] bytes = await Http.Client.GetByteArrayAsync(url);
 			await File.WriteAllBytesAsync(file, bytes);
@@ -204,7 +254,28 @@ internal sealed class IconStore
 				File.Delete(old);
 			}
 		}
+		this.stale.TryRemove(source, out _);
 		return file;
+	}
+
+	private string? FindCachedFile((IconSource Site, int Id) source)
+	{
+		return this.CachedFiles(source).FirstOrDefault();
+	}
+
+	private string[] CachedFiles((IconSource Site, int Id) source)
+	{
+		return Directory.GetFiles(this.cacheFolder, CachePrefix(source) + "*");
+	}
+
+	private static string CachePrefix((IconSource Site, int Id) source)
+	{
+		return $"{source.Site.ToString().ToLowerInvariant()}-{source.Id}-";
+	}
+
+	private static bool IsFresh(string file)
+	{
+		return DateTime.UtcNow - File.GetLastWriteTimeUtc(file) < MaxAge;
 	}
 
 	// The game draws without smoothing, so this scales to every size the menu draws

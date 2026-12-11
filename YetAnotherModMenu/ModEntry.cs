@@ -78,7 +78,15 @@ internal sealed class ModEntry : Mod
 			}
 		);
 
-		Task.Run(() => this.iconStore.LoadLocal(catalog.Mods)).ContinueWith(_ => this.Sync());
+		Task.Run(() =>
+			{
+				this.iconStore.LoadLocal(catalog.Mods);
+				if (this.config.DownloadIcons)
+				{
+					this.iconStore.LoadCached(catalog.Mods, this.config.PreferredIconSource);
+				}
+			})
+			.ContinueWith(_ => this.Sync());
 	}
 
 	// Runs in the background, again if the config changes meanwhile
