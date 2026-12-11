@@ -10,14 +10,14 @@ internal static class StatusIcons
 	public const int Size = 16;
 
 	/// <summary>Draws the icon for a state centred on a point and returns where it was drawn, or nothing if the state has no icon.</summary>
-	public static Rectangle Draw(SpriteBatch b, UpdateState state, Point center, int scale)
+	public static Rectangle Draw(SpriteBatch b, UpdateState state, Point center, int scale, Color? tint = null)
 	{
 		if (Source(state) is not { } source)
 		{
 			return Rectangle.Empty;
 		}
 		Rectangle area = new(center.X - Size * scale / 2, center.Y - Size * scale / 2, Size * scale, Size * scale);
-		b.Draw(Game1.content.Load<Texture2D>(Sprites.Icons.Asset), area, source, Color.White);
+		b.Draw(Game1.content.Load<Texture2D>(Sprites.Icons.Asset), area, source, tint ?? Color.White);
 		return area;
 	}
 

@@ -22,6 +22,7 @@ internal sealed class TitleButton
 	private const int ControllerId = 4_096_210;
 
 	private readonly IGameContentHelper content;
+	private readonly IReflectionHelper reflection;
 	private readonly ModCatalog catalog;
 	private readonly List<(Rectangle Area, int Gap)> takenAreas = new();
 	private readonly ClickableTextureComponent button;
@@ -29,9 +30,13 @@ internal sealed class TitleButton
 	private int statusRevision = -1;
 	private bool snapWhenShown;
 
-	public TitleButton(IGameContentHelper content, IModRegistry registry, ModCatalog catalog)
+	// The highest quitTimer seen in the current fade, since the game doesn't expose the value it starts at
+	private int quitStart;
+
+	public TitleButton(IGameContentHelper content, IReflectionHelper reflection, IModRegistry registry, ModCatalog catalog)
 	{
 		this.content = content;
+		this.reflection = reflection;
 		this.catalog = catalog;
 		this.button = new ClickableTextureComponent(Rectangle.Empty, null, Sprites.TitleButton.Normal, Scale)
 		{
@@ -65,6 +70,12 @@ internal sealed class TitleButton
 		return this.button.containsPoint(point.X, point.Y);
 	}
 
+	/// <summary>Whether the title screen is fading out to close the game, when it ignores clicks.</summary>
+	public bool IsQuitting(TitleMenu title)
+	{
+		return this.QuitTimer(title) > 0;
+	}
+
 	/// <summary>Moves the controller back onto the button once it shows again, like the title screen does for its About button.</summary>
 	public void SnapWhenShown()
 	{
@@ -83,7 +94,7 @@ internal sealed class TitleButton
 
 		int x = Game1.getMouseX();
 		int y = Game1.getMouseY();
-		bool hovered = this.button.containsPoint(x, y);
+		bool hovered = !this.IsQuitting(title) && this.button.containsPoint(x, y);
 		if (hovered && this.button.sourceRect != Sprites.TitleButton.Hover)
 		{
 			Game1.playSound("Cowboy_Footstep");
@@ -98,14 +109,24 @@ internal sealed class TitleButton
 		}
 	}
 
-	public void Draw(SpriteBatch b)
+	public void Draw(SpriteBatch b, TitleMenu title)
 	{
+		// The title screen fades to black over its own buttons when quitting, but this is drawn after it
+		int quitTimer = this.QuitTimer(title);
+		this.quitStart = quitTimer > 0 ? Math.Max(this.quitStart, quitTimer) : 0;
+		Color tint = quitTimer > 0 ? Color.Lerp(Color.Black, Color.White, (float)quitTimer / this.quitStart) : Color.White;
+
 		this.button.texture = this.content.Load<Texture2D>(Sprites.TitleButton.Asset);
-		this.button.draw(b);
+		this.button.draw(b, tint, 0.86f + this.button.bounds.Y / 20000f);
 
 		// Sticks out of the top right corner
 		Rectangle bounds = this.button.bounds;
-		StatusIcons.Draw(b, this.status, new Point(bounds.Right - 8, bounds.Y - bounds.Height / 3 + StatusIcons.Size * 3 / 2), 3);
+		StatusIcons.Draw(b, this.status, new Point(bounds.Right - 8, bounds.Y - bounds.Height / 3 + StatusIcons.Size * 3 / 2), 3, tint);
+	}
+
+	private int QuitTimer(TitleMenu title)
+	{
+		return this.reflection.GetField<int>(title, "quitTimer").GetValue();
 	}
 
 	// The title screen rebuilds its controller targets now and then, so this runs every tick

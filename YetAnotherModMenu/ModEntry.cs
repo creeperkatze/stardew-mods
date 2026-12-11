@@ -63,7 +63,7 @@ internal sealed class ModEntry : Mod
 	{
 		ModCatalog catalog = ModCatalog.Build(this.Helper.ModRegistry);
 		this.catalog = catalog;
-		this.titleButton = new TitleButton(this.Helper.GameContent, this.Helper.ModRegistry, catalog);
+		this.titleButton = new TitleButton(this.Helper.GameContent, this.Helper.Reflection, this.Helper.ModRegistry, catalog);
 		this.configMenu = GenericModConfigMenuIntegration.TryCreate(this.Helper, this.Monitor);
 		this.RegisterConfig();
 		IconicFrameworkIntegration.TryRegister(
@@ -242,7 +242,7 @@ internal sealed class ModEntry : Mod
 	{
 		if (this.ShowsTitleButton(out TitleMenu? title))
 		{
-			this.titleButton!.Draw(e.SpriteBatch);
+			this.titleButton!.Draw(e.SpriteBatch, title);
 			title.drawMouse(e.SpriteBatch);
 		}
 	}
@@ -265,7 +265,7 @@ internal sealed class ModEntry : Mod
 			}
 
 			Point cursor = Utility.Vector2ToPoint(e.Cursor.GetScaledScreenPixels());
-			if (e.Button is SButton.MouseLeft or SButton.ControllerA && this.ShowsTitleButton(out _) && this.titleButton!.Contains(cursor))
+			if (e.Button is SButton.MouseLeft or SButton.ControllerA && this.ShowsTitleButton(out TitleMenu? title) && !this.titleButton!.IsQuitting(title) && this.titleButton.Contains(cursor))
 			{
 				this.Helper.Input.Suppress(e.Button);
 				this.OpenMenu();

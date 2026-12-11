@@ -10,6 +10,10 @@
 
 - The icon next to a mod's name in the mod details is larger.
 
+### Fixed
+
+- The title screen button now fades to black with the rest of the title screen when closing the game.
+
 ## [1.1.1] - 2026-12-11
 
 ### Changed
