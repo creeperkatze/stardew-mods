@@ -96,6 +96,6 @@ internal sealed class HeaderRow : DetailRow
 	{
 		int width = this.button!.Source.Width * ButtonScale;
 		int height = this.button.Source.Height * ButtonScale;
-		return new Rectangle(area.Right - width, area.Y + (IconSize - height) / 2, width, height);
+		return new Rectangle(area.Right - width, area.Y, width, height);
 	}
 }
