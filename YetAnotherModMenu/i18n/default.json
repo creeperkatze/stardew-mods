@@ -1,11 +1,16 @@
 {
     "search.placeholder": "Search...",
 
+    "filter.label": "Filter by: {{filter}}",
     "filter.all": "All mods",
     "filter.updates": "Updates ({{count}})",
     "filter.code": "C# mods",
     "filter.content-packs": "Content packs",
-    "filter.included": "Included",
+
+    "sort.label": "Sort by: {{sort}}",
+    "sort.name": "Name",
+    "sort.author": "Author",
+    "sort.installed": "Recently installed",
 
     "list.empty": "No mods found",
 

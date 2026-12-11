@@ -2,8 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+
+- The mod list can be sorted by name, author or when a mod was installed.
+
 ### Changed
 
+- The filter is now an icon button, and SMAPI and its bundled mods count as C# mods instead of having their own filter.
 - Downloaded mod icons are saved, so they show up right away and are only checked for changes once a week.
 - The mod list now shows each mod's description.
 - An icon next to a mod's name shows whether it's a C# mod or a content pack, and which framework it's for.

@@ -6,6 +6,4 @@ internal enum ModFilter
 	Updates,
 	Code,
 	ContentPacks,
-
-	Included,
 }

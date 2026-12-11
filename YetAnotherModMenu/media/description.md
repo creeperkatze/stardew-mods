@@ -8,7 +8,7 @@
 - **Compatibility notes:** find out if a mod is broken in the current game version, or if there's an unofficial update for it.
 - **Requirements and problems:** see what a mod needs and which content packs it has, and spot missing or outdated requirements.
 - **Configure mods:** open a mod's [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) page right from its details.
-- **Search and filters:** find mods by name, author or ID, and show only updates, C# mods or content packs.
+- **Search, filters and sorting:** find mods by name, author or ID, show only updates, C# mods or content packs, and sort them by name, author or install date.
 - **Icons:** each mod shows its own icon or the thumbnail of its Nexus or CurseForge page.
 - **Groups:** mods that share a folder, like the parts of a bigger mod, are grouped together.
 - **Controller support:** everything works with a controller too.

@@ -15,7 +15,10 @@ internal sealed class ModsMenu : IClickableMenu
 {
 	private const int Gap = 24;
 	private const int SearchHeight = 48;
-	private const int FilterWidth = 220;
+	private const int ButtonIconScale = 2;
+
+	// Kept until the game closes, so the menu opens in the order it was left in
+	private static ModSort sort = ModSort.Name;
 
 	private readonly ModCatalog catalog;
 	private readonly TextBox search;
@@ -26,10 +29,12 @@ internal sealed class ModsMenu : IClickableMenu
 	private readonly HashSet<ModGroup> expanded = new();
 	private IReadOnlyList<object> topLevel = Array.Empty<object>();
 	private bool? appliedGrouping;
+	private ModSort? appliedSort;
 	private ModFilter filter = ModFilter.All;
 	private string appliedSearch = "";
 	private int appliedRevision = -1;
 	private Rectangle filterButton;
+	private Rectangle sortButton;
 	private FocusArea focus = FocusArea.List;
 
 	public ModsMenu(ModCatalog catalog, ModIcons icons, GenericModConfigMenuIntegration? configMenu, Func<ModConfig> config)
@@ -61,6 +66,7 @@ internal sealed class ModsMenu : IClickableMenu
 	{
 		Search,
 		Filter,
+		Sort,
 		List,
 		Details,
 	}
@@ -180,6 +186,10 @@ internal sealed class ModsMenu : IClickableMenu
 		{
 			this.CycleFilter(1);
 		}
+		else if (this.sortButton.Contains(point))
+		{
+			this.CycleSort(1);
+		}
 		else if (this.list.Contains(point))
 		{
 			this.list.Click(point);
@@ -197,9 +207,17 @@ internal sealed class ModsMenu : IClickableMenu
 
 	public override void receiveRightClick(int x, int y, bool playSound = true)
 	{
-		if (!IsHeldRepeat(Buttons.X) && this.filterButton.Contains(x, y))
+		if (IsHeldRepeat(Buttons.X))
+		{
+			return;
+		}
+		if (this.filterButton.Contains(x, y))
 		{
 			this.CycleFilter(-1);
+		}
+		else if (this.sortButton.Contains(x, y))
+		{
+			this.CycleSort(-1);
 		}
 	}
 
@@ -357,7 +375,8 @@ internal sealed class ModsMenu : IClickableMenu
 		{
 			DrawHelper.MutedText(b, I18n.Search_Placeholder(), new Vector2(this.search.X + 16, this.search.Y + 12));
 		}
-		DrawHelper.Button(b, DrawHelper.Fit(this.FilterLabel(), this.filterButton.Width - 24), this.filterButton, mouse);
+		DrawIconButton(b, this.filterButton, this.FilterIcon(), mouse);
+		DrawIconButton(b, this.sortButton, Sprites.Icons.Sort, mouse);
 
 		this.list.Draw(b, mouse);
 		this.details.Draw(b, mouse);
@@ -367,7 +386,7 @@ internal sealed class ModsMenu : IClickableMenu
 		{
 			return;
 		}
-		if ((this.details.HoverText(mouse) ?? this.list.HoverText(mouse)) is { } hover)
+		if ((this.details.HoverText(mouse) ?? this.list.HoverText(mouse) ?? this.ButtonHoverText(mouse)) is { } hover)
 		{
 			drawHoverText(b, string.Join("\n", DrawHelper.Wrap(hover, 640)), Game1.smallFont);
 		}
@@ -392,12 +411,21 @@ internal sealed class ModsMenu : IClickableMenu
 
 		this.search.X = inner.X;
 		this.search.Y = inner.Y;
-		this.search.Width = listWidth - FilterWidth - 12;
+		this.search.Width = listWidth - SearchHeight * 2 - 24;
 		this.search.Height = SearchHeight;
-		this.filterButton = new Rectangle(this.search.X + this.search.Width + 12, inner.Y, FilterWidth, SearchHeight);
+		this.filterButton = new Rectangle(this.search.X + this.search.Width + 12, inner.Y, SearchHeight, SearchHeight);
+		this.sortButton = new Rectangle(this.filterButton.Right + 12, inner.Y, SearchHeight, SearchHeight);
 
 		this.list.SetBounds(new Rectangle(inner.X, inner.Y + SearchHeight + 20, listWidth, inner.Height - SearchHeight - 20));
 		this.details.SetBounds(new Rectangle(inner.X + listWidth + Gap, inner.Y, inner.Width - listWidth - Gap, inner.Height));
+	}
+
+	private static void DrawIconButton(SpriteBatch b, Rectangle area, Rectangle icon, Point mouse)
+	{
+		DrawHelper.Button(b, "", area, mouse);
+		int width = icon.Width * ButtonIconScale;
+		int height = icon.Height * ButtonIconScale;
+		b.Draw(Game1.content.Load<Texture2D>(Sprites.Icons.Asset), new Rectangle(area.Center.X - width / 2, area.Center.Y - height / 2, width, height), icon, Color.White);
 	}
 
 	// The game keeps clicking while A or X is held
@@ -450,7 +478,22 @@ internal sealed class ModsMenu : IClickableMenu
 				}
 				else if (direction == 1)
 				{
-					this.EnterDetails(this.filterButton);
+					this.SetFocus(FocusArea.Sort);
+				}
+				else if (direction == 2 && this.list.Selected is not null)
+				{
+					this.SetFocus(FocusArea.List);
+				}
+				break;
+
+			case FocusArea.Sort:
+				if (direction == 3)
+				{
+					this.SetFocus(FocusArea.Filter);
+				}
+				else if (direction == 1)
+				{
+					this.EnterDetails(this.sortButton);
 				}
 				else if (direction == 2 && this.list.Selected is not null)
 				{
@@ -513,6 +556,7 @@ internal sealed class ModsMenu : IClickableMenu
 		{
 			FocusArea.Search => new Rectangle(this.search.X, this.search.Y, this.search.Width, this.search.Height),
 			FocusArea.Filter => this.filterButton,
+			FocusArea.Sort => this.sortButton,
 			FocusArea.List => this.list.SelectedBounds,
 			_ => this.details.ControllerFocus,
 		};
@@ -542,15 +586,50 @@ internal sealed class ModsMenu : IClickableMenu
 		this.ApplyFilter();
 	}
 
-	private string FilterLabel()
+	private void CycleSort(int direction)
+	{
+		int count = Enum.GetValues<ModSort>().Length;
+		sort = (ModSort)(((int)sort + direction + count) % count);
+		Game1.playSound("shwip");
+		this.ApplyFilter();
+	}
+
+	private string? ButtonHoverText(Point mouse)
+	{
+		if (this.filterButton.Contains(mouse))
+		{
+			return I18n.Filter_Label(
+				this.filter switch
+				{
+					ModFilter.Updates => I18n.Filter_Updates(this.catalog.Mods.Count(IsUpdate)),
+					ModFilter.Code => I18n.Filter_Code(),
+					ModFilter.ContentPacks => I18n.Filter_ContentPacks(),
+					_ => I18n.Filter_All(),
+				}
+			);
+		}
+		if (this.sortButton.Contains(mouse))
+		{
+			return I18n.Sort_Label(
+				sort switch
+				{
+					ModSort.Author => I18n.Sort_Author(),
+					ModSort.Installed => I18n.Sort_Installed(),
+					_ => I18n.Sort_Name(),
+				}
+			);
+		}
+		return null;
+	}
+
+	private Rectangle FilterIcon()
 	{
 		return this.filter switch
 		{
-			ModFilter.Updates => I18n.Filter_Updates(this.catalog.Mods.Count(IsUpdate)),
-			ModFilter.Code => I18n.Filter_Code(),
-			ModFilter.ContentPacks => I18n.Filter_ContentPacks(),
-			ModFilter.Included => I18n.Filter_Included(),
-			_ => I18n.Filter_All(),
+			ModFilter.Updates => Sprites.Icons.UpdateAvailable,
+			ModFilter.Code => Sprites.Icons.CodeMod,
+			ModFilter.ContentPacks => Sprites.Icons.ContentPack,
+			_ => Sprites.Icons.AllMods,
 		};
 	}
 
@@ -558,10 +637,11 @@ internal sealed class ModsMenu : IClickableMenu
 	{
 		this.appliedSearch = this.search.Text;
 		this.appliedRevision = this.catalog.Revision;
-		if (this.config().GroupByFolder != this.appliedGrouping)
+		if (this.config().GroupByFolder != this.appliedGrouping || sort != this.appliedSort)
 		{
 			this.appliedGrouping = this.config().GroupByFolder;
-			this.topLevel = TopLevel(this.catalog, this.appliedGrouping.Value);
+			this.appliedSort = sort;
+			this.topLevel = TopLevel(this.catalog, this.appliedGrouping.Value, sort);
 		}
 		string query = this.appliedSearch.Trim();
 
@@ -579,7 +659,7 @@ internal sealed class ModsMenu : IClickableMenu
 
 			ModGroup group = (ModGroup)entry;
 			bool groupMatches = query.Length > 0 && group.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase);
-			List<InstalledMod> mods = group.Mods.Where(mod => this.MatchesFilter(mod) && (groupMatches || Matches(mod, query))).ToList();
+			List<InstalledMod> mods = Sort(group.Mods.Where(mod => this.MatchesFilter(mod) && (groupMatches || Matches(mod, query))), sort).ToList();
 			if (mods.Count == 0)
 			{
 				continue;
@@ -629,29 +709,54 @@ internal sealed class ModsMenu : IClickableMenu
 		}
 	}
 
-	// The game and SMAPI first, then mods and groups by name
-	private static IReadOnlyList<object> TopLevel(ModCatalog catalog, bool grouped)
+	// The game and SMAPI first, then mods and groups in the chosen order
+	private static IReadOnlyList<object> TopLevel(ModCatalog catalog, bool grouped, ModSort sort)
 	{
 		List<object> entries = catalog.Mods.Where(mod => mod.Kind is ModKind.Game or ModKind.Smapi).Cast<object>().ToList();
 		IEnumerable<ModGroup> groups = grouped ? catalog.Groups : Array.Empty<ModGroup>();
-		entries.AddRange(
-			catalog.Mods.Where(mod => mod.Kind is not (ModKind.Game or ModKind.Smapi) && (!grouped || catalog.GroupOf(mod) is null))
-				.Select(mod => (mod.Name, Entry: (object)mod))
-				.Concat(groups.Select(group => (group.Name, Entry: (object)group)))
-				.OrderBy(entry => entry.Name, StringComparer.CurrentCultureIgnoreCase)
-				.Select(entry => entry.Entry)
-		);
+		IEnumerable<object> mods = catalog.Mods.Where(mod => mod.Kind is not (ModKind.Game or ModKind.Smapi) && (!grouped || catalog.GroupOf(mod) is null));
+		entries.AddRange(Sort(mods.Concat(groups), sort));
 		return entries;
 	}
 
+	private static IEnumerable<T> Sort<T>(IEnumerable<T> entries, ModSort sort)
+		where T : class
+	{
+		StringComparer text = StringComparer.CurrentCultureIgnoreCase;
+		return sort switch
+		{
+			ModSort.Author => entries.OrderBy(AuthorOf, text).ThenBy(NameOf, text),
+			ModSort.Installed => entries.OrderByDescending(InstalledOf).ThenBy(NameOf, text),
+			_ => entries.OrderBy(NameOf, text),
+		};
+	}
+
+	private static string NameOf(object entry)
+	{
+		return entry is ModGroup group ? group.Name : ((InstalledMod)entry).Name;
+	}
+
+	// A group goes with the author of most of its mods
+	private static string AuthorOf(object entry)
+	{
+		return entry is ModGroup group
+			? group.Mods.GroupBy(mod => mod.Author, StringComparer.CurrentCultureIgnoreCase).MaxBy(authors => authors.Count())!.Key
+			: ((InstalledMod)entry).Author;
+	}
+
+	private static DateTime InstalledOf(object entry)
+	{
+		return entry is ModGroup group ? group.Mods.Max(mod => mod.Installed) : ((InstalledMod)entry).Installed;
+	}
+
+	// SMAPI counts as a C# mod, the game only shows with every mod
 	private bool MatchesFilter(InstalledMod mod)
 	{
 		return this.filter switch
 		{
 			ModFilter.Updates => IsUpdate(mod),
-			ModFilter.Code => mod.Kind == ModKind.Code && !mod.IsPartOfSmapi,
+			ModFilter.Code => mod.Kind is ModKind.Code or ModKind.Smapi,
 			ModFilter.ContentPacks => mod.Kind == ModKind.ContentPack,
-			ModFilter.Included => mod.Kind == ModKind.Game || mod.IsPartOfSmapi,
 			_ => true,
 		};
 	}

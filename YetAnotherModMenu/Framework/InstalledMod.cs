@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using StardewModdingAPI;
 using StardewValley;
@@ -50,6 +51,9 @@ internal sealed class InstalledMod
 
 	public IReadOnlyList<ModLink> FixedLinks { get; init; } = Array.Empty<ModLink>();
 
+	/// <summary>When the mod was installed or last updated, in UTC.</summary>
+	public DateTime Installed { get; init; }
+
 	/// <summary>Whether this is SMAPI or one of the mods that come with it, like Console Commands.</summary>
 	public bool IsPartOfSmapi => this.Kind == ModKind.Smapi || this.UniqueId.StartsWith("SMAPI.", StringComparison.OrdinalIgnoreCase);
 
@@ -62,6 +66,7 @@ internal sealed class InstalledMod
 	public static InstalledMod FromModInfo(IModInfo info)
 	{
 		IManifest manifest = info.Manifest;
+		string? directory = ReadPath(info, "DirectoryPath");
 		return new InstalledMod(
 			manifest.UniqueID,
 			manifest.Name,
@@ -78,8 +83,9 @@ internal sealed class InstalledMod
 				.Select(dependency => new ModDependency(dependency.UniqueID, dependency.MinimumVersion?.ToString(), dependency.IsRequired))
 				.ToArray(),
 			MinimumApiVersion = manifest.MinimumApiVersion?.ToString(),
-			DirectoryPath = ReadPath(info, "DirectoryPath"),
+			DirectoryPath = directory,
 			RelativeDirectoryPath = ReadPath(info, "RelativeDirectoryPath"),
+			Installed = ReadInstalled(directory),
 		};
 	}
 
@@ -114,6 +120,26 @@ internal sealed class InstalledMod
 		catch (Exception)
 		{
 			return null;
+		}
+	}
+
+	// Unzipping keeps when a file was last changed, so when it was created tells when it was installed
+	private static DateTime ReadInstalled(string? directory)
+	{
+		if (directory is null)
+		{
+			return DateTime.MinValue;
+		}
+		try
+		{
+			string manifest = Path.Combine(directory, "manifest.json");
+			DateTime created = File.GetCreationTimeUtc(manifest);
+			DateTime changed = File.GetLastWriteTimeUtc(manifest);
+			return created > changed ? created : changed;
+		}
+		catch (Exception)
+		{
+			return DateTime.MinValue;
 		}
 	}
 }

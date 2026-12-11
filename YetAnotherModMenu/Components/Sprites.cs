@@ -71,8 +71,14 @@ internal static class Sprites
 			["Platonymous.Portraiture"] = new(272, 32, 16, 16),
 		};
 
+		/// <summary>Arrows up and down, shaded like the scroll bar's, for the sort button.</summary>
+		public static readonly Rectangle Sort = new(0, 48, 16, 16);
+
+		/// <summary>Four tiles like the sort arrows, for the filter that shows every mod.</summary>
+		public static readonly Rectangle AllMods = new(16, 48, 15, 15);
+
 		/// <summary>The title screen button as a small board, for Iconic Framework's toolbar.</summary>
-		public static readonly Rectangle Toolbar = new(0, 48, 16, 16);
+		public static readonly Rectangle Toolbar = new(0, 64, 16, 16);
 	}
 
 	public static class Chicken
