@@ -6,6 +6,7 @@
 
 - A Default filter option sets which mods the list shows when you open the menu.
 - A Default sort option sets how the mod list is sorted when the game starts.
+- The menu has a title at the top.
 
 ### Changed
 

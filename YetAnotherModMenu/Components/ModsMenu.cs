@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using StardewValley;
+using StardewValley.BellsAndWhistles;
 using StardewValley.Menus;
 using YetAnotherModMenu.Components.Details;
 using YetAnotherModMenu.Components.List;
@@ -20,6 +21,8 @@ internal sealed class ModsMenu : IClickableMenu
 	private const int Gap = 24;
 	private const int SearchHeight = 48;
 	private const int ButtonIconScale = 2;
+	private const int TitleY = 32;
+	private const int TitleHeight = 70;
 
 	// Kept until the game closes, so the menu opens in the order it was left in
 	private static ModSort sort;
@@ -379,6 +382,11 @@ internal sealed class ModsMenu : IClickableMenu
 		Point mouse = new(Game1.getMouseX(), Game1.getMouseY());
 		b.Draw(Game1.fadeToBlackRect, new Rectangle(0, 0, Game1.uiViewport.Width, Game1.uiViewport.Height), Color.Black * 0.75f);
 
+		string title = I18n.Menu_Title();
+		int titleWidth = Math.Clamp(SpriteText.getWidthOfString(title) + 64, 864, Game1.uiViewport.Width);
+		drawTextureBox(b, (Game1.uiViewport.Width - titleWidth) / 2, TitleY, titleWidth, TitleHeight, Color.White);
+		SpriteText.drawString(b, title, (Game1.uiViewport.Width - SpriteText.getWidthOfString(title)) / 2, TitleY + 12);
+
 		drawTextureBox(b, this.xPositionOnScreen, this.yPositionOnScreen, this.width, this.height, Color.White);
 
 		this.search.Draw(b);
@@ -409,8 +417,8 @@ internal sealed class ModsMenu : IClickableMenu
 
 	private void LayoutMenu()
 	{
-		// Room for the title screen's back button below
-		int top = 48;
+		// Room for the title above and the title screen's back button below
+		int top = TitleY + TitleHeight + 12;
 		int bottom = OnTitleScreen ? 156 : 48;
 		int available = Game1.uiViewport.Height - top - bottom;
 		int menuWidth = Math.Min(1400, Game1.uiViewport.Width - 64);

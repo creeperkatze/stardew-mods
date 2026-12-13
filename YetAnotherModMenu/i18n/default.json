@@ -1,4 +1,6 @@
 {
+    "menu.title": "Mods",
+
     "search.placeholder": "Search...",
 
     "filter.label": "Filter by: {{filter}}",
