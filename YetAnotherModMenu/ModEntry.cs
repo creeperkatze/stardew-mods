@@ -182,20 +182,6 @@ internal sealed class ModEntry : Mod
 		);
 		api.AddBoolOption(
 			this.ModManifest,
-			() => this.config.ShowTitleScreenButton,
-			value => this.config.ShowTitleScreenButton = value,
-			I18n.Config_ShowTitleButton_Name,
-			I18n.Config_ShowTitleButton_Tooltip
-		);
-		api.AddKeybindList(
-			this.ModManifest,
-			() => this.config.OpenMenuKey,
-			value => this.config.OpenMenuKey = value,
-			I18n.Config_OpenMenuKey_Name,
-			I18n.Config_OpenMenuKey_Tooltip
-		);
-		api.AddBoolOption(
-			this.ModManifest,
 			() => this.config.CheckForUpdates,
 			value => this.config.CheckForUpdates = value,
 			I18n.Config_CheckForUpdates_Name,
@@ -223,6 +209,24 @@ internal sealed class ModEntry : Mod
 			value => this.config.GroupByFolder = value,
 			I18n.Config_GroupByFolder_Name,
 			I18n.Config_GroupByFolder_Tooltip
+		);
+		api.AddTextOption(
+			this.ModManifest,
+			() => this.config.DefaultFilter.ToString(),
+			value => this.config.DefaultFilter = Enum.Parse<ModFilter>(value),
+			I18n.Config_DefaultFilter_Name,
+			I18n.Config_DefaultFilter_Tooltip,
+			Enum.GetNames<ModFilter>(),
+			value => ModsMenu.FilterName(Enum.Parse<ModFilter>(value))
+		);
+		api.AddTextOption(
+			this.ModManifest,
+			() => this.config.DefaultSort.ToString(),
+			value => this.config.DefaultSort = Enum.Parse<ModSort>(value),
+			I18n.Config_DefaultSort_Name,
+			I18n.Config_DefaultSort_Tooltip,
+			Enum.GetNames<ModSort>(),
+			value => ModsMenu.SortName(Enum.Parse<ModSort>(value))
 		);
 	}
 
@@ -276,32 +280,12 @@ internal sealed class ModEntry : Mod
 				return;
 			}
 		}
-
-		if (Game1.keyboardDispatcher.Subscriber is null && this.config.OpenMenuKey.JustPressed())
-		{
-			if (Game1.activeClickableMenu is ModsMenu menu)
-			{
-				if (menu.GetChildMenu() is not null)
-				{
-					return;
-				}
-				menu.Close();
-			}
-			else if (TitleMenu.subMenu is ModsMenu titleMenu && Game1.activeClickableMenu is TitleMenu)
-			{
-				titleMenu.Close();
-			}
-			else if (Context.IsPlayerFree || (Game1.activeClickableMenu is TitleMenu && TitleMenu.subMenu is null))
-			{
-				this.OpenMenu();
-			}
-		}
 	}
 
 	private bool ShowsTitleButton([NotNullWhen(true)] out TitleMenu? title)
 	{
 		title = Game1.activeClickableMenu as TitleMenu;
-		return this.titleButton is not null && this.config.ShowTitleScreenButton && title is not null && TitleButton.IsVisible(title);
+		return this.titleButton is not null && title is not null && TitleButton.IsVisible(title);
 	}
 
 	private void OpenMenu()

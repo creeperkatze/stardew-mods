@@ -1,14 +1,10 @@
-using StardewModdingAPI.Utilities;
+using YetAnotherModMenu.Components;
 using YetAnotherModMenu.Framework.Icons;
 
 namespace YetAnotherModMenu.Framework;
 
 internal sealed class ModConfig
 {
-	public bool ShowTitleScreenButton { get; set; } = true;
-
-	public KeybindList OpenMenuKey { get; set; } = new();
-
 	public bool CheckForUpdates { get; set; } = true;
 
 	public bool DownloadIcons { get; set; } = true;
@@ -16,4 +12,8 @@ internal sealed class ModConfig
 	public IconSource PreferredIconSource { get; set; } = IconSource.Nexus;
 
 	public bool GroupByFolder { get; set; } = true;
+
+	public ModFilter DefaultFilter { get; set; } = ModFilter.All;
+
+	public ModSort DefaultSort { get; set; } = ModSort.Name;
 }

@@ -22,7 +22,8 @@ internal sealed class ModsMenu : IClickableMenu
 	private const int ButtonIconScale = 2;
 
 	// Kept until the game closes, so the menu opens in the order it was left in
-	private static ModSort sort = ModSort.Name;
+	private static ModSort sort;
+	private static ModSort? defaultSort;
 
 	private readonly ModCatalog catalog;
 	private readonly TextBox search;
@@ -34,7 +35,7 @@ internal sealed class ModsMenu : IClickableMenu
 	private IReadOnlyList<object> topLevel = Array.Empty<object>();
 	private bool? appliedGrouping;
 	private ModSort? appliedSort;
-	private ModFilter filter = ModFilter.All;
+	private ModFilter filter;
 	private string appliedSearch = "";
 	private int appliedRevision = -1;
 	private Rectangle filterButton;
@@ -45,6 +46,12 @@ internal sealed class ModsMenu : IClickableMenu
 	{
 		this.catalog = catalog;
 		this.config = config;
+		if (config().DefaultSort != defaultSort)
+		{
+			defaultSort = config().DefaultSort;
+			sort = defaultSort.Value;
+		}
+		this.filter = config().DefaultFilter;
 		this.search = new TextBox(Game1.content.Load<Texture2D>("LooseSprites\\textBox"), null, Game1.smallFont, Game1.textColor);
 		this.details = new ModDetails(
 			catalog,
@@ -602,28 +609,40 @@ internal sealed class ModsMenu : IClickableMenu
 	{
 		if (this.filterButton.Contains(mouse))
 		{
-			return I18n.Filter_Label(
-				this.filter switch
-				{
-					ModFilter.Updates => I18n.Filter_Updates(this.catalog.Mods.Count(IsUpdate)),
-					ModFilter.Code => I18n.Filter_Code(),
-					ModFilter.ContentPacks => I18n.Filter_ContentPacks(),
-					_ => I18n.Filter_All(),
-				}
-			);
+			string name = FilterName(this.filter);
+			if (this.filter == ModFilter.Updates)
+			{
+				name = I18n.Filter_Count(name, this.catalog.Mods.Count(IsUpdate));
+			}
+			return I18n.Filter_Label(this.filter == this.config().DefaultFilter ? I18n.Filter_Default(name) : name);
 		}
 		if (this.sortButton.Contains(mouse))
 		{
-			return I18n.Sort_Label(
-				sort switch
-				{
-					ModSort.Author => I18n.Sort_Author(),
-					ModSort.Installed => I18n.Sort_Installed(),
-					_ => I18n.Sort_Name(),
-				}
-			);
+			string name = SortName(sort);
+			return I18n.Sort_Label(sort == this.config().DefaultSort ? I18n.Sort_Default(name) : name);
 		}
 		return null;
+	}
+
+	public static string FilterName(ModFilter filter)
+	{
+		return filter switch
+		{
+			ModFilter.Updates => I18n.Filter_Updates(),
+			ModFilter.Code => I18n.Filter_Code(),
+			ModFilter.ContentPacks => I18n.Filter_ContentPacks(),
+			_ => I18n.Filter_All(),
+		};
+	}
+
+	public static string SortName(ModSort sort)
+	{
+		return sort switch
+		{
+			ModSort.Author => I18n.Sort_Author(),
+			ModSort.Installed => I18n.Sort_Installed(),
+			_ => I18n.Sort_Name(),
+		};
 	}
 
 	private Rectangle FilterIcon()

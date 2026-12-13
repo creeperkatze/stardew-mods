@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+### Added
+
+- A Default filter option sets which mods the list shows when you open the menu.
+- A Default sort option sets how the mod list is sorted when the game starts.
+
+### Changed
+
+- The Group mods by folder option is now called Group mods.
+
+### Removed
+
+- The Open menu key option. Open the menu from the Iconic Framework toolbar while playing.
+- The Title screen button option.
+
 ## [1.1.2] - 2026-12-11
 
 ### Added
