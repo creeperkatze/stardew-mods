@@ -1,0 +1,9 @@
+{
+    "Name": "Title Screen Framework",
+    "Author": "Creeperkatze",
+    "Version": "1.0.0",
+    "Description": "Lets mods add buttons to the title screen without overlapping each other.",
+    "UniqueID": "Creeperkatze.TitleScreenFramework",
+    "EntryDll": "TitleScreenFramework.dll",
+    "MinimumApiVersion": "4.0.0"
+}

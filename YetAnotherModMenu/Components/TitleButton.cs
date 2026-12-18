@@ -24,11 +24,9 @@ internal sealed class TitleButton
 
 	private readonly IGameContentHelper content;
 	private readonly IReflectionHelper reflection;
-	private readonly ModCatalog catalog;
 	private readonly List<(Rectangle Area, int Gap)> takenAreas = new();
 	private readonly ClickableTextureComponent button;
-	private UpdateState status;
-	private int statusRevision = -1;
+	private readonly Status status;
 	private bool snapWhenShown;
 
 	// The highest quitTimer seen in the current fade, since the game doesn't expose the value it starts at
@@ -38,7 +36,7 @@ internal sealed class TitleButton
 	{
 		this.content = content;
 		this.reflection = reflection;
-		this.catalog = catalog;
+		this.status = new Status(catalog);
 		this.button = new ClickableTextureComponent(Rectangle.Empty, null, Sprites.TitleButton.Normal, Scale)
 		{
 			myID = ControllerId,
@@ -121,12 +119,6 @@ internal sealed class TitleButton
 		}
 		this.button.sourceRect = hovered ? Sprites.TitleButton.Hover : Sprites.TitleButton.Normal;
 		this.button.tryHover(x, y, 0.25f);
-
-		if (this.catalog.Revision != this.statusRevision)
-		{
-			this.status = UpdateSummary.ForAll(this.catalog.Mods);
-			this.statusRevision = this.catalog.Revision;
-		}
 	}
 
 	public void Draw(SpriteBatch b, TitleMenu title)
@@ -139,9 +131,7 @@ internal sealed class TitleButton
 		this.button.texture = this.content.Load<Texture2D>(Sprites.TitleButton.Asset);
 		this.button.draw(b, tint, 0.86f + this.button.bounds.Y / 20000f);
 
-		// Sticks out of the top right corner
-		Rectangle bounds = this.button.bounds;
-		StatusIcons.Draw(b, this.status, new Point(bounds.Right - 8, bounds.Y - bounds.Height / 3 + StatusIcons.Size * 3 / 2), 3, tint);
+		this.status.Draw(b, this.button.bounds, tint);
 	}
 
 	private int QuitTimer(TitleMenu title)
@@ -215,5 +205,28 @@ internal sealed class TitleButton
 			}
 		}
 		return bounds;
+	}
+
+	/// <summary>The update status icon that sticks out of the button's top right corner.</summary>
+	internal sealed class Status
+	{
+		private readonly ModCatalog catalog;
+		private UpdateState state;
+		private int revision = -1;
+
+		public Status(ModCatalog catalog)
+		{
+			this.catalog = catalog;
+		}
+
+		public void Draw(SpriteBatch b, Rectangle bounds, Color tint)
+		{
+			if (this.catalog.Revision != this.revision)
+			{
+				this.state = UpdateSummary.ForAll(this.catalog.Mods);
+				this.revision = this.catalog.Revision;
+			}
+			StatusIcons.Draw(b, this.state, new Point(bounds.Right - 8, bounds.Y - bounds.Height / 3 + StatusIcons.Size * 3 / 2), 3, tint);
+		}
 	}
 }

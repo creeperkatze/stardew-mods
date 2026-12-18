@@ -14,6 +14,7 @@ using YetAnotherModMenu.Framework;
 using YetAnotherModMenu.Framework.Icons;
 using YetAnotherModMenu.Framework.Integrations.GenericModConfigMenu;
 using YetAnotherModMenu.Framework.Integrations.IconicFramework;
+using YetAnotherModMenu.Framework.Integrations.TitleScreenFramework;
 using YetAnotherModMenu.Framework.Mods;
 using YetAnotherModMenu.Framework.Updates;
 
@@ -67,7 +68,10 @@ internal sealed class ModEntry : Mod
 	{
 		ModCatalog catalog = ModCatalog.Build(this.Helper.ModRegistry);
 		this.catalog = catalog;
-		this.titleButton = new TitleButton(this.Helper.GameContent, this.Helper.Reflection, this.Helper.ModRegistry, catalog);
+		if (!TitleScreenFrameworkIntegration.TryRegister(this.Helper.ModRegistry, this.Monitor, catalog, this.OpenMenu))
+		{
+			this.titleButton = new TitleButton(this.Helper.GameContent, this.Helper.Reflection, this.Helper.ModRegistry, catalog);
+		}
 		this.configMenu = GenericModConfigMenuIntegration.TryCreate(this.Helper, this.Monitor);
 		this.RegisterConfig();
 		IconicFrameworkIntegration.TryRegister(
