@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-18
+
 ### Fixed
 
 - The title screen button no longer overlaps the buttons of Font Settings, Nexus Mods Button and Mod Settings Tab.
