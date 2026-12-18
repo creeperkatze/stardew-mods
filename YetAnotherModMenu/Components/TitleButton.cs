@@ -44,16 +44,35 @@ internal sealed class TitleButton
 			myID = ControllerId,
 		};
 
-		// Both mods put their buttons at fixed places in the same corner
-		if (registry.IsLoaded("spacechase0.GenericModConfigMenu"))
+		// These mods put their buttons at fixed places in the same corner
+		bool genericModConfigMenu = registry.IsLoaded("spacechase0.GenericModConfigMenu");
+		if (genericModConfigMenu)
 		{
 			this.takenAreas.Add((new Rectangle(Left, -100, 81, 75), ButtonGap));
 		}
-		if (registry.IsLoaded("cat.modupdatemenu"))
+		bool modUpdateMenu = registry.IsLoaded("cat.modupdatemenu");
+		if (modUpdateMenu)
 		{
 			this.takenAreas.Add((new Rectangle(Left, -198, 81, 75), ButtonGap));
 			// Its status icons stick out above its button
 			this.takenAreas.Add((new Rectangle(Left - 16, -223, 118, 48), IconGap));
+		}
+		if (registry.IsLoaded("Becks723.FontSettings"))
+		{
+			// It places its button above Generic Mod Config Menu's and Mod Update Menu's, but only counts them if Generic Mod Config Menu is loaded
+			int slot = !genericModConfigMenu ? 1 : modUpdateMenu ? 3 : 2;
+			this.takenAreas.Add((new Rectangle(Left, -99 * slot, 81, 75), ButtonGap));
+		}
+		if (registry.IsLoaded("Pickysaurus.NexusModsButton"))
+		{
+			// Same as Font Settings, it only counts Mod Update Menu if Generic Mod Config Menu is loaded
+			int top = !genericModConfigMenu ? 98 : modUpdateMenu ? 298 : 198;
+			this.takenAreas.Add((new Rectangle(Left, -top, 81, 75), ButtonGap));
+		}
+		if (registry.IsLoaded("GilarF.ModSettingsTab"))
+		{
+			// Its default place, which can be changed in its config
+			this.takenAreas.Add((new Rectangle(48, -198, 81, 75), ButtonGap));
 		}
 	}
 
