@@ -11,27 +11,27 @@ namespace TitleScreenFramework;
 
 internal sealed class ModEntry : Mod
 {
-	private TitleCorner corner = null!;
+	private TitleButtons buttons = null!;
 
 	public override void Entry(IModHelper helper)
 	{
-		this.corner = new TitleCorner(helper.GameContent, helper.Reflection, this.Monitor);
+		this.buttons = new TitleButtons(helper.GameContent, helper.Reflection, this.Monitor);
 
 		helper.Events.GameLoop.GameLaunched += this.OnGameLaunched;
 		helper.Events.GameLoop.UpdateTicked += this.OnUpdateTicked;
 		helper.Events.Display.RenderedActiveMenu += this.OnRenderedActiveMenu;
 		helper.Events.Input.ButtonPressed += this.OnButtonPressed;
-		helper.ConsoleCommands.Add("title_buttons", "Lists the buttons mods added to the title screen's corner.", this.ListButtons);
+		helper.ConsoleCommands.Add("title_buttons", "Lists the buttons mods added to the title screen.", this.ListButtons);
 	}
 
 	public override object GetApi(IModInfo mod)
 	{
-		return new TitleScreenFrameworkApi(this.corner, mod.Manifest);
+		return new TitleScreenFrameworkApi(this.buttons, mod.Manifest);
 	}
 
 	private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
 	{
-		this.corner.SetKnownAreas(KnownCornerButtons.Find(this.Helper.ModRegistry));
+		this.buttons.SetKnownAreas(KnownButtons.Find(this.Helper.ModRegistry));
 	}
 
 	private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
@@ -40,21 +40,21 @@ internal sealed class ModEntry : Mod
 		{
 			return;
 		}
-		if (TitleCorner.IsVisible(title))
+		if (TitleButtons.IsVisible(title))
 		{
-			this.corner.Update(title);
+			this.buttons.Update(title);
 		}
 		else
 		{
-			this.corner.Hide(title);
+			this.buttons.Hide(title);
 		}
 	}
 
 	private void OnRenderedActiveMenu(object? sender, RenderedActiveMenuEventArgs e)
 	{
-		if (Game1.activeClickableMenu is TitleMenu title && TitleCorner.IsVisible(title) && this.corner.HasShownButtons)
+		if (Game1.activeClickableMenu is TitleMenu title && TitleButtons.IsVisible(title) && this.buttons.HasShownButtons)
 		{
-			this.corner.Draw(e.SpriteBatch, title);
+			this.buttons.Draw(e.SpriteBatch, title);
 			title.drawMouse(e.SpriteBatch);
 		}
 	}
@@ -67,7 +67,7 @@ internal sealed class ModEntry : Mod
 		}
 
 		Point cursor = Utility.Vector2ToPoint(e.Cursor.GetScaledScreenPixels());
-		if (this.corner.TryClick(title, cursor))
+		if (this.buttons.TryClick(title, cursor))
 		{
 			this.Helper.Input.Suppress(e.Button);
 		}
@@ -75,16 +75,16 @@ internal sealed class ModEntry : Mod
 
 	private void ListButtons(string command, string[] args)
 	{
-		if (this.corner.Buttons.Count == 0)
+		if (this.buttons.Buttons.Count == 0)
 		{
 			this.Monitor.Log("No mod added a title screen button.", LogLevel.Info);
 			return;
 		}
 
-		foreach (CornerButton button in this.corner.Buttons.OrderBy(button => button.Priority).ThenBy(button => button.ToString()))
+		foreach (TitleButton button in this.buttons.Buttons.OrderBy(button => button.Region).ThenBy(button => button.Priority).ThenBy(button => button.ToString()))
 		{
-			string state = button.Faulted ? "broken" : this.corner.Shown.Contains(button) ? $"at {button.Component.bounds.X}, {button.Component.bounds.Y}" : "not shown";
-			this.Monitor.Log($"{button} (priority {button.Priority}): {state}", LogLevel.Info);
+			string state = button.Faulted ? "broken" : this.buttons.Shown.Contains(button) ? $"at {button.Component.bounds.X}, {button.Component.bounds.Y}" : "not shown";
+			this.Monitor.Log($"{button} in {button.Region} (priority {button.Priority}): {state}", LogLevel.Info);
 		}
 	}
 }
