@@ -6,11 +6,5 @@
         "Wittily Named": "wittily",
         "Starblue Valley": "starblue"
     },
-    "default": "Default",
-    "ignore": [
-        // Not translated yet.
-        "fall_z_extras.de-DE",
-        "summer_z_extras.de-DE",
-        "winter_z_extras.de-DE"
-    ]
+    "default": "Default"
 }

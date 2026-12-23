@@ -89,6 +89,75 @@
 
         {
             "Action": "EditImage",
+            "Target": "Maps/summer_z_extras",
+            "FromFile": "assets/{{recolour}}/summer_z_extras.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/summer_z_extras",
+            "FromFile": "assets/stardew/summer_z_extras.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/summer_z_extras.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "Maps/fall_z_extras",
+            "FromFile": "assets/{{recolour}}/fall_z_extras.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/fall_z_extras",
+            "FromFile": "assets/stardew/fall_z_extras.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/fall_z_extras.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "Maps/winter_z_extras",
+            "FromFile": "assets/{{recolour}}/winter_z_extras.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/winter_z_extras",
+            "FromFile": "assets/stardew/winter_z_extras.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/winter_z_extras.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
             "Target": "Maps/ZuzuCityStreet_Tilesheet",
             "FromFile": "assets/{{recolour}}/ZuzuCityStreet_Tilesheet.de-DE.png",
             "PatchMode": "Overlay",
