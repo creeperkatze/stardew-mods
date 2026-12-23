@@ -201,6 +201,115 @@
                 "HasFile: assets/{{recolour}}/SecretNotesImages.de-DE.png": false
             }
         },
+
+        {
+            "Action": "EditImage",
+            "Target": "Maps/JojaPetStore",
+            "FromFile": "assets/{{recolour}}/JojaPetStore.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/JojaPetStore",
+            "FromFile": "assets/stardew/JojaPetStore.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/JojaPetStore.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "Characters/ClaireMovieScenes",
+            "FromFile": "assets/{{recolour}}/ClaireMovieScenes.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Characters/ClaireMovieScenes",
+            "FromFile": "assets/stardew/ClaireMovieScenes.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/ClaireMovieScenes.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/{{recolour}}/Galdora_Interface.de-DE.png",
+            "FromArea": { "X": 125, "Y": 84, "Width": 21, "Height": 11 },
+            "ToArea": { "X": 294, "Y": 428, "Width": 21, "Height": 11 },
+            "Update": "OnLocationChange",
+            "PatchMode": "Overlay",
+            "Priority": "Late + 1",
+            "When": {
+                "Activate": "true",
+                "LocationName": "Custom_CrimsonBadlands, Custom_CastleVillageOutpost, Custom_DesertRailway, Custom_IridiumQuarry, Custom_TreasureCave, Custom_GaldoranVoid",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/Galdora_Interface.de-DE.png",
+            "FromArea": { "X": 125, "Y": 84, "Width": 21, "Height": 11 },
+            "ToArea": { "X": 294, "Y": 428, "Width": 21, "Height": 11 },
+            "Update": "OnLocationChange",
+            "PatchMode": "Overlay",
+            "Priority": "Late + 1",
+            "When": {
+                "Activate": "true",
+                "LocationName": "Custom_CrimsonBadlands, Custom_CastleVillageOutpost, Custom_DesertRailway, Custom_IridiumQuarry, Custom_TreasureCave, Custom_GaldoranVoid",
+                "HasFile: assets/{{recolour}}/Galdora_Interface.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/{{recolour}}/Galdora_Interface.de-DE.png",
+            "FromArea": { "X": 216, "Y": 107, "Width": 21, "Height": 15 },
+            "ToArea": { "X": 206, "Y": 406, "Width": 21, "Height": 15 },
+            "Update": "OnLocationChange",
+            "PatchMode": "Overlay",
+            "Priority": "Late + 1",
+            "When": {
+                "Activate": "true",
+                "LocationName": "Custom_CrimsonBadlands, Custom_CastleVillageOutpost, Custom_DesertRailway, Custom_IridiumQuarry, Custom_TreasureCave, Custom_GaldoranVoid",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/Galdora_Interface.de-DE.png",
+            "FromArea": { "X": 216, "Y": 107, "Width": 21, "Height": 15 },
+            "ToArea": { "X": 206, "Y": 406, "Width": 21, "Height": 15 },
+            "Update": "OnLocationChange",
+            "PatchMode": "Overlay",
+            "Priority": "Late + 1",
+            "When": {
+                "Activate": "true",
+                "LocationName": "Custom_CrimsonBadlands, Custom_CastleVillageOutpost, Custom_DesertRailway, Custom_IridiumQuarry, Custom_TreasureCave, Custom_GaldoranVoid",
+                "HasFile: assets/{{recolour}}/Galdora_Interface.de-DE.png": false
+            }
+        },
+
         // OptionalTranslations
         {
             "Action": "EditImage",
