@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Shadows on some signs are no longer too dark with Wittily Named and Earthy Recolour.
+- The improved season names no longer overlap with the original ones.
+
 ## [1.1.3] - 2026-12-23
 
 ### Fixed

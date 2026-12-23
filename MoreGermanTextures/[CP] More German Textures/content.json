@@ -367,6 +367,18 @@
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/{{recolour}}/improved/Cursors_Seasons.de-DE.png",
+            "ToArea": { "X": 188, "Y": 438, "Width": 64, "Height": 19 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true"
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
             "FromFile": "assets/{{recolour}}/improved/Cursors_BundleComplete.de-DE.png",
             "ToArea": { "X": 128, "Y": 1367, "Width": 110, "Height": 14 },
             "PatchMode": "Replace",
