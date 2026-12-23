@@ -224,6 +224,30 @@
 
         {
             "Action": "EditImage",
+            "Target": "Maps/zrsvgatheringtiles",
+            "FromFile": "assets/{{recolour}}/zrsvgatheringtiles_Sign.de-DE.png",
+            "ToArea": { "X": 0, "Y": 16, "Width": 80, "Height": 16 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/zrsvgatheringtiles",
+            "FromFile": "assets/stardew/zrsvgatheringtiles_Sign.de-DE.png",
+            "ToArea": { "X": 0, "Y": 16, "Width": 80, "Height": 16 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/zrsvgatheringtiles_Sign.de-DE.png": false
+            }
+        },
+        {
+            "Action": "EditImage",
             "Target": "LooseSprites/RSVQuestBoard",
             "FromFile": "assets/{{recolour}}/RSVQuestBoard_en.de-DE.png",
             "PatchMode": "Overlay",
