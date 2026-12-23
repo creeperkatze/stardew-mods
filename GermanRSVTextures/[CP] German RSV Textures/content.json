@@ -46,7 +46,7 @@
             "Name": "recolour",
             "Value": "starblue",
             "When": {
-                "HasMod": "Lita.StarblueValley",
+                "HasMod": "Lita.StarblueValley, Lita.StarblueValleyUnofficial",
                 "RecolourSupport": "automatic"
             }
         },
