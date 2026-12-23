@@ -10,6 +10,7 @@
     },
     "Dependencies": [
         { "UniqueID": "FlashShifter.StardewValleyExpandedCP" },
+        { "UniqueID": "Spiderbuttons.CMCT" },
         { "UniqueID": "DaisyNiko.EarthyRecolour", "IsRequired": false },
         { "UniqueID": "grapeponta.VibrantPastoralRecolor", "IsRequired": false },
         { "UniqueID": "Acerbicon.Recolor", "IsRequired": false },

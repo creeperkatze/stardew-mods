@@ -259,6 +259,7 @@
             "Priority": "Late + 1",
             "When": {
                 "Activate": "true",
+                "Spiderbuttons.CMCT/Config: FlashShifter.StardewValleyExpandedCP, DisableGaldoranTheme": "false",
                 "LocationName": "Custom_CrimsonBadlands, Custom_CastleVillageOutpost, Custom_DesertRailway, Custom_IridiumQuarry, Custom_TreasureCave, Custom_GaldoranVoid",
                 "HasFile:{{FromFile}}": true
             }
@@ -274,6 +275,7 @@
             "Priority": "Late + 1",
             "When": {
                 "Activate": "true",
+                "Spiderbuttons.CMCT/Config: FlashShifter.StardewValleyExpandedCP, DisableGaldoranTheme": "false",
                 "LocationName": "Custom_CrimsonBadlands, Custom_CastleVillageOutpost, Custom_DesertRailway, Custom_IridiumQuarry, Custom_TreasureCave, Custom_GaldoranVoid",
                 "HasFile: assets/{{recolour}}/Galdora_Interface.de-DE.png": false
             }
@@ -290,6 +292,7 @@
             "Priority": "Late + 1",
             "When": {
                 "Activate": "true",
+                "Spiderbuttons.CMCT/Config: FlashShifter.StardewValleyExpandedCP, DisableGaldoranTheme": "false",
                 "LocationName": "Custom_CrimsonBadlands, Custom_CastleVillageOutpost, Custom_DesertRailway, Custom_IridiumQuarry, Custom_TreasureCave, Custom_GaldoranVoid",
                 "HasFile:{{FromFile}}": true
             }
@@ -305,6 +308,7 @@
             "Priority": "Late + 1",
             "When": {
                 "Activate": "true",
+                "Spiderbuttons.CMCT/Config: FlashShifter.StardewValleyExpandedCP, DisableGaldoranTheme": "false",
                 "LocationName": "Custom_CrimsonBadlands, Custom_CastleVillageOutpost, Custom_DesertRailway, Custom_IridiumQuarry, Custom_TreasureCave, Custom_GaldoranVoid",
                 "HasFile: assets/{{recolour}}/Galdora_Interface.de-DE.png": false
             }
