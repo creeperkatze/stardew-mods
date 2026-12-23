@@ -14,9 +14,6 @@
         "JojaPetStore.de-DE",
         "fall_z_extras.de-DE",
         "summer_z_extras.de-DE",
-        "winter_z_extras.de-DE",
-        // Translated, but SVE's asset names for them aren't known yet.
-        "SecretNotesImages.de-DE",
-        "ZuzuCity.de-DE"
+        "winter_z_extras.de-DE"
     ]
 }

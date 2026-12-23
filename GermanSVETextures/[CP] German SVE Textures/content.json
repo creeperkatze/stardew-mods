@@ -50,7 +50,7 @@
             "Name": "recolour",
             "Value": "starblue",
             "When": {
-                "HasMod": "Lita.StarblueValley",
+                "HasMod": "Lita.StarblueValley, Lita.StarblueValleyUnofficial",
                 "RecolourSupport": "automatic"
             }
         },
@@ -153,6 +153,52 @@
             "When": {
                 "Activate": "true",
                 "HasFile: assets/{{recolour}}/ZCCC_MainHall_Tilesheet.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "Maps/ZuzuCity",
+            "FromFile": "assets/{{recolour}}/ZuzuCity.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/ZuzuCity",
+            "FromFile": "assets/stardew/ZuzuCity.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/ZuzuCity.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "TileSheets/SecretNotesImages",
+            "FromFile": "assets/{{recolour}}/SecretNotesImages.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "TileSheets/SecretNotesImages",
+            "FromFile": "assets/stardew/SecretNotesImages.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/SecretNotesImages.de-DE.png": false
             }
         },
         // OptionalTranslations
