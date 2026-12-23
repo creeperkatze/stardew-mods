@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-23
+
 ### Fixed
 
 - Starblue Valley Unofficial is now detected automatically.
