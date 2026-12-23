@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-23
+
 ### Fixed
 
 - Shadows on some signs are no longer too dark with Wittily Named and Earthy Recolour.
