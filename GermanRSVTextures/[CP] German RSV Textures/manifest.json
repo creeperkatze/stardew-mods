@@ -4,7 +4,7 @@
     "Version": "1.0.0",
     "Description": "Translates Ridgeside Village's textures into German.",
     "UniqueID": "Creeperkatze.GermanRSVTextures",
-    "UpdateKeys": ["Nexus:????"],
+    "UpdateKeys": ["Nexus:57608", "CurseForge:1898469"],
     "ContentPackFor": {
         "UniqueID": "Pathoschild.ContentPatcher"
     },
