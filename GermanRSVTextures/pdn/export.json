@@ -6,12 +6,5 @@
         "Wittily Named": "wittily",
         "Starblue Valley": "starblue"
     },
-    "default": "Default",
-    "ignore": [
-        // Not translated yet.
-        "fall_zridgesidebuildings.de-DE",
-        "summer_zridgesidebuildings.de-DE",
-        "winter_zridgesidebuildings.de-DE",
-        "RSVQuestBoard_en.de-DE"
-    ]
+    "default": "Default"
 }

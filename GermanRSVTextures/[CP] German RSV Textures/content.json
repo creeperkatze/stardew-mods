@@ -85,6 +85,75 @@
 
         {
             "Action": "EditImage",
+            "Target": "Maps/summer_zridgesidebuildings",
+            "FromFile": "assets/{{recolour}}/summer_zridgesidebuildings.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/summer_zridgesidebuildings",
+            "FromFile": "assets/stardew/summer_zridgesidebuildings.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/summer_zridgesidebuildings.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "Maps/fall_zridgesidebuildings",
+            "FromFile": "assets/{{recolour}}/fall_zridgesidebuildings.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/fall_zridgesidebuildings",
+            "FromFile": "assets/stardew/fall_zridgesidebuildings.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/fall_zridgesidebuildings.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "Maps/winter_zridgesidebuildings",
+            "FromFile": "assets/{{recolour}}/winter_zridgesidebuildings.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/winter_zridgesidebuildings",
+            "FromFile": "assets/stardew/winter_zridgesidebuildings.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/winter_zridgesidebuildings.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
             "Target": "Maps/sproomsts",
             "FromFile": "assets/{{recolour}}/sproomsts.de-DE.png",
             "PatchMode": "Overlay",
@@ -126,6 +195,53 @@
             "When": {
                 "Activate": "true",
                 "HasFile: assets/{{recolour}}/zrsv3brosInterior.de-DE.png": false
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/zrsv3brosInterior",
+            "FromFile": "assets/{{recolour}}/zrsv3brosInterior_WallSign.de-DE.png",
+            "ToArea": { "X": 192, "Y": 0, "Width": 32, "Height": 32 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/zrsv3brosInterior",
+            "FromFile": "assets/stardew/zrsv3brosInterior_WallSign.de-DE.png",
+            "ToArea": { "X": 192, "Y": 0, "Width": 32, "Height": 32 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/zrsv3brosInterior_WallSign.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/RSVQuestBoard",
+            "FromFile": "assets/{{recolour}}/RSVQuestBoard_en.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/RSVQuestBoard",
+            "FromFile": "assets/stardew/RSVQuestBoard_en.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/RSVQuestBoard_en.de-DE.png": false
             }
         }
     ]
