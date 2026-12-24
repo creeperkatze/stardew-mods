@@ -1,7 +1,7 @@
 {
     "Name": "German SVE Textures",
     "Author": "Creeperkatze",
-    "Version": "1.0.0",
+    "Version": "1.0.1",
     "Description": "Translates Stardew Valley Expanded's textures into German.",
     "UniqueID": "Creeperkatze.GermanSVETextures",
     "UpdateKeys": ["Nexus:57610", "CurseForge:1901624"],
