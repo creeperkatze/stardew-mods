@@ -1,10 +1,11 @@
 {
     "variants": {
         "Default": "stardew",
-        "Earthy Recolour": "earthy",
         "Vibrant Pastoral": "vibrant",
-        "Wittily Named": "wittily",
-        "Starblue Valley": "starblue"
+        "Vibrant Pastoral Expanded": "vibrant-expanded",
+        "Starblue SVE Fix": "starblue",
+        "Earthy Recolour for SVE": "earthy-rainkius",
+        "Earthy SVE": "earthy-seasea"
     },
     "default": "Default"
 }

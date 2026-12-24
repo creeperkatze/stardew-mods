@@ -10,7 +10,7 @@
             "Default": "true"
         },
         "RecolourSupport": {
-            "AllowValues": "automatic, stardew, earthy, vibrant, wittily, starblue",
+            "AllowValues": "automatic, stardew, vibrant, vibrant-expanded, starblue, earthy-rainkius, earthy-seasea",
             "Default": "automatic"
         }
     },
@@ -24,14 +24,6 @@
         },
         {
             "Name": "recolour",
-            "Value": "earthy",
-            "When": {
-                "HasMod": "DaisyNiko.EarthyRecolour",
-                "RecolourSupport": "automatic"
-            }
-        },
-        {
-            "Name": "recolour",
             "Value": "vibrant",
             "When": {
                 "HasMod": "grapeponta.VibrantPastoralRecolor",
@@ -40,9 +32,9 @@
         },
         {
             "Name": "recolour",
-            "Value": "wittily",
+            "Value": "vibrant-expanded",
             "When": {
-                "HasMod": "Acerbicon.Recolor",
+                "HasMod": "VibrantPastoral.Expanded",
                 "RecolourSupport": "automatic"
             }
         },
@@ -50,7 +42,23 @@
             "Name": "recolour",
             "Value": "starblue",
             "When": {
-                "HasMod": "Lita.StarblueValley, Lita.StarblueValleyUnofficial",
+                "HasMod": "Angelmp4.StarblueSVEFixCP",
+                "RecolourSupport": "automatic"
+            }
+        },
+        {
+            "Name": "recolour",
+            "Value": "earthy-rainkius",
+            "When": {
+                "HasMod": "rainkius.EarthySVE",
+                "RecolourSupport": "automatic"
+            }
+        },
+        {
+            "Name": "recolour",
+            "Value": "earthy-seasea",
+            "When": {
+                "HasMod": "SeaSea.SVE.Earthy",
                 "RecolourSupport": "automatic"
             }
         },
