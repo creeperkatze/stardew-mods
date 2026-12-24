@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Signs now match the colours of Earthy Ridgeside Village.
+
 ## [1.0.1] - 2026-12-24
 
 ### Removed
