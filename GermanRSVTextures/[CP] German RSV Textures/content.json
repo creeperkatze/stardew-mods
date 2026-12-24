@@ -6,7 +6,7 @@
             "Default": "true"
         },
         "RecolourSupport": {
-            "AllowValues": "automatic, stardew, earthy, vibrant, wittily, starblue",
+            "AllowValues": "automatic, stardew, earthy",
             "Default": "automatic"
         }
     },
@@ -22,31 +22,7 @@
             "Name": "recolour",
             "Value": "earthy",
             "When": {
-                "HasMod": "DaisyNiko.EarthyRecolour",
-                "RecolourSupport": "automatic"
-            }
-        },
-        {
-            "Name": "recolour",
-            "Value": "vibrant",
-            "When": {
-                "HasMod": "grapeponta.VibrantPastoralRecolor",
-                "RecolourSupport": "automatic"
-            }
-        },
-        {
-            "Name": "recolour",
-            "Value": "wittily",
-            "When": {
-                "HasMod": "Acerbicon.Recolor",
-                "RecolourSupport": "automatic"
-            }
-        },
-        {
-            "Name": "recolour",
-            "Value": "starblue",
-            "When": {
-                "HasMod": "Lita.StarblueValley, Lita.StarblueValleyUnofficial",
+                "HasMod": "VinillaBean.EarthyRSV",
                 "RecolourSupport": "automatic"
             }
         },
