@@ -48,6 +48,20 @@ All my Stardew Valley mods in one place.
     </td>
   </tr>
   <tr>
+    <td><img src="GermanSVETextures/media/icon.png" width="48"></td>
+    <td><a href="GermanSVETextures">German SVE Textures</a></td>
+    <td>Translates Stardew Valley Expanded's textures into German.</td>
+    <td nowrap>
+      <a href="https://www.nexusmods.com/stardewvalley/mods/57610"><img src="https://images.nexusmods.com/favicons/ReskinOrange/favicon-32x32.png" width="16" alt=""> Nexus Mods</a><br>
+      <a href="https://www.curseforge.com/projects/1901624"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt=""> CurseForge</a>
+    </td>
+    <td nowrap>
+      <a href="https://www.nexusmods.com/stardewvalley/mods/1915">Content Patcher</a><br>
+      <a href="https://www.nexusmods.com/stardewvalley/mods/28284">Cross-Mod Compatibility Tokens</a><br>
+      <a href="https://www.nexusmods.com/stardewvalley/mods/3753">Stardew Valley Expanded</a>
+    </td>
+  </tr>
+  <tr>
     <td><img src="YetAnotherModMenu/media/icon.png" width="48"></td>
     <td><a href="YetAnotherModMenu">Yet Another Mod Menu</a></td>
     <td>All your mods in one menu. View their details and links, configure them and find out which ones have updates available.</td>
