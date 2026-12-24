@@ -89,11 +89,10 @@ for (const mod of mods) {
 		for (const document of documents) {
 			const info = JSON.parse(readFileSync(`${dump}/${document}/layers.json`, 'utf8'));
 			const layerOf = layersByVariant(info.Layers, config.variants, `${mod}/pdn/${document}.pdn`);
-			const everyVariant = config.everyVariant?.some((prefix) => document.startsWith(prefix));
 			for (const [variant, folder] of Object.entries(config.variants)) {
 				// Variants that share the default layer use the default PNG
 				const shared = variant !== config.default && layerOf[variant] === layerOf[config.default];
-				if (shared && !everyVariant) continue;
+				if (shared) continue;
 				const target = `${assets}/${folder}/${document}.png`;
 				exported.add(target);
 				const pixels = readFileSync(`${dump}/${document}/${layerOf[variant]}.bgra`);

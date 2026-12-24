@@ -7,6 +7,5 @@
         "Starblue Valley": "starblue"
     },
     "default": "Default",
-    "everyVariant": ["additional/", "improved/"],
     "ignore": ["improved/Replace_TrainGraffitis"]
 }

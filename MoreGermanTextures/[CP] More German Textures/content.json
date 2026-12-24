@@ -260,9 +260,23 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "AdditionalTextures": "true"
+                "AdditionalTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/CraneGame_international",
+            "FromFile": "assets/stardew/additional/CraneGame.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "AdditionalTextures": "true",
+                "HasFile: assets/{{recolour}}/additional/CraneGame.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "Maps/desert_festival_tilesheet_text_international",
@@ -271,9 +285,23 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "AdditionalTextures": "true"
+                "AdditionalTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/desert_festival_tilesheet_text_international",
+            "FromFile": "assets/stardew/additional/desert_festival_tilesheet_text.de-DE.png",
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "AdditionalTextures": "true",
+                "HasFile: assets/{{recolour}}/additional/desert_festival_tilesheet_text.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "Maps/FishingDerbyTiles_international",
@@ -282,9 +310,23 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "AdditionalTextures": "true"
+                "AdditionalTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/FishingDerbyTiles_international",
+            "FromFile": "assets/stardew/additional/FishingDerbyTiles.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "AdditionalTextures": "true",
+                "HasFile: assets/{{recolour}}/additional/FishingDerbyTiles.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "Maps/MovieTheaterJoja_TileSheet_international",
@@ -293,9 +335,23 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "AdditionalTextures": "true"
+                "AdditionalTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/MovieTheaterJoja_TileSheet_international",
+            "FromFile": "assets/stardew/additional/MovieTheaterJoja_TileSheet.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "AdditionalTextures": "true",
+                "HasFile: assets/{{recolour}}/additional/MovieTheaterJoja_TileSheet.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Movies",
@@ -304,7 +360,20 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "AdditionalTextures": "true"
+                "AdditionalTextures": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Movies",
+            "FromFile": "assets/stardew/additional/Movies.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "AdditionalTextures": "true",
+                "HasFile: assets/{{recolour}}/additional/Movies.de-DE.png": false
             }
         },
         // ImprovedTextures
@@ -316,9 +385,23 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true"
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Billboard",
+            "FromFile": "assets/stardew/improved/Billboard.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/Billboard.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "LooseSprites/ControllerMaps",
@@ -327,9 +410,23 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true"
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/ControllerMaps",
+            "FromFile": "assets/stardew/improved/ControllerMaps.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/ControllerMaps.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "Maps/coopTiles",
@@ -338,9 +435,23 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true"
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/coopTiles",
+            "FromFile": "assets/stardew/improved/coopTiles.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/coopTiles.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
@@ -349,9 +460,23 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true"
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/improved/Cursors.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/Cursors.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
@@ -361,9 +486,24 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true"
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/improved/Cursors_TrainGraffitis.de-DE.png",
+            "ToArea": { "X": 224, "Y": 576, "Width": 224, "Height": 160 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/Cursors_TrainGraffitis.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
@@ -373,9 +513,24 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true"
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/improved/Cursors_Seasons.de-DE.png",
+            "ToArea": { "X": 188, "Y": 438, "Width": 64, "Height": 19 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/Cursors_Seasons.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
@@ -385,9 +540,24 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true"
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/improved/Cursors_BundleComplete.de-DE.png",
+            "ToArea": { "X": 128, "Y": 1367, "Width": 110, "Height": 14 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/Cursors_BundleComplete.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
@@ -397,9 +567,24 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true"
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/improved/Cursors_PrairieKing.de-DE.png",
+            "ToArea": { "X": 129, "Y": 1744, "Width": 158, "Height": 66 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/Cursors_PrairieKing.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "Minigames/Intro",
@@ -408,9 +593,23 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true"
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "Minigames/Intro",
+            "FromFile": "assets/stardew/improved/Intro.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/Intro.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "LooseSprites/JojaCDForm",
@@ -419,9 +618,23 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true"
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/JojaCDForm",
+            "FromFile": "assets/stardew/improved/JojaCDForm.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/JojaCDForm.de-DE.png": false
+            }
+        },
+
         {
             "Action": "EditImage",
             "Target": "LooseSprites/JunimoNote",
@@ -430,7 +643,20 @@
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true"
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/JunimoNote",
+            "FromFile": "assets/stardew/improved/JunimoNote.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/JunimoNote.de-DE.png": false
             }
         }
     ]
