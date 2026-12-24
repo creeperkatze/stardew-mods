@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Reduced the download size by removing duplicate textures.
+
 ## [1.1.4] - 2026-12-23
 
 ### Fixed
