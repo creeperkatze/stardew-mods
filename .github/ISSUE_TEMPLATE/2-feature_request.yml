@@ -10,6 +10,7 @@ body:
         - More German Textures
         - German RSV Textures
         - German SVE Textures
+        - Yet Another Mod Menu
     validations:
       required: true
   - type: textarea
