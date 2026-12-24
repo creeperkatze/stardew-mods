@@ -1,7 +1,7 @@
 {
     "Name": "German RSV Textures",
     "Author": "Creeperkatze",
-    "Version": "1.0.0",
+    "Version": "1.0.1",
     "Description": "Translates Ridgeside Village's textures into German.",
     "UniqueID": "Creeperkatze.GermanRSVTextures",
     "UpdateKeys": ["Nexus:57608", "CurseForge:1898469"],
