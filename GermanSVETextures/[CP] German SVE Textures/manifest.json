@@ -4,7 +4,7 @@
     "Version": "1.0.0",
     "Description": "Translates Stardew Valley Expanded's textures into German.",
     "UniqueID": "Creeperkatze.GermanSVETextures",
-    "UpdateKeys": ["Nexus:????"],
+    "UpdateKeys": ["Nexus:57610", "CurseForge:1901624"],
     "ContentPackFor": {
         "UniqueID": "Pathoschild.ContentPatcher"
     },
