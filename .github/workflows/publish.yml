@@ -48,7 +48,7 @@ jobs:
           echo "name=$(gh release view "$TAG" --json name --jq .name)" >> "$GITHUB_OUTPUT"
           {
             echo 'changelog<<EOF'
-            gh release view "$TAG" --json body --jq .body | sed -e '/^#/d' -e 's/^[-*] //' -e '/^[[:space:]]*$/d'
+            gh release view "$TAG" --json body --jq .body | awk '/^### / { type = substr($0, 5); next } /^#/ || /^[[:space:]]*$/ { next } sub(/^[-*] /, "") && type { $0 = type ": " $0 } 1'
             echo EOF
           } >> "$GITHUB_OUTPUT"
 
