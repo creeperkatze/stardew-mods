@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The letter for health from More German Textures now matches the interface in Galdora.
+
 ## [1.0.1] - 2026-12-24
 
 ### Fixed

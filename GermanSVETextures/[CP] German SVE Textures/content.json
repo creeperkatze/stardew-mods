@@ -391,6 +391,41 @@
             }
         },
 
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/{{recolour}}/Galdora_Interface.de-DE.png",
+            "FromArea": { "X": 284, "Y": 30, "Width": 12, "Height": 7 },
+            "ToArea": { "X": 268, "Y": 410, "Width": 12, "Height": 7 },
+            "Update": "OnLocationChange",
+            "PatchMode": "Overlay",
+            "Priority": "Late + 1",
+            "When": {
+                "Activate": "true",
+                "HasMod": "Creeperkatze.MoreGermanTextures",
+                "Spiderbuttons.CMCT/Config: FlashShifter.StardewValleyExpandedCP, DisableGaldoranTheme": "false",
+                "LocationName": "Custom_CrimsonBadlands, Custom_CastleVillageOutpost, Custom_DesertRailway, Custom_IridiumQuarry, Custom_TreasureCave, Custom_GaldoranVoid",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/Galdora_Interface.de-DE.png",
+            "FromArea": { "X": 284, "Y": 30, "Width": 12, "Height": 7 },
+            "ToArea": { "X": 268, "Y": 410, "Width": 12, "Height": 7 },
+            "Update": "OnLocationChange",
+            "PatchMode": "Overlay",
+            "Priority": "Late + 1",
+            "When": {
+                "Activate": "true",
+                "HasMod": "Creeperkatze.MoreGermanTextures",
+                "Spiderbuttons.CMCT/Config: FlashShifter.StardewValleyExpandedCP, DisableGaldoranTheme": "false",
+                "LocationName": "Custom_CrimsonBadlands, Custom_CastleVillageOutpost, Custom_DesertRailway, Custom_IridiumQuarry, Custom_TreasureCave, Custom_GaldoranVoid",
+                "HasFile: assets/{{recolour}}/Galdora_Interface.de-DE.png": false
+            }
+        },
+
         // OptionalTranslations
         {
             "Action": "EditImage",
