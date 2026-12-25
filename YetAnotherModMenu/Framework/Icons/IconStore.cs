@@ -152,7 +152,7 @@ internal sealed class IconStore
 	}
 
 	/// <summary>Forgets the downloaded thumbnails and deletes their files.</summary>
-	public void DeleteCache()
+	public void ClearCache()
 	{
 		this.ClearDownloaded();
 		this.stale.Clear();

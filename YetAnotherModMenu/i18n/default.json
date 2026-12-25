@@ -77,8 +77,8 @@
     "config.icon-source.name": "Preferred icon source",
     "config.icon-source.tooltip": "Which site's thumbnail to use when a mod is on both.",
     "config.icon-cache.name": "Icon cache",
-    "config.icon-cache.tooltip": "Delete the downloaded icons. They are downloaded again if Download icons is on.",
-    "config.icon-cache.delete": "Delete",
+    "config.icon-cache.tooltip": "Clear the downloaded icons. They are downloaded again if Download icons is on.",
+    "config.icon-cache.clear": "Clear",
 
     "group.count": "{{count}} mods",
     "group.mods": "Mods",

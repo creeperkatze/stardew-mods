@@ -28,12 +28,12 @@ internal sealed class ModEntry : Mod
 	private ModIcons icons = null!;
 	private TitleButton? titleButton;
 	private GenericModConfigMenuIntegration? configMenu;
-	private ConfigButton? deleteCacheButton;
+	private ConfigButton? clearCacheButton;
 	private readonly object syncLock = new();
 	private bool syncing;
 	private bool syncAgain;
 	private bool updatesChecked;
-	private volatile bool deleteCache;
+	private volatile bool clearCache;
 
 	public override void Entry(IModHelper helper)
 	{
@@ -144,10 +144,10 @@ internal sealed class ModEntry : Mod
 		ModCatalog catalog = this.catalog!;
 		ModConfig config = this.config;
 
-		if (this.deleteCache)
+		if (this.clearCache)
 		{
-			this.deleteCache = false;
-			this.iconStore.DeleteCache();
+			this.clearCache = false;
+			this.iconStore.ClearCache();
 		}
 
 		if (config.CheckForUpdates && !this.updatesChecked)
@@ -240,14 +240,14 @@ internal sealed class ModEntry : Mod
 			Enum.GetNames<IconSource>(),
 			value => Enum.Parse<IconSource>(value) == IconSource.Nexus ? I18n.Link_Nexus() : I18n.Link_Curseforge()
 		);
-		this.deleteCacheButton = new ConfigButton(I18n.Config_IconCache_Delete, this.DeleteCache, () => this.configMenu.HasOpenDropdown);
-		api.AddComplexOption(this.ModManifest, I18n.Config_IconCache_Name, this.deleteCacheButton.Draw, I18n.Config_IconCache_Tooltip);
+		this.clearCacheButton = new ConfigButton(I18n.Config_IconCache_Clear, this.ClearCache, () => this.configMenu.HasOpenDropdown);
+		api.AddComplexOption(this.ModManifest, I18n.Config_IconCache_Name, this.clearCacheButton.Draw, I18n.Config_IconCache_Tooltip);
 	}
 
-	private void DeleteCache()
+	private void ClearCache()
 	{
 		Game1.playSound("trashcan");
-		this.deleteCache = true;
+		this.clearCache = true;
 		this.Sync();
 	}
 
@@ -278,7 +278,7 @@ internal sealed class ModEntry : Mod
 
 	private void OnButtonPressed(object? sender, ButtonPressedEventArgs e)
 	{
-		if (this.catalog is null || this.deleteCacheButton?.TryClick(e.Button) == true)
+		if (this.catalog is null || this.clearCacheButton?.TryClick(e.Button) == true)
 		{
 			return;
 		}

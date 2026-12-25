@@ -78,7 +78,7 @@
     "config.icon-source.tooltip": "Welches Vorschaubild verwendet wird, wenn eine Mod auf beiden Seiten ist.",
     "config.icon-cache.name": "Icon-Cache",
     "config.icon-cache.tooltip": "Löscht die heruntergeladenen Icons. Sie werden neu heruntergeladen, wenn Icons herunterladen an ist.",
-    "config.icon-cache.delete": "Löschen",
+    "config.icon-cache.clear": "Leeren",
 
     "group.count": "{{count}} Mods",
     "group.mods": "Mods",

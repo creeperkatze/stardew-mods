@@ -5,7 +5,7 @@
 ### Added
 
 - The title screen button uses Title Screen Framework when it's installed, so other mods' buttons don't overlap it.
-- An Icon cache option deletes the downloaded icons.
+- An Icon cache option clears the downloaded icons.
 
 ## [1.2.1] - 2026-12-18
 
