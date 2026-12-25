@@ -7,6 +7,10 @@
 - Translated the level up title, the bathhouse doors, Pierre's stall at the Stardew Valley Fair, a poster in the clinic, a crate at the Desert Festival, the blacksmith's coal bin and the furniture version of Pierre's sign.
 - Changed the letters for health and on goat milk to match their German names.
 
+### Removed
+
+- Removed the custom slot machine buttons.
+
 ### Fixed
 
 - The title of the slot machine no longer overlaps with the original one.
