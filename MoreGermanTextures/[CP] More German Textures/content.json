@@ -228,6 +228,19 @@
                 "HasFile: assets/{{recolour}}/{{season}}_town.de-DE.png": false
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/{{season}}_town",
+            "FromFile": "assets/wittily/{{season}}_town.de-DE.png",
+            "FromArea": { "X": 384, "Y": 976, "Width": 80, "Height": 16 },
+            "ToArea": { "X": 384, "Y": 976, "Width": 80, "Height": 16 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "recolour": "wittily"
+            }
+        },
 
         {
             "Action": "EditImage",
@@ -295,6 +308,29 @@
             "When": {
                 "Activate": "true",
                 "HasFile: assets/{{recolour}}/springobjects.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "TileSheets/furniture_2",
+            "FromFile": "assets/{{recolour}}/furniture_2.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "TileSheets/furniture_2",
+            "FromFile": "assets/stardew/furniture_2.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/furniture_2.de-DE.png": false
             }
         },
         // AdditionalTextures

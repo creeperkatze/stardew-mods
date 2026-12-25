@@ -4,13 +4,15 @@
 
 ### Added
 
-- Translated the level up title, the bathhouse doors, Pierre's stall at the Stardew Valley Fair, a poster in the clinic and a crate at the Desert Festival.
+- Translated the level up title, the bathhouse doors, Pierre's stall at the Stardew Valley Fair, a poster in the clinic, a crate at the Desert Festival, the blacksmith's coal bin and the furniture version of Pierre's sign.
 - Changed the letters for health and on goat milk to match their German names.
 
 ### Fixed
 
 - The title of the slot machine no longer overlaps with the original one.
 - Fixed a typo in a speech bubble and two stray pixels in Journey of the Prairie King.
+- Fixed wrong colours and leftovers of the original text on many signs with the supported recolours.
+- Fixed light corners on the JojaMart sign in winter.
 
 ## [1.1.5] - 2026-12-24
 
