@@ -17,7 +17,10 @@
 - Fixed a typo in a speech bubble and two stray pixels in Journey of the Prairie King.
 - Fixed wrong colours and leftovers of the original text on many signs with the supported recolours.
 - Fixed light corners on the JojaMart sign in winter.
+- Fixed the cut off logo in the Joja movie theater.
 - Fixed the border of the meat sign and signs covering decorations with Vibrant Pastoral Recolor.
+- Fixed flickering lines on the movie theater sign with Vibrant Pastoral Recolor.
+- Fixed the English text over the hit message while fishing with Starblue Valley.
 
 ## [1.1.5] - 2026-12-24
 

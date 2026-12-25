@@ -776,6 +776,33 @@
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/{{recolour}}/improved/Cursors_FishingHit.de-DE.png",
+            "ToArea": { "X": 612, "Y": 1913, "Width": 74, "Height": 30 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/improved/Cursors_FishingHit.de-DE.png",
+            "ToArea": { "X": 612, "Y": 1913, "Width": 74, "Height": 30 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/Cursors_FishingHit.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
             "FromFile": "assets/{{recolour}}/improved/Cursors_PrairieKing.de-DE.png",
             "ToArea": { "X": 129, "Y": 1744, "Width": 158, "Height": 66 },
             "PatchMode": "Replace",
