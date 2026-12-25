@@ -151,6 +151,28 @@ internal sealed class IconStore
 		this.downloadedFrom.Clear();
 	}
 
+	/// <summary>Forgets the downloaded thumbnails and deletes their files.</summary>
+	public void DeleteCache()
+	{
+		this.ClearDownloaded();
+		this.stale.Clear();
+		if (!Directory.Exists(this.cacheFolder))
+		{
+			return;
+		}
+		foreach (string file in Directory.GetFiles(this.cacheFolder))
+		{
+			try
+			{
+				File.Delete(file);
+			}
+			catch (Exception ex)
+			{
+				this.monitor.Log($"Couldn't delete the cached icon {file}: {ex.Message}", LogLevel.Warn);
+			}
+		}
+	}
+
 	// Mods that already show the current thumbnail of the right page are left out
 	private Dictionary<(IconSource Site, int Id), List<InstalledMod>> GroupBySource(IEnumerable<InstalledMod> mods, IconSource preferred)
 	{

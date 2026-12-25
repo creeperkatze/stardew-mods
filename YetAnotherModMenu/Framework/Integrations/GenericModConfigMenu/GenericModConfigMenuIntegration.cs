@@ -12,25 +12,31 @@ internal sealed class GenericModConfigMenuIntegration
 	private const string ModId = "spacechase0.GenericModConfigMenu";
 	private const string ListMenuType = "GenericModConfigMenu.Framework.ModConfigMenu";
 	private const string ModMenuType = "GenericModConfigMenu.Framework.SpecificModConfigMenu";
+	private const string DropdownType = "SpaceShared.UI.Dropdown";
 
 	private readonly IMonitor monitor;
 	private readonly Func<IManifest, bool>? hasConfig;
+	private readonly IReflectedField<object?>? activeDropdown;
 	private IClickableMenu? returnTo;
 
-	private GenericModConfigMenuIntegration(IGenericModConfigMenuApi api, Func<IManifest, bool>? hasConfig, IModEvents events, IMonitor monitor)
+	private GenericModConfigMenuIntegration(IGenericModConfigMenuApi api, Func<IManifest, bool>? hasConfig, IReflectedField<object?>? activeDropdown, IModEvents events, IMonitor monitor)
 	{
 		this.Api = api;
 		this.hasConfig = hasConfig;
+		this.activeDropdown = activeDropdown;
 		this.monitor = monitor;
 		events.GameLoop.UpdateTicked += this.OnUpdateTicked;
 	}
 
 	public IGenericModConfigMenuApi Api { get; }
 
+	/// <summary>Whether a dropdown's list is open, which covers the options below it.</summary>
+	public bool HasOpenDropdown => this.activeDropdown?.GetValue() is not null;
+
 	public static GenericModConfigMenuIntegration? TryCreate(IModHelper helper, IMonitor monitor)
 	{
 		IGenericModConfigMenuApi? api = helper.ModRegistry.GetApi<IGenericModConfigMenuApi>(ModId);
-		return api is null ? null : new GenericModConfigMenuIntegration(api, FindConfigLookup(helper, monitor), helper.Events, monitor);
+		return api is null ? null : new GenericModConfigMenuIntegration(api, FindConfigLookup(helper, monitor), FindActiveDropdown(helper, monitor), helper.Events, monitor);
 	}
 
 	public bool HasConfig(InstalledMod mod)
@@ -77,6 +83,20 @@ internal sealed class GenericModConfigMenuIntegration
 		catch (Exception ex)
 		{
 			monitor.Log($"Couldn't find Generic Mod Config Menu's registered mods: {ex.Message}", LogLevel.Trace);
+			return null;
+		}
+	}
+
+	private static IReflectedField<object?>? FindActiveDropdown(IModHelper helper, IMonitor monitor)
+	{
+		try
+		{
+			Type dropdown = helper.ModRegistry.GetApi(ModId)!.GetType().Assembly.GetType(DropdownType, throwOnError: true)!;
+			return helper.Reflection.GetField<object?>(dropdown, "ActiveDropdown");
+		}
+		catch (Exception ex)
+		{
+			monitor.Log($"Couldn't find Generic Mod Config Menu's open dropdown: {ex.Message}", LogLevel.Trace);
 			return null;
 		}
 	}

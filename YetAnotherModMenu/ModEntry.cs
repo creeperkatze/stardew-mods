@@ -28,10 +28,12 @@ internal sealed class ModEntry : Mod
 	private ModIcons icons = null!;
 	private TitleButton? titleButton;
 	private GenericModConfigMenuIntegration? configMenu;
+	private ConfigButton? deleteCacheButton;
 	private readonly object syncLock = new();
 	private bool syncing;
 	private bool syncAgain;
 	private bool updatesChecked;
+	private volatile bool deleteCache;
 
 	public override void Entry(IModHelper helper)
 	{
@@ -142,6 +144,12 @@ internal sealed class ModEntry : Mod
 		ModCatalog catalog = this.catalog!;
 		ModConfig config = this.config;
 
+		if (this.deleteCache)
+		{
+			this.deleteCache = false;
+			this.iconStore.DeleteCache();
+		}
+
 		if (config.CheckForUpdates && !this.updatesChecked)
 		{
 			await UpdateChecker.CheckAsync(catalog, this.Monitor);
@@ -193,22 +201,6 @@ internal sealed class ModEntry : Mod
 		);
 		api.AddBoolOption(
 			this.ModManifest,
-			() => this.config.DownloadIcons,
-			value => this.config.DownloadIcons = value,
-			I18n.Config_DownloadIcons_Name,
-			I18n.Config_DownloadIcons_Tooltip
-		);
-		api.AddTextOption(
-			this.ModManifest,
-			() => this.config.PreferredIconSource.ToString(),
-			value => this.config.PreferredIconSource = Enum.Parse<IconSource>(value),
-			I18n.Config_IconSource_Name,
-			I18n.Config_IconSource_Tooltip,
-			Enum.GetNames<IconSource>(),
-			value => Enum.Parse<IconSource>(value) == IconSource.Nexus ? I18n.Link_Nexus() : I18n.Link_Curseforge()
-		);
-		api.AddBoolOption(
-			this.ModManifest,
 			() => this.config.GroupByFolder,
 			value => this.config.GroupByFolder = value,
 			I18n.Config_GroupByFolder_Name,
@@ -232,6 +224,31 @@ internal sealed class ModEntry : Mod
 			Enum.GetNames<ModSort>(),
 			value => ModsMenu.SortName(Enum.Parse<ModSort>(value))
 		);
+		api.AddBoolOption(
+			this.ModManifest,
+			() => this.config.DownloadIcons,
+			value => this.config.DownloadIcons = value,
+			I18n.Config_DownloadIcons_Name,
+			I18n.Config_DownloadIcons_Tooltip
+		);
+		api.AddTextOption(
+			this.ModManifest,
+			() => this.config.PreferredIconSource.ToString(),
+			value => this.config.PreferredIconSource = Enum.Parse<IconSource>(value),
+			I18n.Config_IconSource_Name,
+			I18n.Config_IconSource_Tooltip,
+			Enum.GetNames<IconSource>(),
+			value => Enum.Parse<IconSource>(value) == IconSource.Nexus ? I18n.Link_Nexus() : I18n.Link_Curseforge()
+		);
+		this.deleteCacheButton = new ConfigButton(I18n.Config_IconCache_Delete, this.DeleteCache, () => this.configMenu.HasOpenDropdown);
+		api.AddComplexOption(this.ModManifest, I18n.Config_IconCache_Name, this.deleteCacheButton.Draw, I18n.Config_IconCache_Tooltip);
+	}
+
+	private void DeleteCache()
+	{
+		Game1.playSound("trashcan");
+		this.deleteCache = true;
+		this.Sync();
 	}
 
 	private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
@@ -261,7 +278,7 @@ internal sealed class ModEntry : Mod
 
 	private void OnButtonPressed(object? sender, ButtonPressedEventArgs e)
 	{
-		if (this.catalog is null)
+		if (this.catalog is null || this.deleteCacheButton?.TryClick(e.Button) == true)
 		{
 			return;
 		}
