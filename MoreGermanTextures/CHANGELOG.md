@@ -13,6 +13,7 @@
 - Fixed a typo in a speech bubble and two stray pixels in Journey of the Prairie King.
 - Fixed wrong colours and leftovers of the original text on many signs with the supported recolours.
 - Fixed light corners on the JojaMart sign in winter.
+- Fixed the border of the meat sign and signs covering decorations with Vibrant Pastoral Recolor.
 
 ## [1.1.5] - 2026-12-24
 
