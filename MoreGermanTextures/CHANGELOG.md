@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Added
+
+- Translated the level up title, the bathhouse doors, Pierre's stall at the Stardew Valley Fair, a poster in the clinic and a crate at the Desert Festival.
+- Changed the letters for health and on goat milk to match their German names.
+
+### Fixed
+
+- The title of the slot machine no longer overlaps with the original one.
+- Fixed a typo in a speech bubble and two stray pixels in Journey of the Prairie King.
+
 ## [1.1.5] - 2026-12-24
 
 ### Changed

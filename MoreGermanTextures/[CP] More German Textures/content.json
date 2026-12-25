@@ -251,6 +251,52 @@
                 "HasFile: assets/{{recolour}}/{{season}}_beach.de-DE.png": false
             }
         },
+
+        {
+            "Action": "EditImage",
+            "Target": "Maps/bathhouse_tiles",
+            "FromFile": "assets/{{recolour}}/bathhouse_tiles.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/bathhouse_tiles",
+            "FromFile": "assets/stardew/bathhouse_tiles.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/bathhouse_tiles.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "Maps/springobjects",
+            "FromFile": "assets/{{recolour}}/springobjects.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/springobjects",
+            "FromFile": "assets/stardew/springobjects.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "HasFile: assets/{{recolour}}/springobjects.de-DE.png": false
+            }
+        },
         // AdditionalTextures
         {
             "Action": "EditImage",
@@ -374,6 +420,31 @@
                 "Activate": "true",
                 "AdditionalTextures": "true",
                 "HasFile: assets/{{recolour}}/additional/Movies.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "Maps/desert_festival_tilesheet",
+            "FromFile": "assets/{{recolour}}/additional/desert_festival_tilesheet.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "AdditionalTextures": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/desert_festival_tilesheet",
+            "FromFile": "assets/stardew/additional/desert_festival_tilesheet.de-DE.png",
+            "PatchMode": "Overlay",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "AdditionalTextures": "true",
+                "HasFile: assets/{{recolour}}/additional/desert_festival_tilesheet.de-DE.png": false
             }
         },
         // ImprovedTextures
@@ -528,6 +599,114 @@
                 "Activate": "true",
                 "ImprovedTextures": "true",
                 "HasFile: assets/{{recolour}}/improved/Cursors_Seasons.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/{{recolour}}/improved/Cursors_LevelUp.de-DE.png",
+            "ToArea": { "X": 363, "Y": 87, "Width": 58, "Height": 22 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/improved/Cursors_LevelUp.de-DE.png",
+            "ToArea": { "X": 363, "Y": 87, "Width": 58, "Height": 22 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/Cursors_LevelUp.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/{{recolour}}/improved/Cursors_HealthTooltip.de-DE.png",
+            "ToArea": { "X": 0, "Y": 438, "Width": 10, "Height": 10 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/improved/Cursors_HealthTooltip.de-DE.png",
+            "ToArea": { "X": 0, "Y": 438, "Width": 10, "Height": 10 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/Cursors_HealthTooltip.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/{{recolour}}/improved/Cursors_HealthIcon.de-DE.png",
+            "ToArea": { "X": 16, "Y": 411, "Width": 16, "Height": 16 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/improved/Cursors_HealthIcon.de-DE.png",
+            "ToArea": { "X": 16, "Y": 411, "Width": 16, "Height": 16 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/Cursors_HealthIcon.de-DE.png": false
+            }
+        },
+
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/{{recolour}}/improved/Cursors_CalicoSlots.de-DE.png",
+            "ToArea": { "X": 441, "Y": 424, "Width": 57, "Height": 13 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile:{{FromFile}}": true
+            }
+        },
+        {
+            "Action": "EditImage",
+            "Target": "LooseSprites/Cursors",
+            "FromFile": "assets/stardew/improved/Cursors_CalicoSlots.de-DE.png",
+            "ToArea": { "X": 441, "Y": 424, "Width": 57, "Height": 13 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "ImprovedTextures": "true",
+                "HasFile: assets/{{recolour}}/improved/Cursors_CalicoSlots.de-DE.png": false
             }
         },
 
