@@ -6,6 +6,5 @@
         "Wittily Named": "wittily",
         "Starblue Valley": "starblue"
     },
-    "default": "Default",
-    "ignore": ["improved/Replace_TrainGraffitis"]
+    "default": "Default"
 }
