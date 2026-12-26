@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-26
+
 ### Added
 
 - Translated the level up title, the bathhouse doors, Pierre's stall at the Stardew Valley Fair, a poster in the clinic, a crate at the Desert Festival, the blacksmith's coal bin and the furniture version of Pierre's sign.
