@@ -241,6 +241,19 @@
                 "recolour": "wittily"
             }
         },
+        {
+            "Action": "EditImage",
+            "Target": "Maps/{{season}}_town",
+            "FromFile": "assets/wittily/{{season}}_town.de-DE.png",
+            "FromArea": { "X": 114, "Y": 976, "Width": 2, "Height": 15 },
+            "ToArea": { "X": 114, "Y": 976, "Width": 2, "Height": 15 },
+            "PatchMode": "Replace",
+            "Priority": "Late",
+            "When": {
+                "Activate": "true",
+                "recolour": "wittily"
+            }
+        },
 
         {
             "Action": "EditImage",
