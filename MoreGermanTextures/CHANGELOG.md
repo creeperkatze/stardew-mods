@@ -21,6 +21,8 @@
 - Fixed wrong colours, missing pixels and leftovers of the original text on many signs with the supported recolours.
 - Fixed the shape of the S on the saloon sign.
 - Fixed light corners on the JojaMart sign in winter.
+- Added the missing shadow next to the JojaMart sign.
+- Fixed the position of the food and drinks sign on the saloon with Wittily Named.
 - Fixed the cut off logo in the Joja movie theater.
 - Fixed the border of the meat sign and signs covering decorations with Vibrant Pastoral Recolor.
 - Fixed flickering lines on the movie theater sign with Vibrant Pastoral Recolor.
