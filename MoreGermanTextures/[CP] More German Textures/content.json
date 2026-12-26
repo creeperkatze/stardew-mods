@@ -597,246 +597,138 @@
             }
         },
 
+        // Train graffitis
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/{{recolour}}/improved/Cursors_TrainGraffitis.de-DE.png",
+            "FromFile": "assets/{{recolour}}/improved/Cursors.de-DE.png",
+            "FromArea": { "X": 224, "Y": 576, "Width": 224, "Height": 160 },
             "ToArea": { "X": 224, "Y": 576, "Width": 224, "Height": 160 },
             "PatchMode": "Replace",
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile:{{FromFile}}": true
-            }
-        },
-        {
-            "Action": "EditImage",
-            "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/stardew/improved/Cursors_TrainGraffitis.de-DE.png",
-            "ToArea": { "X": 224, "Y": 576, "Width": 224, "Height": 160 },
-            "PatchMode": "Replace",
-            "Priority": "Late",
-            "When": {
-                "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile: assets/{{recolour}}/improved/Cursors_TrainGraffitis.de-DE.png": false
+                "ImprovedTextures": "true"
             }
         },
 
+        // Season names
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/{{recolour}}/improved/Cursors_Seasons.de-DE.png",
+            "FromFile": "assets/{{recolour}}/improved/Cursors.de-DE.png",
+            "FromArea": { "X": 188, "Y": 438, "Width": 64, "Height": 19 },
             "ToArea": { "X": 188, "Y": 438, "Width": 64, "Height": 19 },
             "PatchMode": "Replace",
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile:{{FromFile}}": true
-            }
-        },
-        {
-            "Action": "EditImage",
-            "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/stardew/improved/Cursors_Seasons.de-DE.png",
-            "ToArea": { "X": 188, "Y": 438, "Width": 64, "Height": 19 },
-            "PatchMode": "Replace",
-            "Priority": "Late",
-            "When": {
-                "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile: assets/{{recolour}}/improved/Cursors_Seasons.de-DE.png": false
+                "ImprovedTextures": "true"
             }
         },
 
+        // Level up title
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/{{recolour}}/improved/Cursors_LevelUp.de-DE.png",
+            "FromFile": "assets/{{recolour}}/improved/Cursors.de-DE.png",
+            "FromArea": { "X": 363, "Y": 87, "Width": 58, "Height": 22 },
             "ToArea": { "X": 363, "Y": 87, "Width": 58, "Height": 22 },
             "PatchMode": "Replace",
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile:{{FromFile}}": true
-            }
-        },
-        {
-            "Action": "EditImage",
-            "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/stardew/improved/Cursors_LevelUp.de-DE.png",
-            "ToArea": { "X": 363, "Y": 87, "Width": 58, "Height": 22 },
-            "PatchMode": "Replace",
-            "Priority": "Late",
-            "When": {
-                "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile: assets/{{recolour}}/improved/Cursors_LevelUp.de-DE.png": false
+                "ImprovedTextures": "true"
             }
         },
 
+        // Health in tooltips
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/{{recolour}}/improved/Cursors_HealthTooltip.de-DE.png",
+            "FromFile": "assets/{{recolour}}/improved/Cursors.de-DE.png",
+            "FromArea": { "X": 0, "Y": 438, "Width": 10, "Height": 10 },
             "ToArea": { "X": 0, "Y": 438, "Width": 10, "Height": 10 },
             "PatchMode": "Replace",
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile:{{FromFile}}": true
-            }
-        },
-        {
-            "Action": "EditImage",
-            "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/stardew/improved/Cursors_HealthTooltip.de-DE.png",
-            "ToArea": { "X": 0, "Y": 438, "Width": 10, "Height": 10 },
-            "PatchMode": "Replace",
-            "Priority": "Late",
-            "When": {
-                "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile: assets/{{recolour}}/improved/Cursors_HealthTooltip.de-DE.png": false
+                "ImprovedTextures": "true"
             }
         },
 
+        // Health icon
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/{{recolour}}/improved/Cursors_HealthIcon.de-DE.png",
+            "FromFile": "assets/{{recolour}}/improved/Cursors.de-DE.png",
+            "FromArea": { "X": 16, "Y": 411, "Width": 16, "Height": 16 },
             "ToArea": { "X": 16, "Y": 411, "Width": 16, "Height": 16 },
             "PatchMode": "Replace",
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile:{{FromFile}}": true
-            }
-        },
-        {
-            "Action": "EditImage",
-            "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/stardew/improved/Cursors_HealthIcon.de-DE.png",
-            "ToArea": { "X": 16, "Y": 411, "Width": 16, "Height": 16 },
-            "PatchMode": "Replace",
-            "Priority": "Late",
-            "When": {
-                "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile: assets/{{recolour}}/improved/Cursors_HealthIcon.de-DE.png": false
+                "ImprovedTextures": "true"
             }
         },
 
+        // Calico slots title
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/{{recolour}}/improved/Cursors_CalicoSlots.de-DE.png",
+            "FromFile": "assets/{{recolour}}/improved/Cursors.de-DE.png",
+            "FromArea": { "X": 441, "Y": 424, "Width": 57, "Height": 13 },
             "ToArea": { "X": 441, "Y": 424, "Width": 57, "Height": 13 },
             "PatchMode": "Replace",
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile:{{FromFile}}": true
-            }
-        },
-        {
-            "Action": "EditImage",
-            "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/stardew/improved/Cursors_CalicoSlots.de-DE.png",
-            "ToArea": { "X": 441, "Y": 424, "Width": 57, "Height": 13 },
-            "PatchMode": "Replace",
-            "Priority": "Late",
-            "When": {
-                "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile: assets/{{recolour}}/improved/Cursors_CalicoSlots.de-DE.png": false
+                "ImprovedTextures": "true"
             }
         },
 
+        // Bundle complete
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/{{recolour}}/improved/Cursors_BundleComplete.de-DE.png",
+            "FromFile": "assets/{{recolour}}/improved/Cursors.de-DE.png",
+            "FromArea": { "X": 128, "Y": 1367, "Width": 110, "Height": 14 },
             "ToArea": { "X": 128, "Y": 1367, "Width": 110, "Height": 14 },
             "PatchMode": "Replace",
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile:{{FromFile}}": true
-            }
-        },
-        {
-            "Action": "EditImage",
-            "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/stardew/improved/Cursors_BundleComplete.de-DE.png",
-            "ToArea": { "X": 128, "Y": 1367, "Width": 110, "Height": 14 },
-            "PatchMode": "Replace",
-            "Priority": "Late",
-            "When": {
-                "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile: assets/{{recolour}}/improved/Cursors_BundleComplete.de-DE.png": false
+                "ImprovedTextures": "true"
             }
         },
 
+        // Hit message while fishing
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/{{recolour}}/improved/Cursors_FishingHit.de-DE.png",
+            "FromFile": "assets/{{recolour}}/improved/Cursors.de-DE.png",
+            "FromArea": { "X": 612, "Y": 1913, "Width": 74, "Height": 30 },
             "ToArea": { "X": 612, "Y": 1913, "Width": 74, "Height": 30 },
             "PatchMode": "Replace",
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile:{{FromFile}}": true
-            }
-        },
-        {
-            "Action": "EditImage",
-            "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/stardew/improved/Cursors_FishingHit.de-DE.png",
-            "ToArea": { "X": 612, "Y": 1913, "Width": 74, "Height": 30 },
-            "PatchMode": "Replace",
-            "Priority": "Late",
-            "When": {
-                "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile: assets/{{recolour}}/improved/Cursors_FishingHit.de-DE.png": false
+                "ImprovedTextures": "true"
             }
         },
 
+        // Journey of the Prairie King
         {
             "Action": "EditImage",
             "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/{{recolour}}/improved/Cursors_PrairieKing.de-DE.png",
+            "FromFile": "assets/{{recolour}}/improved/Cursors.de-DE.png",
+            "FromArea": { "X": 129, "Y": 1744, "Width": 158, "Height": 66 },
             "ToArea": { "X": 129, "Y": 1744, "Width": 158, "Height": 66 },
             "PatchMode": "Replace",
             "Priority": "Late",
             "When": {
                 "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile:{{FromFile}}": true
-            }
-        },
-        {
-            "Action": "EditImage",
-            "Target": "LooseSprites/Cursors",
-            "FromFile": "assets/stardew/improved/Cursors_PrairieKing.de-DE.png",
-            "ToArea": { "X": 129, "Y": 1744, "Width": 158, "Height": 66 },
-            "PatchMode": "Replace",
-            "Priority": "Late",
-            "When": {
-                "Activate": "true",
-                "ImprovedTextures": "true",
-                "HasFile: assets/{{recolour}}/improved/Cursors_PrairieKing.de-DE.png": false
+                "ImprovedTextures": "true"
             }
         },
 
