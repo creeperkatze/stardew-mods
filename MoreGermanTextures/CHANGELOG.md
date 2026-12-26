@@ -19,6 +19,7 @@
 - The title of the slot machine no longer overlaps with the original one.
 - Fixed a typo in a speech bubble and two stray pixels in Journey of the Prairie King.
 - Fixed wrong colours, missing pixels and leftovers of the original text on many signs with the supported recolours.
+- Fixed the shape of the S on the saloon sign.
 - Fixed light corners on the JojaMart sign in winter.
 - Fixed the cut off logo in the Joja movie theater.
 - Fixed the border of the meat sign and signs covering decorations with Vibrant Pastoral Recolor.
