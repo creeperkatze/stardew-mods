@@ -12,7 +12,8 @@
 
 ### Fixed
 
-- Fixed the hyphen on the road sign in the intro and a lowercase noun in the fishing instructions.
+- Fixed the hyphen and removed the period after "km" on the road sign in the intro.
+- Fixed a lowercase noun in the fishing instructions.
 
 ## [1.2.0] - 2026-12-26
 
