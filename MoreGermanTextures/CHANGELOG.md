@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+Dieses Update verbessert viele Übersetzungen, die zu nah am Englischen oder schlecht lesbar waren.
+
 ### Geändert
 
 - Schilder am Gemeindezentrum von „Pelikan Stadt“ zu „Stadt Pelikan“ geändert, passend dazu auch den Ortsnamen auf dem Joja-Formular.
