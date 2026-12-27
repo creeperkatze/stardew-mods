@@ -8,6 +8,7 @@
 - Changed the level up title to "Stufenaufstieg", like in the rest of the game.
 - Changed the label on the display in the Joja office to "Arbeit".
 - Changed the sign on the bulletin board in the community center to "Aushang".
+- Changed the sign in front of the closed JojaMart from the wrongly hyphenated "Geschl-ossen" to "Pleite".
 
 ### Fixed
 
