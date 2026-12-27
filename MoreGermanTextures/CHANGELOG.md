@@ -4,7 +4,14 @@
 
 ### Changed
 
-- Changed the signs on the community center from "Pelikan Stadt" to "Stadt Pelikan".
+- Changed the signs on the community center from "Pelikan Stadt" to "Stadt Pelikan", and the town name on the Joja form to match.
+- Changed the level up title to "Stufenaufstieg", like in the rest of the game.
+- Changed the label on the display in the Joja office to "Arbeit".
+- Changed the sign on the bulletin board in the community center to "Aushang".
+
+### Fixed
+
+- Fixed the hyphen on the road sign in the intro and a lowercase noun in the fishing instructions.
 
 ## [1.2.0] - 2026-12-26
 
