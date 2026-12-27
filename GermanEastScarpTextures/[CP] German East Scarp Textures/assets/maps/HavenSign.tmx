@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.8" tiledversion="1.8.4" orientation="orthogonal" renderorder="right-down" width="3" height="2" tilewidth="16" tileheight="16" infinite="0" nextlayerid="2" nextobjectid="1">
+ <tileset firstgid="1" name="z_EastScarp" tilewidth="16" tileheight="16" tilecount="2375" columns="25">
+  <image source="spring_EastScarp.png" width="400" height="1520"/>
+ </tileset>
+ <layer id="1" name="Front2" width="3" height="2">
+  <data encoding="csv">
+1326,1327,1328,
+1351,1352,1353
+</data>
+ </layer>
+</map>

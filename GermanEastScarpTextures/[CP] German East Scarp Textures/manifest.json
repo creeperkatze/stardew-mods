@@ -1,0 +1,20 @@
+{
+    "Name": "German East Scarp Textures",
+    "Author": "Creeperkatze",
+    "Version": "1.0.0",
+    "Description": "Translates East Scarp's textures into German.",
+    "UniqueID": "Creeperkatze.GermanEastScarpTextures",
+    "UpdateKeys": [],
+    "ContentPackFor": {
+        "UniqueID": "Pathoschild.ContentPatcher"
+    },
+    "Dependencies": [
+        {
+            "UniqueID": "Lemurkat.EastScarp"
+        },
+        {
+            "UniqueID": "VibrantPastoral.EastScarp",
+            "IsRequired": false
+        }
+    ]
+}
