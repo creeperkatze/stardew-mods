@@ -6,15 +6,23 @@
 
 - Schilder am Gemeindezentrum von „Pelikan Stadt“ zu „Stadt Pelikan“ geändert, passend dazu auch den Ortsnamen auf dem Joja-Formular.
 - Titel beim Levelaufstieg zu „Stufenaufstieg“ geändert, wie im restlichen Spiel.
-- Beschriftung der Anzeige im Joja-Büro zu „Arbeit“ geändert.
+- Beschriftung der Anzeige im Joja-Büro zu „arbeit“ und „pause“ geändert.
+- Joja-Slogan am JojaMart und im Joja-Büro zu „Besser leben mit Joja“ geändert.
 - Schild am Schwarzen Brett im Gemeindezentrum zu „Aushang“ geändert.
 - Schild vor dem geschlossenen JojaMart vom falsch getrennten „Geschl-ossen“ zu „Pleite“ geändert.
+- Schilder für Qi-Münzen in der Wüste zu „Qi-Münzen“ geändert.
+- Titel auf dem Kinoplakat zu „Das Wunder der Coldstar Ranch“ geändert.
+- Graffiti auf dem Zug zu „Joja stinkt“ geändert.
 
 ### Behoben
 
 - Zeichensetzung auf dem Straßenschild im Intro korrigiert.
 - Kleinschreibung von „Fisch“ in der Angel-Anleitung korrigiert.
 - Zu kleine Buchstaben auf dem Hundeschild korrigiert.
+- Zu große Lücke zwischen „Bündel“ und „komplett!“ korrigiert.
+- Zu eng stehende Schrift auf dem Aufsteller vor dem JojaMart korrigiert.
+- Zu nah am Text stehende Sterne neben „Das Ende“ im Kino korrigiert.
+- Fehlendes Ausrufezeichen bei „Das pure Herz hält mich am Leben!“ in „Reise des Prärie-Königs“ korrigiert.
 
 ## [1.2.0] - 2026-12-26
 
