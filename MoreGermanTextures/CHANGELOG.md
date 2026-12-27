@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Changed the signs on the community center from "Pelikan Stadt" to "Stadt Pelikan".
+
 ## [1.2.0] - 2026-12-26
 
 ### Added
