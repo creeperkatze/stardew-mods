@@ -2,9 +2,9 @@
 
 ## [Unreleased]
 
-### Fixed
+### Behoben
 
-- Fixed the letter for health from More German Textures not matching the interface in Galdora.
+- Farben des Gesundheitsbuchstabens aus More German Textures in Galdora korrigiert.
 
 ## [1.0.1] - 2026-12-24
 

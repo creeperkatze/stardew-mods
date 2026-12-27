@@ -2,18 +2,19 @@
 
 ## [Unreleased]
 
-### Changed
+### Geändert
 
-- Changed the signs on the community center from "Pelikan Stadt" to "Stadt Pelikan", and the town name on the Joja form to match.
-- Changed the level up title to "Stufenaufstieg", like in the rest of the game.
-- Changed the label on the display in the Joja office to "Arbeit".
-- Changed the sign on the bulletin board in the community center to "Aushang".
-- Changed the sign in front of the closed JojaMart from the wrongly hyphenated "Geschl-ossen" to "Pleite".
+- Schilder am Gemeindezentrum von „Pelikan Stadt“ zu „Stadt Pelikan“ geändert, passend dazu auch den Ortsnamen auf dem Joja-Formular.
+- Titel beim Levelaufstieg zu „Stufenaufstieg“ geändert, wie im restlichen Spiel.
+- Beschriftung der Anzeige im Joja-Büro zu „Arbeit“ geändert.
+- Schild am Schwarzen Brett im Gemeindezentrum zu „Aushang“ geändert.
+- Schild vor dem geschlossenen JojaMart vom falsch getrennten „Geschl-ossen“ zu „Pleite“ geändert.
 
-### Fixed
+### Behoben
 
-- Fixed the hyphen and removed the period after "km" on the road sign in the intro.
-- Fixed a lowercase noun in the fishing instructions.
+- Zeichensetzung auf dem Straßenschild im Intro korrigiert.
+- Kleinschreibung von „Fisch“ in der Angel-Anleitung korrigiert.
+- Zu kleine Buchstaben auf dem Hundeschild korrigiert.
 
 ## [1.2.0] - 2026-12-26
 

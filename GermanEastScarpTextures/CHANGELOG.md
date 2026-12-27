@@ -2,6 +2,6 @@
 
 ## [Unreleased]
 
-### Added
+### Hinzugefügt
 
-- Initial release.
+- Erste Veröffentlichung.
