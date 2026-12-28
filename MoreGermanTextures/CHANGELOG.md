@@ -5,6 +5,7 @@
 ### Behoben
 
 - Zu geringen Abstand links neben dem Slogan „Besser leben mit Joja“ am JojaMart korrigiert.
+- Zu weit auseinanderstehende Punkte auf dem Ä im Filmtitel „Reise des Prärie-Königs“ korrigiert.
 
 ## [1.3.0] - 2026-12-28
 
