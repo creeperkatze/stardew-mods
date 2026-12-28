@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-28
+
 Dieses Update verbessert viele Übersetzungen, die zu nah am Englischen oder schlecht lesbar waren.
 
 ### Geändert
