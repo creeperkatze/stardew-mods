@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-28
+
 ### Behoben
 
 - Zu geringen Abstand links neben dem Slogan „Besser leben mit Joja“ am JojaMart korrigiert.
