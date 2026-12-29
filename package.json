@@ -18,8 +18,8 @@
 	"devDependencies": {
 		"@bbob/html": "^4.5.0",
 		"@bbob/preset-html5": "^4.5.0",
-		"fflate": "^0.8.3",
-		"oxfmt": "^0.75.0"
+		"fflate": "^0.8.4",
+		"oxfmt": "^0.85.0"
 	},
-	"packageManager": "pnpm@11.27.0"
+	"packageManager": "pnpm@12.31.0"
 }
